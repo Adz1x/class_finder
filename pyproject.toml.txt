@@ -1,0 +1,21 @@
+[tool.crewai.crew]
+name = "class_finder"
+description = "Crew with flexible model routing"
+
+# Model override - when set, overrides all agent models
+# MODEL=openai/gpt-4o would override all agent-level models
+# Leave empty for per-agent model control from agents/*.jsonc
+
+# Agents to include — each must have a matching agents/<name>.jsonc file
+["business_partner"],
+
+// Execution process
+// "sequential" — tasks run in order, each receiving prior task outputs
+// "hierarchical" — a manager agent delegates tasks (requires manager_llm)
+"process": "sequential",
+
+// Enable verbose logging during execution
+"verbose": true,
+
+// Enable crew memory — persists context and learnings across tasks
+"memory": true,
