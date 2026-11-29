@@ -1,11 +1,11 @@
 "use client";
-/* eslint-disable react-hooks/set-state-in-effect */
 
 import { useLayoutEffect, useMemo, useState } from "react";
-import { DAY_NAMES, format12Hour, minutesToTime } from "@/components/lib/schedule";
+import { format12Hour, minutesToTime } from "@/components/lib/schedule";
 import {
   cellState,
   coveredDays,
+  dayName,
   hourColumns,
   isoDateOf,
   roomsFreeOnDay,
@@ -46,21 +46,6 @@ function sortForGrid(rooms: Room[]): Room[] {
 }
 
 export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalendarProps) {
-  // The data loads asynchronously when the campus changes. Wait until it's available.
-  if (!data || !data.rooms || data.rooms.length === 0) {
-    return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center">
-        <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse inline-block" />
-        <p className="text-slate-300 font-bold text-base mt-3">
-          Loading the {campusName} day calendar...
-        </p>
-        <p className="text-xs text-slate-400 mt-2 max-w-md mx-auto">
-          Each campus is fetched on its own, so the page only downloads what it is about to show.
-        </p>
-      </div>
-    );
-  }
-
   const rooms = useMemo(() => sortForGrid(data.rooms), [data.rooms]);
   const days = useMemo(() => coveredDays(rooms), [rooms]);
   const hours = useMemo(() => hourColumns(rooms), [rooms]);
@@ -75,16 +60,25 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
   // mismatch with the prerendered markup.
   const [today, setToday] = useState<number | null>(null);
   useLayoutEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock is only safe to read after mount
     setToday(weekdayOfNow(new Date()));
   }, []);
 
-  const activeDay = pickedDay ?? (today != null && days.includes(today) ? today : days[0]);
+  // A day picked on another campus may not be published here; fall back to a
+  // day this campus actually has.
+  const activeDay =
+    pickedDay != null && days.includes(pickedDay)
+      ? pickedDay
+      : today != null && days.includes(today)
+        ? today
+        : days[0];
 
   const freeRooms = useMemo(
     () => roomsFreeOnDay(rooms, activeDay),
     [rooms, activeDay],
   );
 
+  // A campus that has loaded with no rooms publishes no occupancy at all.
   if (!rooms.length) {
     return (
       <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center">
@@ -111,7 +105,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div>
           <h2 className="text-lg font-bold text-white">
-            Day calendar · {DAY_NAMES[activeDay]}
+            Day calendar · {dayName(activeDay)}
             {dayDate ? (
               <span className="ml-2 text-xs font-medium text-slate-400">
                 {dayDate}
@@ -120,7 +114,8 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
           </h2>
           <p className="text-xs text-slate-400 mt-1">
             {freeRooms.length} of {rooms.length} rooms have at least one free
-            hour this day. Free means no booking is published.
+            hour this day. Free means the source shows no booking for that hour.
+            Hours the source does not cover show as not published, never as free.
           </p>
         </div>
 
@@ -141,7 +136,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
                   : "font-semibold text-slate-300 hover:text-white"
               }`}
             >
-              {DAY_NAMES[coveredDay].slice(0, 3)}
+              {dayName(coveredDay).slice(0, 3)}
             </button>
           ))}
         </div>

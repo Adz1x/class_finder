@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   cellState,
   coveredDays,
+  dayName,
   hourColumns,
   isoDateOf,
   roomsFreeOnDay,
@@ -38,6 +39,13 @@ const other: Room = {
     "1": { "9": true, "10": true, "11": true, "12": true, "13": true },
   },
 };
+
+describe("dayName", () => {
+  it("names the dataset's weekdays, with Sunday as 7", () => {
+    expect(dayName(7)).toBe("Sunday");
+    expect(dayName(1)).toBe("Monday");
+  });
+});
 
 describe("coveredDays", () => {
   it("collects the weekdays any room publishes, in order", () => {

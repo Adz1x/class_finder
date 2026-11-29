@@ -1,0 +1,27 @@
+# UofT Class & Room Finder
+
+**Website:** https://uoftclassfinder.tech
+**Contact:** info@uoftclassfinder.tech
+**Not affiliated with the University of Toronto.**
+
+## What this site does
+UofT Class & Room Finder helps students find classrooms and classes across the University of Toronto's three campuses: UTM (Mississauga), UTSG (St. George), and UTSC (Scarborough). It publishes classroom occupancy data from official campus sources, complete course schedules from the UofT timetable API, and room-level search.
+
+## Campus pages
+- **UTM – Mississauga:** https://uoftclassfinder.tech/campus/UTM
+- **UTSG – St. George:** https://uoftclassfinder.tech/campus/UTSG
+- **UTSC – Scarborough:** https://uoftclassfinder.tech/campus/UTSC
+
+## Data sources
+- **UTM (Mississauga):** UofT Classroom Space Database (https://metis.utm.utoronto.ca/space/) – weekly snapshot of room occupancy.
+- **UTSG (St. George):** UofT Space Management campus booking portal (https://lsm.utoronto.ca/ords/f?p=171:2) – room occupancy for recognised student groups.
+- **UTSC (Scarborough):** UofT Scarborough Registrar classroom schedule service (https://intranet.utsc.utoronto.ca/intranet2/RegistrarService) – half-hour bookings stored by the hour.
+- **Course data (all campuses):** UofT timetable API (https://api.easi.utoronto.ca/ttb/getPageableCourses) – course meetings, sections, instructors.
+
+## Availability interpretation
+Each campus publishes its own availability window, and each source is read differently. Rooms are shown as **free** only for hours the source lists as free or leaves unbooked; any hour or day the source does not cover is shown as **not published**, never as free.
+
+## Disclaimers
+- This is an independent project, not affiliated with or endorsed by the University of Toronto.
+- Data is a weekly snapshot and may not reflect real-time changes.
+- Room occupancy is published by each campus source; completeness varies by campus.

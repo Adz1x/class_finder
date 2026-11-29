@@ -403,8 +403,56 @@ test.describe("class & room finder", () => {
     expect(response.status()).toBe(404);
   });
 
-  // Day calendar tests - manual verification needed due to hash navigation timing
-  // test.skip because the route state update race condition needs debugging
-  // test("opens the day calendar for a campus with occupancy data", async ({ page }) => { ... }));
-  // test("the day calendar shows no published hours for a campus without occupancy", async ({ ... }));
+  test("opens the day calendar for a campus with occupancy data", async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00"));
+    await page.goto("/#/day/UTM");
+
+    await expect(
+      page.getByRole("heading", { name: /Day calendar/ }),
+    ).toBeVisible();
+
+    const grid = page.getByRole("table", { name: /Rooms at Mississauga/ });
+    await expect(grid).toBeVisible();
+    await expect(
+      grid.getByRole("button", { name: /^MN 2100,/ }),
+    ).toBeVisible();
+  });
+
+  for (const [campus, name] of [
+    ["UTSG", "St. George"],
+    ["UTSC", "Scarborough"],
+  ]) {
+    test(`opens the ${campus} day calendar on a Sunday without crashing`, async ({
+      page,
+    }) => {
+      // Both campuses publish Sunday, which the data numbers 7.
+      await page.clock.setFixedTime(new Date("2026-11-29T10:00:00"));
+      await page.goto(`/#/day/${campus}`);
+
+      await expect(
+        page.getByRole("heading", { name: /Day calendar · Sunday/ }),
+      ).toBeVisible();
+      await expect(
+        page.getByRole("table", { name: `Rooms at ${name}, day by hour` }),
+      ).toBeVisible();
+      await expect(
+        page
+          .getByRole("group", { name: "Pick the day" })
+          .getByRole("button", { name: "Sun" }),
+      ).toHaveAttribute("aria-pressed", "true");
+    });
+  }
+
+  test("the day calendar shows no published hours for a campus without occupancy", async ({
+    page,
+  }) => {
+    await page.goto("/#/day/SHERIDAN");
+
+    await expect(
+      page.getByText("No classroom occupancy is published for Sheridan College"),
+    ).toBeVisible();
+    await expect(page.getByRole("table")).toHaveCount(0);
+  });
 });

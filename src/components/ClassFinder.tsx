@@ -732,6 +732,7 @@ export default function ClassFinder() {
           />
         ) : route.mode === "day" ? (
           <DayCalendar
+            key={activeCampus}
             data={data}
             campusName={CAMPUS_NAMES[activeCampus] ?? activeCampus}
             onOpenRoom={(room) =>

@@ -7,6 +7,7 @@
  * are attached from the snapshot's week start.
  */
 
+import { DAY_NAMES } from "./schedule";
 import type { Room } from "./types";
 
 export type CellState = "free" | "busy" | "unpublished";
@@ -98,6 +99,14 @@ export function isoDateOf(weekStart: string, day: number): string {
 export function weekdayOfNow(now: Date): number {
   const jsDay = now.getDay();
   return jsDay === 0 ? 7 : jsDay;
+}
+
+/**
+ * The name of a dataset weekday. The data counts Sunday as 7, while
+ * DAY_NAMES starts with Sunday at 0.
+ */
+export function dayName(day: number): string {
+  return DAY_NAMES[day % 7];
 }
 
 /** "7a" / "12p" / "9p" - the short labels the column headers use. */

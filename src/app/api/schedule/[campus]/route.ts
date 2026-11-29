@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { readOptionalJson } from "@/components/lib/read-optional-json";
 import { join } from "node:path";
 import type {
   CampusPayload,
@@ -119,15 +120,11 @@ function load(campus: CampusKey): Bytes {
   );
   const meta = readJson<Meta>(join(dataDir, "meta.json"));
 
-  // A campus with no published occupancy simply has no rooms file.
-  let roomFile: RoomFile | null = null;
-  try {
-    roomFile = readJson<RoomFile>(
-      join(dataDir, "rooms", `${campus}.json`),
-    );
-  } catch {
-    roomFile = null;
-  }
+  // A campus with no published occupancy simply has no rooms file. A file
+  // that exists but cannot be read still fails loudly.
+  const roomFile = readOptionalJson<RoomFile>(
+    join(dataDir, "rooms", `${campus}.json`),
+  );
 
   const payload: CampusPayload = {
     campus,
