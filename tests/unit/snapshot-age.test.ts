@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { issueAction, staleReport, staleSnapshots } from "../../scripts/lib/snapshot-age.mjs";
+import {
+  issueAction,
+  staleChangeComment,
+  staleReport,
+  staleSnapshots,
+} from "../../scripts/lib/snapshot-age.mjs";
 
 const week = (campus: string, weekStart: string, weekEnd: string) => ({
   campus,
@@ -51,10 +56,43 @@ describe("staleReport", () => {
   });
 });
 
+describe("staleChangeComment", () => {
+  const both = staleSnapshots([utm, utsg], "2026-11-30");
+  const body = staleReport(both, "2026-11-30");
+
+  it("stays quiet while the same campuses are stale, however old", () => {
+    const later = staleSnapshots([utm, utsg], "2026-12-15");
+    expect(staleChangeComment(body, later, "2026-12-15")).toBeNull();
+  });
+
+  it("reports a campus that stops being stale", () => {
+    expect(staleChangeComment(body, [both[0]], "2026-12-01")).toContain(
+      "changed from UTM, UTSG to UTM.",
+    );
+  });
+
+  it("reports a campus that becomes stale", () => {
+    const one = staleReport([both[1]], "2026-11-30");
+    expect(staleChangeComment(one, both, "2026-12-01")).toContain(
+      "changed from UTSG to UTM, UTSG.",
+    );
+  });
+
+  it("reads a body saved with Windows line endings", () => {
+    const saved = body.replaceAll("\n", "\r\n");
+    expect(staleChangeComment(saved, both, "2026-12-01")).toBeNull();
+    expect(staleChangeComment(saved, [both[1]], "2026-12-01")).toContain("to UTSG.");
+  });
+
+  it("stays quiet when the body no longer records the campuses", () => {
+    expect(staleChangeComment("edited by hand", both, "2026-12-01")).toBeNull();
+  });
+});
+
 describe("issueAction", () => {
   it.each([
     [1, null, "create"],
-    [2, 7, "comment"],
+    [2, 7, "update"],
     [0, 7, "close"],
     [0, null, "none"],
   ])("%i stale with open issue %s: %s", (count, open, action) => {

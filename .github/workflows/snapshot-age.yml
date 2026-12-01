@@ -3,7 +3,8 @@ name: Snapshot age
 # St. George and Mississauga room data is refreshed by a task on a person's
 # computer (it needs UofT sign-on), so a run that fails there is invisible
 # here. This job reads the committed snapshots once a day and keeps one issue
-# open while either of them is too old.
+# open while either of them is too old. It rewrites the issue's body with the
+# current ages, and comments only when the set of stale campuses changes.
 
 on:
   schedule:

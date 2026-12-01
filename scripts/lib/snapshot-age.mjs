@@ -42,7 +42,12 @@ export function staleSnapshots(snapshots, today) {
   });
 }
 
-/** The text of the issue, and of each later comment on it. */
+/** Records in the issue body which campuses it was last written for. */
+const STALE_MARKER = /<!-- stale-campuses: ([A-Z,]+) -->/;
+
+const campusList = (stale) => stale.map(({ campus }) => campus).join(",");
+
+/** The body of the issue. */
 export function staleReport(stale, today) {
   return [
     `As of ${today}, these room snapshots ended more than ${MAX_AGE_DAYS} days ago:`,
@@ -56,11 +61,29 @@ export function staleReport(stale, today) {
       "If it fails, `~/uoft-classfinder-weekly.log` says why.",
     "",
     "This issue closes itself once the pushed snapshots are current.",
+    "",
+    `<!-- stale-campuses: ${campusList(stale)} -->`,
   ].join("\n");
+}
+
+/**
+ * The comment to post when the stale campuses differ from the ones the open
+ * issue's body records, or null when they are the same. A body that no longer
+ * records them cannot be compared, so it also gives null.
+ */
+export function staleChangeComment(body, stale, today) {
+  const before = STALE_MARKER.exec(body ?? "")?.[1];
+  const after = campusList(stale);
+  if (before === undefined || before === after) return null;
+  const spaced = (list) => list.replaceAll(",", ", ");
+  return (
+    `As of ${today}, the stale campuses changed from ${spaced(before)} to ${spaced(after)}. ` +
+    "The description has the current ages."
+  );
 }
 
 /** The one thing to do about the issue, given what is stale and what is open. */
 export function issueAction(staleCount, openIssue) {
-  if (staleCount) return openIssue === null ? "create" : "comment";
+  if (staleCount) return openIssue === null ? "create" : "update";
   return openIssue === null ? "none" : "close";
 }

@@ -1,6 +1,7 @@
 /**
  * Raises, updates or closes the "Room snapshot is stale" issue from the
- * committed data/rooms/*.json files.
+ * committed data/rooms/*.json files. An open issue has its body rewritten with
+ * the current ages; it gets a comment only when the stale campuses change.
  *
  *   node scripts/check-snapshot-age.mjs             # needs gh and a token
  *   node scripts/check-snapshot-age.mjs --dry-run   # report only, change nothing
@@ -10,7 +11,13 @@
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { ISSUE_TITLE, issueAction, staleReport, staleSnapshots } from "./lib/snapshot-age.mjs";
+import {
+  ISSUE_TITLE,
+  issueAction,
+  staleChangeComment,
+  staleReport,
+  staleSnapshots,
+} from "./lib/snapshot-age.mjs";
 import { isoLocal } from "./lib/week.mjs";
 
 const ROOMS = resolve(import.meta.dirname, "..", "data", "rooms");
@@ -26,16 +33,16 @@ function gh(...args) {
   return result.stdout;
 }
 
-/** The number of the open issue with exactly this title, or null. */
+/** The open issue with exactly this title, as { number, body }, or null. */
 function findOpenIssue() {
   const issues = JSON.parse(
     gh(
       "issue", "list", "--state", "open", "--limit", "100",
       "--search", `in:title "${ISSUE_TITLE}"`,
-      "--json", "number,title",
+      "--json", "number,title,body",
     ),
   );
-  return issues.find((issue) => issue.title === ISSUE_TITLE)?.number ?? null;
+  return issues.find((issue) => issue.title === ISSUE_TITLE) ?? null;
 }
 
 const today = isoLocal(new Date());
@@ -60,15 +67,23 @@ const action = issueAction(stale.length, openIssue);
 
 if (action === "create") {
   console.log(gh("issue", "create", "--title", ISSUE_TITLE, "--body", report).trim());
-} else if (action === "comment") {
-  gh("issue", "comment", String(openIssue), "--body", report);
-  console.log(`commented on issue #${openIssue}`);
+} else if (action === "update") {
+  const number = String(openIssue.number);
+  // The comment goes first: if it fails, the old body still records the old
+  // campuses, and the next run tries again.
+  const comment = staleChangeComment(openIssue.body, stale, today);
+  if (comment) {
+    gh("issue", "comment", number, "--body", comment);
+    console.log(`commented on issue #${number}`);
+  }
+  gh("issue", "edit", number, "--body", report);
+  console.log(`updated the body of issue #${number}`);
 } else if (action === "close") {
   gh(
-    "issue", "close", String(openIssue),
+    "issue", "close", String(openIssue.number),
     "--comment", `As of ${today}, the watched room snapshots are current again.`,
   );
-  console.log(`closed issue #${openIssue}`);
+  console.log(`closed issue #${openIssue.number}`);
 } else {
   console.log("Nothing watched is stale and no issue is open.");
 }
