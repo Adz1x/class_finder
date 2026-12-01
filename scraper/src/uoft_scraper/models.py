@@ -130,6 +130,26 @@ class Room:
     #: database, so every room in the inventory is a UTM classroom.
     campus_key: str = "UTM"
 
+    @classmethod
+    def from_json(cls, row: dict[str, Any]) -> "Room":
+        """Read a room back from a committed rooms file.
+
+        The inverse of `to_json`. Only the identity of the room is trusted
+        when it is carried into a later week; its old occupancy is not.
+        """
+        return cls(
+            room=row["room"],
+            building=row["building"],
+            building_name=row["buildingName"],
+            capacity=str(row["capacity"]),
+            occupancy={
+                int(day): {int(hour): bool(busy) for hour, busy in hours.items()}
+                for day, hours in (row.get("occupancy") or {}).items()
+            },
+            hours_missing=tuple(row.get("hoursMissing") or ()),
+            campus_key=row.get("campusKey", "UTM"),
+        )
+
     def to_json(self) -> dict[str, Any]:
         return {
             "room": self.room,

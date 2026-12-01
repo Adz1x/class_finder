@@ -113,3 +113,34 @@ def test_the_rebuild_refuses_a_catalogue_that_does_not_add_up(
     assert _rebuild_rooms(
         Namespace(data=str(tmp_path), metis=str(capture))
     ) == 1
+
+
+def test_a_room_booked_all_week_survives_the_rebuild(
+    tmp_path, page_001, isp100h5, metis_sample
+):
+    """The committed rooms are kept, the missing one as booked, and verify passes."""
+    from uoft_scraper.cli import _verify
+
+    client = make_client(page_001, isp100h5)
+    result = build_dataset(client, parse_metis(metis_sample))
+    write_dataset(result, tmp_path)
+    before = json.loads((tmp_path / "rooms" / "UTM.json").read_text(encoding="utf-8"))
+    assert len(before["rooms"]) == 65
+
+    # The next week: IB 379 is booked in every hour, so Metis never lists it.
+    raw = json.loads(json.dumps(metis_sample))
+    for hours in raw["byDateAndHour"].values():
+        for hour, rows in hours.items():
+            hours[hour] = [row for row in rows if len(row) < 5 or row[4].strip().upper() != "IB 379"]
+    capture = tmp_path / "metis.json"
+    capture.write_text(json.dumps(raw), encoding="utf-8")
+
+    assert _rebuild_rooms(Namespace(data=str(tmp_path), metis=str(capture))) == 0
+
+    after = json.loads((tmp_path / "rooms" / "UTM.json").read_text(encoding="utf-8"))
+    assert len(after["rooms"]) == 65
+    kept = next(room for room in after["rooms"] if room["room"] == "IB 379")
+    assert kept["occupancy"], "published hours are recorded"
+    assert all(busy is True for hours in kept["occupancy"].values() for busy in hours.values())
+    assert json.loads((tmp_path / "meta.json").read_text(encoding="utf-8"))["rooms"] == 65
+    assert _verify(Namespace(data=str(tmp_path), live=False)) == 0

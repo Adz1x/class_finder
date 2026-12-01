@@ -6,7 +6,15 @@ booked for that hour. That inference is the only occupancy signal UofT
 publishes, and it is recorded here explicitly rather than being assumed
 elsewhere.
 
-Two properties of the data are handled carefully:
+Three properties of the data are handled carefully:
+
+* The file lists free rooms only, so a room that is booked in every hour of
+  the captured week appears nowhere in it. Building the inventory from the
+  file alone makes such a room vanish (the end-of-term week of 2026-11-30
+  shrank UTM from 65 rooms to 18). `parse_metis` therefore takes the rooms
+  already known and keeps them: a known room the file never lists is booked
+  in every published hour. It is never free, and an hour the file does not
+  carry stays unpublished for it as for every other room.
 
 * The snapshot covers a single week. The weekday of each date is derived
   from the ISO date itself — no hard-coded date-to-weekday table.
@@ -31,7 +39,7 @@ import datetime as dt
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from .models import Room
 from .parse import building_name
@@ -54,8 +62,38 @@ def load_metis(path: str | Path) -> dict[str, Any]:
         return json.load(handle)
 
 
-def parse_metis(raw: dict[str, Any]) -> MetisSnapshot:
-    """Turn the raw Metis payload into rooms with occupancy."""
+def load_known_rooms(*paths: str | Path) -> tuple[Room, ...]:
+    """Read the UTM rooms already published, from committed rooms files.
+
+    A path that does not exist is skipped (a first build has none). Only a
+    file that says it belongs to UTM is accepted, so another campus's
+    inventory can never leak into the UTM rooms. Rooms are de-duplicated by
+    room number; the first file that names a room supplies its details.
+    """
+    known: dict[str, Room] = {}
+    for path in paths:
+        file = Path(path)
+        if not file.is_file():
+            continue
+        payload = json.loads(file.read_text(encoding="utf-8"))
+        if payload.get("campus") != "UTM":
+            raise ValueError(f"{file} is not a UTM rooms file (campus={payload.get('campus')!r})")
+        for row in payload.get("rooms", []):
+            room = Room.from_json(row)
+            if room.campus_key == "UTM":
+                known.setdefault(room.room, room)
+    return tuple(known.values())
+
+
+def parse_metis(
+    raw: dict[str, Any], known_rooms: Iterable[Room] = ()
+) -> MetisSnapshot:
+    """Turn the raw Metis payload into rooms with occupancy.
+
+    ``known_rooms`` are rooms published earlier. Any of them that the file
+    does not list as free in some published hour is recorded as booked in
+    that hour; see the module docstring.
+    """
     by_date = raw.get("byDateAndHour") or {}
     if not by_date:
         raise ValueError("Metis payload has no 'byDateAndHour' data")
@@ -93,6 +131,14 @@ def parse_metis(raw: dict[str, Any]) -> MetisSnapshot:
                 building_of[room] = room.split(" ")[0]
                 name_of[room] = building_label or building_name(building_of[room])
             available[(weekday, hour)] = free
+
+    # Carry the known rooms over. What the file says about a room it lists
+    # (capacity, building name) wins over the earlier record.
+    for known in known_rooms:
+        if known.room not in capacities:
+            capacities[known.room] = known.capacity
+            building_of[known.room] = known.building
+            name_of[known.room] = known.building_name
 
     all_rooms = sorted(capacities)
 

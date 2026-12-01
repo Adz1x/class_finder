@@ -182,6 +182,52 @@ describe("room availability", () => {
     expect(roomStateAt(mn2100, 5, 9)).toBe("unknown");
   });
 
+  describe("a room kept after a week in which Metis never listed it", () => {
+    // Metis lists free rooms only, so the weekly rebuild keeps a room it did
+    // not list free as booked in every published hour. The app already reads
+    // that as "busy"; these cases pin it down.
+    const keptRoom = makeRoom({
+      room: "IB 379",
+      building: "IB",
+      occupancy: {
+        1: { 7: true, 8: true, 9: true, 12: true, 14: true },
+        2: { 7: true, 8: true, 9: true, 12: true, 14: true },
+      },
+      hoursMissing: [13],
+    });
+
+    it("stays in the inventory as booked, never free", () => {
+      for (const day of [1, 2]) {
+        for (const hour of [7, 8, 9, 12, 14]) {
+          expect(roomStateAt(keptRoom, day, hour)).toBe("busy");
+        }
+      }
+    });
+
+    it("has no free hour to offer", () => {
+      // Monday 2026-11-30, 09:00.
+      const ctx = getLiveTimeContext(new Date(2026, 10, 30, 9, 0));
+      const status = roomStatusAt(keptRoom, ctx);
+      expect(status.state).toBe("busy");
+      expect(status.nextFreeAt).toBeNull();
+      expect(sortRoomsByNextFree([keptRoom, sampleRooms[0]], ctx)[0].room).toBe(
+        sampleRooms[0].room,
+      );
+    });
+
+    it("leaves an hour the source did not publish unpublished", () => {
+      expect(roomStateAt(keptRoom, 1, 13)).toBe("unknown");
+      expect(roomStateAt(keptRoom, 3, 9)).toBe("unknown");
+      expect(publishedHours([keptRoom])).not.toContain(13);
+    });
+
+    it("is a new room, added alongside the others, when it was not known before", () => {
+      const rooms = [...sampleRooms, keptRoom];
+      expect(rooms.map((r) => r.room)).toContain("IB 379");
+      expect(roomStateAt(rooms[0], 1, 8)).toBe("free");
+    });
+  });
+
   it("describes the current status of a room", () => {
     // Monday 09:00: MN 2100 is listed as booked in the snapshot.
     const status = roomStatusAt(

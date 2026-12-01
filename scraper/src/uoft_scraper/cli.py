@@ -11,7 +11,7 @@ from typing import Sequence
 
 from .api import DEFAULT_BASE_URL, DEFAULT_SESSIONS, TtbClient
 from .build import BuildResult, build_dataset, write_dataset
-from .metis import load_snapshot
+from .metis import load_known_rooms, load_metis, parse_metis
 from .models import ClassMeeting, Snapshot
 from .parse import measure_funnel
 
@@ -20,13 +20,28 @@ DEFAULT_METIS = REPO_ROOT / "data" / "utm_metis_data.json"
 DEFAULT_OUT = REPO_ROOT / "data"
 
 
+def _load_snapshot(args: argparse.Namespace, data_dir: Path):
+    """Parse the capture, keeping every UTM room already known.
+
+    Metis lists free rooms only, so a room booked all week is not in the
+    capture. The known rooms are the committed ``rooms/UTM.json`` in the
+    dataset directory plus any file passed with ``--known-rooms`` (for
+    example an older committed copy, to restore rooms an earlier rebuild
+    dropped). Other campuses' files are never read.
+    """
+    known = load_known_rooms(
+        data_dir / "rooms" / "UTM.json", *(getattr(args, "known_rooms", None) or ())
+    )
+    return parse_metis(load_metis(args.metis), known)
+
+
 def _build(args: argparse.Namespace) -> int:
     client = TtbClient(
         base_url=args.base_url,
         sessions=tuple(args.sessions),
         max_workers=args.max_workers,
     )
-    metis = load_snapshot(args.metis)
+    metis = _load_snapshot(args, Path(args.out))
     result = build_dataset(client, metis)
 
     # Refuse to overwrite the committed dataset with an empty catalogue. A
@@ -93,7 +108,7 @@ def _rebuild_rooms(args: argparse.Namespace) -> int:
     catalogue and replaces only the rooms and the snapshot provenance.
     """
     data_dir = Path(args.data)
-    metis = load_snapshot(args.metis)
+    metis = _load_snapshot(args, data_dir)
 
     campus_dir = data_dir / "campus"
     rows: list[dict] = []
@@ -452,6 +467,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     rebuild.add_argument("--data", default=str(DEFAULT_OUT), help="dataset directory")
     rebuild.add_argument("--metis", default=str(DEFAULT_METIS), help="Metis space database")
+    rebuild.add_argument(
+        "--known-rooms",
+        action="append",
+        default=[],
+        metavar="FILE",
+        help="an extra UTM rooms file whose rooms are kept (repeatable); "
+        "data/rooms/UTM.json is always kept",
+    )
     rebuild.set_defaults(func=_rebuild_rooms)
 
     verify = sub.add_parser("verify", help="check the generated dataset")

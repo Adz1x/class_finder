@@ -15,6 +15,9 @@
  * hour menu: that menu leaves out 13:00, and a capture that copied it once
  * left a hole at 1 PM in the data (docs/REPORT.md).
  *
+ * The rebuild keeps every room already in data/rooms/UTM.json: Metis lists free
+ * rooms only, so a room booked all week is absent from the capture but still a room.
+ *
  * Needs the Metis session that `node scripts/auth-session.mjs` saves to
  * ~/.uoft-session/metis-cookies.txt. Writes data/utm_metis_data.json in the
  * shape scraper/src/uoft_scraper/metis.py reads, then rebuilds
