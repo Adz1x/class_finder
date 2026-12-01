@@ -1,6 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useMemo, useState } from "react";
+import { useId, useLayoutEffect, useMemo, useState } from "react";
+import StaleSnapshotNotice from "./StaleSnapshotNotice";
+import { isStaleSnapshot } from "@/components/lib/snapshot";
 import { format12Hour, minutesToTime } from "@/components/lib/schedule";
 import {
   cellState,
@@ -37,6 +39,9 @@ const CELL_STYLES: Record<CellState, string> = {
   unpublished: "bg-slate-800/60 border-slate-800/40",
 };
 
+/** How many free-room chips show before the rest sit behind a toggle. */
+const MAX_FREE_CHIPS = 12;
+
 /** The rooms, grouped: building first, so the eye reads it like a directory. */
 function sortForGrid(rooms: Room[]): Room[] {
   return [...rooms].sort((a, b) => {
@@ -58,11 +63,15 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
 
   // Read the clock into state on mount. useLayoutEffect avoids hydration
   // mismatch with the prerendered markup.
-  const [today, setToday] = useState<number | null>(null);
+  const [now, setNow] = useState<Date | null>(null);
   useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock is only safe to read after mount
-    setToday(weekdayOfNow(new Date()));
+    setNow(new Date());
   }, []);
+  const today = now ? weekdayOfNow(now) : null;
+
+  const [showAllFree, setShowAllFree] = useState(false);
+  const freeListId = useId();
 
   // A day picked on another campus may not be published here; fall back to a
   // day this campus actually has.
@@ -96,6 +105,10 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
 
   const weekStart = data.availability?.weekStart ?? "";
   const dayDate = weekStart ? isoDateOf(weekStart, activeDay) : "";
+  // A snapshot from a week that has ended is named as that, not dated as if
+  // the grid were about a day the student could still walk into.
+  const stale = now ? isStaleSnapshot(data.availability?.weekEnd, now) : false;
+  const shownFreeRooms = showAllFree ? freeRooms : freeRooms.slice(0, MAX_FREE_CHIPS);
 
   const cellsFor = (room: Room) =>
     hours.map((hour) => cellState(room, activeDay, hour));
@@ -106,7 +119,11 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
         <div>
           <h2 className="text-lg font-bold text-white">
             Day calendar · {dayName(activeDay)}
-            {dayDate ? (
+            {stale ? (
+              <span className="ml-2 text-xs font-medium text-amber-300">
+                Snapshot from the week of {weekStart}
+              </span>
+            ) : dayDate ? (
               <span className="ml-2 text-xs font-medium text-slate-400">
                 {dayDate}
               </span>
@@ -142,12 +159,14 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
         </div>
       </div>
 
+      {stale ? <StaleSnapshotNotice /> : null}
+
       {freeRooms.length ? (
-        <div className="flex flex-wrap items-center gap-2">
+        <div id={freeListId} className="flex flex-wrap items-center gap-2">
           <span className="text-xs font-semibold uppercase tracking-wide text-emerald-300/90">
             Free at some point:
           </span>
-          {freeRooms.map((room) => (
+          {shownFreeRooms.map((room) => (
             <button
               key={room.room}
               type="button"
@@ -157,6 +176,17 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
               {room.room}
             </button>
           ))}
+          {freeRooms.length > MAX_FREE_CHIPS ? (
+            <button
+              type="button"
+              onClick={() => setShowAllFree((shown) => !shown)}
+              aria-expanded={showAllFree}
+              aria-controls={freeListId}
+              className="px-2 py-1 text-xs font-semibold text-blue-400 hover:text-blue-300"
+            >
+              {showAllFree ? "Show fewer" : `Show all ${freeRooms.length}`}
+            </button>
+          ) : null}
         </div>
       ) : null}
 

@@ -20,11 +20,10 @@ const scarboroughRoomCount = (
 const committedMeta = JSON.parse(
   readFileSync(join(process.cwd(), "data", "meta.json"), "utf8"),
 ) as { classMeetings: number };
-const utmRoomCount = (
-  JSON.parse(readFileSync(join(process.cwd(), "data", "rooms", "UTM.json"), "utf8")) as {
-    rooms: unknown[];
-  }
-).rooms.length;
+const utmRooms = JSON.parse(
+  readFileSync(join(process.cwd(), "data", "rooms", "UTM.json"), "utf8"),
+) as { rooms: unknown[]; weekStart: string; weekEnd: string };
+const utmRoomCount = utmRooms.rooms.length;
 
 /**
  * End-to-end tests against the real dataset in `data/`.
@@ -444,6 +443,46 @@ test.describe("class & room finder", () => {
       ).toHaveAttribute("aria-pressed", "true");
     });
   }
+
+  test("the day calendar names an older snapshot instead of dating it", async ({
+    page,
+  }) => {
+    // Two weeks after the committed snapshot ends, whatever week that is.
+    const later = new Date(`${utmRooms.weekEnd}T10:00:00`);
+    later.setDate(later.getDate() + 14);
+    await page.clock.setFixedTime(later);
+    await page.goto("/#/day/UTM");
+
+    await expect(
+      page.getByRole("heading", { name: /Day calendar/ }),
+    ).toContainText(`Snapshot from the week of ${utmRooms.weekStart}`);
+    await expect(page.getByRole("note")).toContainText(/older week/);
+
+    // The list says the same where it answers "free now".
+    await page.goto("/");
+    await expect(page.getByRole("note")).toContainText(
+      `Snapshot from the week of ${utmRooms.weekStart}`,
+    );
+  });
+
+  test("the day calendar dates a current snapshot and folds its free rooms", async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date(`${utmRooms.weekStart}T10:00:00`));
+    await page.goto("/#/day/UTM");
+
+    const heading = page.getByRole("heading", { name: /Day calendar/ });
+    await expect(heading).toContainText(utmRooms.weekStart);
+    await expect(heading).not.toContainText("Snapshot from");
+    await expect(page.getByRole("note")).toHaveCount(0);
+
+    const toggle = page.getByRole("button", { name: /^Show all \d+$/ });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await toggle.press("Enter");
+    const fewer = page.getByRole("button", { name: "Show fewer" });
+    await expect(fewer).toBeFocused();
+    await expect(fewer).toHaveAttribute("aria-expanded", "true");
+  });
 
   test("the day calendar shows no published hours for a campus without occupancy", async ({
     page,
