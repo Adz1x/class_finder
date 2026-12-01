@@ -6,6 +6,15 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixes
+- **An older room snapshot says so.** When a campus's snapshot ended before the current week, the day calendar shows "Snapshot from the week of …" instead of a date, and the classroom list and timetables carry a notice that hours may differ. UTM and St. George had been showing the week of 2026-10-19 with no such warning.
+- **The weekly refresh survives a force-pushed main.** When `git pull --ff-only` fails, `scripts/weekly-refresh.mjs` fetches and resets to `origin/main`, but only from a clean checkout of `main` with no local merge commits and no commit that origin lacks. Otherwise it stops and says why.
+- **Day calendar free-room chips** show the first 12, with a "Show all N" toggle.
+
+### Automation
+- **Daily staleness check** (`.github/workflows/snapshot-age.yml`): opens a "Room snapshot is stale" issue when the UTM or St. George snapshot ended more than 8 days ago, keeps its description up to date, comments only when the set of stale campuses changes, and closes it once both are current.
+- **End-to-end tests no longer read the live data.** Playwright builds and serves a frozen copy in `tests/fixtures/data/` through `CLASS_FINDER_DATA_DIR`, which defaults to `data/`, so a data refresh cannot break them.
+
 ### Features
 - **Day calendar view**: one grid per campus showing every room against every published hour for the day. Green = free, red = booked, gray = not published. Access via the "Day calendar" button next to the campus tabs, or `#/day/UTM`. Addresses the feedback: "is there a way to see everything in one giant day calendar per campus?". St. George shows "availability not published yet" while the University is not releasing it.
 

@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import Link from "next/link";
 import ClassFinder from "@/components/ClassFinder";
+import { dataDir } from "@/components/lib/data-dir";
 import { readOptionalJson } from "@/components/lib/read-optional-json";
 import type { Room } from "@/components/lib/types";
 
@@ -14,8 +15,7 @@ interface RoomFile {
 }
 
 function loadCampusData(campus: string): { rooms: Room[]; availability: { source: string; sourceUrl: string; weekStart: string; weekEnd: string } | null } {
-  const dataDir = join(process.cwd(), "data");
-  const roomFile = readOptionalJson<RoomFile>(join(dataDir, "rooms", `${campus}.json`));
+  const roomFile = readOptionalJson<RoomFile>(join(dataDir(), "rooms", `${campus}.json`));
   return {
     rooms: roomFile?.rooms ?? [],
     availability: roomFile

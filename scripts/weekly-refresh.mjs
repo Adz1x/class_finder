@@ -6,7 +6,10 @@
  *   npm run data:weekly -- --push    # ...and push (pushing main deploys the site)
  *
  * 1. Brings this checkout up to date (git pull --ff-only), so the commit lands
- *    on top of the daily CI refreshes instead of beside them.
+ *    on top of the daily CI refreshes instead of beside them. If main was
+ *    force-pushed and cannot fast-forward, the checkout is reset to origin/main,
+ *    but only when it is on main, clean, and every local commit is already
+ *    there (scripts/lib/sync-decision.mjs).
  * 2. Opens the UofT sign-in (scripts/auth-session.mjs). Sign in and approve the
  *    Duo push; that is the only thing a person has to do.
  * 3. Runs scripts/refresh-data.mjs for the coming school week: next week on a
@@ -23,6 +26,7 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
+import { decideSync } from "./lib/sync-decision.mjs";
 import { isoLocal, weekFromArgs } from "./lib/week.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
@@ -51,7 +55,38 @@ function fail(message) {
 
 function git(...args) {
   const result = spawnSync("git", args, { cwd: ROOT, encoding: "utf-8" });
-  return { ok: result.status === 0, out: `${result.stdout ?? ""}${result.stderr ?? ""}`.trim() };
+  return {
+    ok: result.status === 0,
+    stdout: result.stdout ?? "",
+    out: `${result.stdout ?? ""}${result.stderr ?? ""}`.trim(),
+  };
+}
+
+/** Recovers from a failed fast-forward, or stops the run saying why it cannot. */
+function resetToOrigin(pullOutput) {
+  const stop = (why) =>
+    fail(`git pull --ff-only failed and ${why}, so nothing was changed:\n${pullOutput}`);
+  // stdout only: a warning on stderr is not a changed path or a commit.
+  const read = (...args) => {
+    const result = git(...args);
+    if (!result.ok) stop(`git ${args.join(" ")} failed (${result.out})`);
+    return result.stdout;
+  };
+
+  read("fetch", "origin");
+  const decision = decideSync({
+    branch: read("rev-parse", "--abbrev-ref", "HEAD"),
+    status: read("status", "--porcelain"),
+    cherry: read("cherry", "origin/main", "HEAD"),
+    merges: read("rev-list", "--merges", "origin/main..HEAD"),
+  });
+  if (!decision.reset) stop(decision.reason);
+
+  const before = read("rev-parse", "--short", "HEAD").trim();
+  read("reset", "--hard", "origin/main");
+  log(
+    `git pull --ff-only failed; reset main from ${before} to origin/main because ${decision.reason}`,
+  );
 }
 
 function node(script, args = [], options = {}) {
@@ -67,7 +102,7 @@ log(`=== weekly refresh for the week of ${WEEK} ===`);
 
 // 1. Up to date with origin.
 const pull = git("pull", "--ff-only");
-if (!pull.ok) fail(`git pull --ff-only failed, so nothing was changed:\n${pull.out}`);
+if (!pull.ok) resetToOrigin(pull.out);
 
 // 2. Sign in. 0: both sessions saved. 3: one saved, so its campus still runs.
 const signIn = node("scripts/auth-session.mjs", [], { timeout: 25 * 60 * 1000 });

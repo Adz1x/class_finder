@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import DayCalendar from "./DayCalendar";
 import WeeklySchedule from "./WeeklySchedule";
 import SectionFinder from "./SectionFinder";
+import StaleSnapshotNotice from "./StaleSnapshotNotice";
 import WindowControl from "./WindowControl";
 import {
   EMPTY_WINDOW,
@@ -32,6 +33,7 @@ import {
   sortRoomsByNextFree,
   timeToMinutes,
 } from "./lib/schedule";
+import { isStaleSnapshot } from "./lib/snapshot";
 import type {
   CampusPayload,
   ClassMeeting,
@@ -227,6 +229,10 @@ export default function ClassFinder() {
   }, [data, activeCampus]);
 
   const campusHasRooms = campusRooms.length > 0;
+  // Room statuses are read by weekday and hour, so a snapshot of an ended week
+  // still answers "free now". It has to say so.
+  const staleSnapshot =
+    campusHasRooms && now !== null && isStaleSnapshot(data?.availability?.weekEnd, now);
 
   const buildings = useMemo(() => buildingSummaries(termClasses), [termClasses]);
 
@@ -679,6 +685,13 @@ export default function ClassFinder() {
       </section>
 
       <main className="max-w-7xl mx-auto w-full px-4 py-6 flex-1">
+        {/* Every view sits under the header's free-room count. The day
+            calendar places the notice under its own heading. */}
+        {staleSnapshot && !loadingCampus && route.mode !== "day" ? (
+          <div className="mb-6">
+            <StaleSnapshotNotice weekStart={data.availability?.weekStart} />
+          </div>
+        ) : null}
         {loadingCampus ? (
           <div className="text-center py-16 bg-slate-900/50 rounded-2xl border border-slate-800">
             <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse inline-block" />

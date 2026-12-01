@@ -268,6 +268,25 @@ describe("ClassFinder", () => {
     );
   });
 
+  it("says nothing about the snapshot's age during the week it covers", async () => {
+    await renderApp();
+
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
+  });
+
+  it("says when free-now answers come from an older week", async () => {
+    vi.setSystemTime(new Date(2026, 10, 30, 9, 0, 0));
+    const user = await renderApp();
+
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "Snapshot from the week of 2026-10-19. The room data is from an older week, so hours may differ.",
+    );
+
+    // Room search results claim a status too, so the notice stays with them.
+    await user.type(screen.getByPlaceholderText(/Search building/i), "MN 2100");
+    expect(screen.getByRole("note")).toBeInTheDocument();
+  });
+
   it("reports a failed data load instead of showing an empty page", async () => {
     vi.stubGlobal(
       "fetch",
