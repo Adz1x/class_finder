@@ -1,0 +1,36 @@
+name: Snapshot age
+
+# St. George and Mississauga room data is refreshed by a task on a person's
+# computer (it needs UofT sign-on), so a run that fails there is invisible
+# here. This job reads the committed snapshots once a day and keeps one issue
+# open while either of them is too old.
+
+on:
+  schedule:
+    - cron: "43 12 * * *" # daily, 12:43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: snapshot-age
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check the room snapshot age
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Open, update or close the staleness issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/check-snapshot-age.mjs

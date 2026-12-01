@@ -369,13 +369,21 @@ job refreshes them every morning and commits only real changes.
 
 **Weekly, on your computer, one sign-in** (`npm run data:weekly`): St. George and
 Mississauga sit behind UofT sign-on, so no credentials are stored in CI. The
-command pulls the latest commits, opens one browser window with both systems
+command pulls the latest commits (if `main` was force-pushed, it resets to
+`origin/main`, but only from a clean checkout of `main` whose commits are all
+already there), opens one browser window with both systems
 (sign in and approve the Duo push; the second tab usually signs itself in),
 captures the coming school week for all three campuses (next week on a
 weekend, the current week on a weekday), runs the dataset checks, and
 commits `data: weekly refresh for week of <Monday>` when room data changed.
 It pushes only with `npm run data:weekly -- --push`, and pushing `main` deploys
 the site. Each run is logged to `~/uoft-classfinder-weekly.log`.
+
+**Daily staleness check** (`.github/workflows/snapshot-age.yml`): when the
+St. George or Mississauga snapshot ended more than 8 days ago, the job opens (or
+comments on) an issue titled "Room snapshot is stale", and closes it once both
+are current again. The app itself marks any snapshot that ended before the
+current week as an older week.
 
 Mississauga is captured by asking Metis for every weekday and hour from 07:00
 to 20:00 directly (`POST /space/index.php`), never from the page's own hour
