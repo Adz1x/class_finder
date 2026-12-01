@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-11-30T19:27:05.290079+00:00",
+  "sessions": [
+    "20269",
+    "20271"
+  ],
+  "snapshotWeekStart": "2026-10-19",
+  "snapshotWeekEnd": "2026-10-23",
+  "snapshotWeekDays": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "courseRowsFetched": 7382,
+  "courseRowsExpected": 7382,
+  "classMeetings": 21367,
+  "rooms": 65,
+  "meetingsWithPublishedRoom": 0,
+  "divisions": [
+    "APSC",
+    "ARCLA",
+    "ARTSC",
+    "ERIN",
+    "FIS",
+    "FPEH",
+    "MUSIC",
+    "SCAR"
+  ],
+  "sourceUrls": {
+    "courses": "https://api.easi.utoronto.ca/ttb/getPageableCourses",
+    "divisions": "https://api.easi.utoronto.ca/ttb/getMatchingDivisions",
+    "referenceData": "https://api.easi.utoronto.ca/ttb/reference-data",
+    "metisSpaceDatabase": "https://metis.utm.utoronto.ca/"
+  },
+  "rawMeetingTimesSeen": 22624,
+  "filterFunnel": {
+    "rawMeetingTimesSeen": 22624,
+    "droppedCancelledSections": 20,
+    "droppedNonPhysicalBuilding": 1011,
+    "droppedInvalidTime": 0,
+    "droppedDuplicate": 226,
+    "classMeetings": 21367
+  },
+  "campusBreakdown": {
+    "SHERIDAN": 94,
+    "UTM": 5172,
+    "UTSC": 3943,
+    "UTSG": 12158
+  }
+}

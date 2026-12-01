@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { dataDir } from "@/components/lib/data-dir";
 import { readOptionalJson } from "@/components/lib/read-optional-json";
 import { join } from "node:path";
 import type {
@@ -76,7 +77,7 @@ interface ClassroomFile {
 }
 
 function loadClassrooms(campus: CampusKey): Classroom[] {
-  const path = join(process.cwd(), "data", "classrooms", `${campus}.json`);
+  const path = join(dataDir(), "classrooms", `${campus}.json`);
   let file: ClassroomFile;
   try {
     file = JSON.parse(readFileSync(path, "utf-8")) as ClassroomFile;
@@ -114,16 +115,16 @@ function load(campus: CampusKey): Bytes {
   const cached = cache.get(campus);
   if (cached) return cached;
 
-  const dataDir = join(process.cwd(), "data");
+  const root = dataDir();
   const classes = readJson<ClassMeeting[]>(
-    join(dataDir, "campus", `${campus}.json`),
+    join(root, "campus", `${campus}.json`),
   );
-  const meta = readJson<Meta>(join(dataDir, "meta.json"));
+  const meta = readJson<Meta>(join(root, "meta.json"));
 
   // A campus with no published occupancy simply has no rooms file. A file
   // that exists but cannot be read still fails loudly.
   const roomFile = readOptionalJson<RoomFile>(
-    join(dataDir, "rooms", `${campus}.json`),
+    join(root, "rooms", `${campus}.json`),
   );
 
   const payload: CampusPayload = {

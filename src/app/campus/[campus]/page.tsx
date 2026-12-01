@@ -2,6 +2,7 @@ import { join } from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import { dataDir } from "@/components/lib/data-dir";
 import { readOptionalJson } from "@/components/lib/read-optional-json";
 import { classroomKey } from "@/components/lib/schedule";
 import type { Room, Classroom } from "@/components/lib/types";
@@ -16,14 +17,14 @@ interface RoomFile {
 }
 
 function loadCampusData(campus: string): { rooms: Room[]; classrooms: Classroom[]; inventorySource: string | null; availability: { source: string; sourceUrl: string; weekStart: string; weekEnd: string } | null } {
-  const dataDir = join(process.cwd(), "data");
-  const roomFile = readOptionalJson<RoomFile>(join(dataDir, "rooms", `${campus}.json`));
+  const root = dataDir();
+  const roomFile = readOptionalJson<RoomFile>(join(root, "rooms", `${campus}.json`));
 
   // A campus without a published inventory has no classrooms file.
   const classroomFile = readOptionalJson<{
     source: string;
     classrooms: Record<string, Omit<Classroom, "building">[]>;
-  }>(join(dataDir, "classrooms", `${campus}.json`));
+  }>(join(root, "classrooms", `${campus}.json`));
 
   const classrooms: Classroom[] = [];
   for (const [building, rooms] of Object.entries(classroomFile?.classrooms ?? {})) {

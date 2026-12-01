@@ -1,32 +1,30 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test } from "@playwright/test";
+import { FIXTURE_DATA_DIR } from "./fixture-data";
 
 /**
- * The Scarborough room count comes from the committed snapshot, not from a
- * number typed into this file. A refresh (npm run data:refresh) changes that
- * count, and a hard-coded assertion would then fail CI for the right reason.
+ * The Scarborough room count comes from the fixture dataset, not from a number
+ * typed into this file.
  */
 const scarboroughRoomCount = (
-  JSON.parse(readFileSync(join(process.cwd(), "data", "rooms", "UTSC.json"), "utf8")) as {
+  JSON.parse(readFileSync(join(FIXTURE_DATA_DIR, "rooms", "UTSC.json"), "utf8")) as {
     rooms: unknown[];
   }
 ).rooms.length;
 
-/**
- * The same rule for the other counts the tests check: they come from the
- * committed dataset, so a refresh cannot break a hard-coded number.
- */
-const committedMeta = JSON.parse(
-  readFileSync(join(process.cwd(), "data", "meta.json"), "utf8"),
+/** The same rule for the other counts and dates the tests check. */
+const fixtureMeta = JSON.parse(
+  readFileSync(join(FIXTURE_DATA_DIR, "meta.json"), "utf8"),
 ) as { classMeetings: number };
 const utmRooms = JSON.parse(
-  readFileSync(join(process.cwd(), "data", "rooms", "UTM.json"), "utf8"),
+  readFileSync(join(FIXTURE_DATA_DIR, "rooms", "UTM.json"), "utf8"),
 ) as { rooms: unknown[]; weekStart: string; weekEnd: string };
 const utmRoomCount = utmRooms.rooms.length;
 
 /**
- * End-to-end tests against the real dataset in `data/`.
+ * End-to-end tests against a frozen copy of the real dataset, in
+ * `tests/fixtures/data/`, so a data refresh cannot break them.
  *
  * They run against the production build, so they also prove the prerendered
  * `/api/schedule` route works.
@@ -394,7 +392,7 @@ test.describe("class & room finder", () => {
       const data = await response.json();
       total += data.classes.length;
     }
-    expect(total).toBe(committedMeta.classMeetings);
+    expect(total).toBe(fixtureMeta.classMeetings);
   });
 
   test("refuses a campus that does not exist", async ({ request }) => {
@@ -447,7 +445,7 @@ test.describe("class & room finder", () => {
   test("the day calendar names an older snapshot instead of dating it", async ({
     page,
   }) => {
-    // Two weeks after the committed snapshot ends, whatever week that is.
+    // Two weeks after the fixture snapshot ends.
     const later = new Date(`${utmRooms.weekEnd}T10:00:00`);
     later.setDate(later.getDate() + 14);
     await page.clock.setFixedTime(later);
