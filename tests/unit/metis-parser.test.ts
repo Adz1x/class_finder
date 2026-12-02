@@ -6,6 +6,8 @@ import {
   cellText,
   decodeEntities,
   metisDateText,
+  metisHour,
+  metisPublishedDates,
   parseMetisPage,
   tableRows,
 } from "../../scripts/lib/metis-parser.mjs";
@@ -78,6 +80,61 @@ describe("parseMetisPage", () => {
 
   it("refuses a results table with no rows and no message", () => {
     expect(parseMetisPage(`<table>${HEADER_ROW}</table>`).kind).toBe("unexpected");
+  });
+});
+
+/** Rows the way Metis prints them: no `</tr>`, so each row ends where the next begins. */
+const UNCLOSED_ROW = (room: string) =>
+  `<tr><td>Wednesday, Dec 02, 2026</td><td>07:00 AM</td><td>8:00 AM</td>` +
+  `<td>Instructional Centre</td><td>${room}</td><td>40</td><td>See image</td>`;
+const UNCLOSED_ROOMS = ["IB 110", "IB 120", "IB 335", "IB 395"];
+
+describe("pages that leave </tr> out", () => {
+  it("reads every free room, not only the last one", () => {
+    const page = `<table>${HEADER_ROW}${UNCLOSED_ROOMS.map(UNCLOSED_ROW).join("\n")}</table>`;
+    const answer = parseMetisPage(page);
+    expect(answer.kind).toBe("rooms");
+    if (answer.kind !== "rooms") return;
+    expect(answer.rows.map((row) => row[4])).toEqual(UNCLOSED_ROOMS);
+  });
+
+  it("still skips the layout row when the results sit in a layout table", () => {
+    const page =
+      `<table class="layout"><tr><td><h2>Classroom Space Database</h2>` +
+      `<table id="results"><tbody>${HEADER_ROW}${UNCLOSED_ROOMS.map(UNCLOSED_ROW).join("")}</tbody></table>` +
+      `</td></tr></table>`;
+    const rows = tableRows(page);
+    expect(rows[0]).toEqual(METIS_HEADERS);
+    expect(rows.slice(1).map((row) => row[4])).toEqual(UNCLOSED_ROOMS);
+  });
+
+  it("reads an unclosed 'No rooms available' row as the message", () => {
+    const page =
+      `<table>${HEADER_ROW}<tr><td colspan="7">No rooms available. ` +
+      `Please see 'More resources' at the top of this page</table>`;
+    expect(parseMetisPage(page).kind).toBe("none");
+  });
+});
+
+describe("what the capture sends and reads", () => {
+  it("sends the hour as two digits, which is the only form Metis answers", () => {
+    expect(metisHour(7)).toBe("07");
+    expect(metisHour(9)).toBe("09");
+    expect(metisHour(13)).toBe("13");
+  });
+
+  it("reads the dates Metis publishes from its date menu", () => {
+    const form =
+      `<select class="form-control" id="sel1" name='date_par' onchange='doAction()'>` +
+      `<option value='2026-12-01' >Tuesday, Dec 01, 2026</option>` +
+      `<option value='2026-12-02' >Wednesday, Dec 02, 2026</option>` +
+      `<option value='2026-12-07' >Monday, Dec 07, 2026</option></select>` +
+      `<select name='building_par'><option value='All'>All</option></select>`;
+    expect(metisPublishedDates(form)).toEqual(["2026-12-01", "2026-12-02", "2026-12-07"]);
+  });
+
+  it("knows no dates on a page without the menu", () => {
+    expect(metisPublishedDates(SIGN_IN_PAGE)).toBeNull();
   });
 });
 
