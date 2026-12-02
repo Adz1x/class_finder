@@ -4,12 +4,17 @@
  *
  *   npm run data:weekly              # sign in, refresh next week, commit here
  *   npm run data:weekly -- --push    # ...and push (pushing main deploys the site)
+ *   npm run data:weekly -- --force   # refresh even when the week is already there
  *
  * 1. Brings this checkout up to date (git pull --ff-only), so the commit lands
  *    on top of the daily CI refreshes instead of beside them. If main was
  *    force-pushed and cannot fast-forward, the checkout is reset to origin/main,
  *    but only when it is on main, clean, and every local commit is already
  *    there (scripts/lib/sync-decision.mjs).
+ *    Then stops with nothing to do when UTM and St. George already hold the
+ *    coming school week. The scheduled task runs on Sunday evening and again on
+ *    Monday and Tuesday, so a missed Duo approval is retried, and the runs after
+ *    the first one that succeeds stop here without opening the sign-in.
  * 2. Opens the UofT sign-in (scripts/auth-session.mjs). Sign in and approve the
  *    Duo push; that is the only thing a person has to do.
  * 3. Runs scripts/refresh-data.mjs for the coming school week: next week on a
@@ -23,7 +28,7 @@
  * Every run appends to ~/uoft-classfinder-weekly.log.
  */
 import { spawnSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
+import { appendFileSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { decideSync } from "./lib/sync-decision.mjs";
@@ -103,6 +108,23 @@ log(`=== weekly refresh for the week of ${WEEK} ===`);
 // 1. Up to date with origin.
 const pull = git("pull", "--ff-only");
 if (!pull.ok) resetToOrigin(pull.out);
+
+// 1b. Nothing to do when the sign-on campuses already hold the week. Only they
+//     need a person (Scarborough refreshes daily in CI), so this is what makes a
+//     retry on Monday or Tuesday safe: it asks for Duo only while it is needed.
+const SIGN_ON_CAMPUSES = ["UTM", "UTSG"];
+function weekStartOf(campus) {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, "data", "rooms", `${campus}.json`), "utf-8")).weekStart;
+  } catch {
+    return null; // missing or unreadable: not current
+  }
+}
+if (!process.argv.includes("--force") && SIGN_ON_CAMPUSES.every((c) => weekStartOf(c) === WEEK)) {
+  log(`UTM and St. George already hold the week of ${WEEK}; nothing to do (--force refreshes anyway)`);
+  log("=== weekly refresh done ===");
+  process.exit(0);
+}
 
 // 2. Sign in. 0: both sessions saved. 3: one saved, so its campus still runs.
 const signIn = node("scripts/auth-session.mjs", [], { timeout: 25 * 60 * 1000 });

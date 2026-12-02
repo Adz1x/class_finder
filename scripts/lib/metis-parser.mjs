@@ -70,12 +70,21 @@ export function cellText(html) {
 }
 
 /**
+ * Where a row ends: at its own `</tr>`, or, when the page leaves `</tr>` out
+ * (legal HTML, and what Metis does), at the next row or the end of its table.
+ */
+const ROW_END = /<\/tr\s*>|<tr\b|<\/t(?:able|body|head|foot)\s*>/gi;
+
+/**
  * The innermost table rows of a page, as lists of cell texts.
  *
  * Old PHP pages often lay themselves out with tables, so a row can contain a
- * whole table. Only rows with no row inside them are returned, and a cell
- * runs to the next cell or the end of its row, so an omitted `</td>` (legal
- * HTML) does not swallow the rest of the row.
+ * whole table: such an outer layout row is skipped. A row runs to its `</tr>`
+ * or, when that is left out, to the next row, so a page that never closes its
+ * rows still yields every row. (Reading to the next `</tr>` instead once made
+ * every row but the last look like a layout row, and the capture kept a single
+ * free room per hour.) A cell runs to the next cell or the end of its row, so
+ * an omitted `</td>` does not swallow the rest of the row either.
  */
 export function tableRows(html) {
   const rows = [];
@@ -83,16 +92,39 @@ export function tableRows(html) {
   let match;
   while ((match = open.exec(html))) {
     const start = match.index + match[0].length;
-    const close = html.toLowerCase().indexOf("</tr>", start);
-    const end = close === -1 ? html.length : close;
+    ROW_END.lastIndex = start;
+    const end = ROW_END.exec(html)?.index ?? html.length;
     const body = html.slice(start, end);
-    if (/<tr\b/i.test(body)) continue; // an outer layout row
+    if (/<table\b/i.test(body)) continue; // an outer layout row
     const cells = [
       ...body.matchAll(/<t[hd]\b[^>]*>([\s\S]*?)(?=<t[hd]\b|<\/t[hd]>|$)/gi),
     ].map((cell) => cellText(cell[1]));
     if (cells.length) rows.push(cells);
   }
   return rows;
+}
+
+/**
+ * The `time_par` value Metis understands for an hour: two digits. It answers
+ * `7` with "No rooms available" and `07` with the free rooms, so an unpadded
+ * hour turns 7, 8 and 9 AM into hours with no free room at all.
+ */
+export function metisHour(hour) {
+  return String(hour).padStart(2, "0");
+}
+
+/**
+ * The dates Metis publishes, read from its own date menu (ISO dates).
+ *
+ * Metis answers a rolling window of school days starting today. A date outside
+ * it is answered with "No rooms available", which is not a fact about the
+ * date, so the capture must not ask about it. Returns null when the page has
+ * no date menu (a sign-in page, an error, a redesign).
+ */
+export function metisPublishedDates(html) {
+  const menu = html.match(/<select\b[^>]*name=["']?date_par\b[^>]*>([\s\S]*?)<\/select>/i);
+  if (!menu) return null;
+  return [...menu[1].matchAll(/<option\b[^>]*value=["']?(\d{4}-\d{2}-\d{2})/gi)].map((m) => m[1]);
 }
 
 /**
