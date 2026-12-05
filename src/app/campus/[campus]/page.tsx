@@ -2,8 +2,10 @@ import { join } from "node:path";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
+import CampusAnswers from "@/components/CampusAnswers";
 import { dataDir } from "@/components/lib/data-dir";
 import { readOptionalJson } from "@/components/lib/read-optional-json";
+import { weekLabel } from "@/components/lib/campus-summary";
 import { classroomKey } from "@/components/lib/schedule";
 import type { Room, Classroom } from "@/components/lib/types";
 
@@ -58,6 +60,22 @@ const CAMPUS_NAMES: Record<string, string> = {
   UTSC: "Scarborough",
 };
 
+/** What students call each campus. */
+const SHORT_NAMES: Record<string, string> = {
+  UTM: "UTM",
+  UTSG: "St. George",
+  UTSC: "UTSC",
+};
+
+const PAGE_HEADINGS: Record<string, string> = {
+  UTM: "Empty classrooms at UTM (Mississauga)",
+  UTSG: "Empty classrooms at St. George (UTSG)",
+  UTSC: "Empty classrooms at UTSC (Scarborough)",
+};
+
+// All three campuses are prerendered, so there is no instant-navigation shell to validate.
+export const instant = false;
+
 export async function generateStaticParams() {
   return [{ campus: "UTM" }, { campus: "UTSG" }, { campus: "UTSC" }];
 }
@@ -70,18 +88,21 @@ export async function generateMetadata({ params }: { params: Promise<{ campus: s
     notFound();
   }
 
-  const name = CAMPUS_NAMES[campus];
   const { rooms, availability } = loadCampusData(campus);
+  const heading = PAGE_HEADINGS[campus];
+  const description = availability
+    ? `Find a study room at ${SHORT_NAMES[campus]}: which of ${rooms.length} classrooms have no booking, hour by hour, for the week of ${weekLabel(availability.weekStart, availability.weekEnd)}. Free student project.`
+    : `Classrooms on the ${CAMPUS_NAMES[campus]} campus. No room occupancy is published.`;
 
   return {
-    title: `UofT ${name} Campus Classrooms – UofT Class & Room Finder`,
-    description: `${rooms.length} classrooms with published occupancy on the ${name} campus. Source: ${availability?.source ?? "no published occupancy"}. Week of ${availability?.weekStart ?? "N/A"} to ${availability?.weekEnd ?? "N/A"}.`,
+    title: `${heading} – UofT Class & Room Finder`,
+    description,
     alternates: {
       canonical: `https://uoftclassfinder.tech/campus/${campus}`,
     },
     openGraph: {
-      title: `UofT ${name} Campus Classrooms`,
-      description: `${rooms.length} classrooms with published occupancy. Source: ${availability?.source ?? "no published occupancy"}.`,
+      title: heading,
+      description,
       type: "website",
       images: ["/og.png"],
     },
@@ -149,9 +170,9 @@ export default async function CampusPage({ params }: { params: Promise<{ campus:
               className="w-10 h-10 rounded-full border border-white/20"
             />
             <div>
-              <h1 className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
+              <p className="text-lg sm:text-xl font-extrabold tracking-tight text-white">
                 UofT Class & Room Finder
-              </h1>
+              </p>
               <p className="text-xs text-blue-200 font-medium">
                 Classroom Availability & Course Schedules
               </p>
@@ -182,9 +203,9 @@ export default async function CampusPage({ params }: { params: Promise<{ campus:
         </nav>
 
         <div className="mb-8">
-          <h2 className="text-3xl font-extrabold text-white">
-            {campus} – {name}
-          </h2>
+          <h1 className="text-3xl font-extrabold text-white">
+            {PAGE_HEADINGS[campus]}
+          </h1>
           <p className="text-slate-300 mt-2">
             {rooms.length} room{rooms.length !== 1 ? "s" : ""} with published occupancy
             {availability
@@ -201,6 +222,19 @@ export default async function CampusPage({ params }: { params: Promise<{ campus:
             </p>
           ) : null}
         </div>
+
+        {availability && rooms.length ? (
+          <CampusAnswers
+            campus={campus}
+            shortName={SHORT_NAMES[campus]}
+            rooms={rooms}
+            availability={availability}
+          />
+        ) : null}
+
+        {grouped.length ? (
+          <h2 className="text-xl font-bold text-white mb-4">All rooms by building</h2>
+        ) : null}
 
         {grouped.length === 0 ? (
           <div className="text-center py-16 bg-slate-900/50 rounded-2xl border border-slate-800">
