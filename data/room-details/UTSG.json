@@ -3687,7 +3687,7 @@
     "lat": 43.660710933566016,
     "lng": -79.39827144959452,
     "capacity": "196",
-    "wheelchairAccessible": true,
+    "wheelchairAccessible": false,
     "photos": [
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP102/MP102_View1.JPG",
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP102/MP102_View2.JPG",
@@ -3703,7 +3703,7 @@
     "lat": 43.660710933566016,
     "lng": -79.39827144959452,
     "capacity": "196",
-    "wheelchairAccessible": true,
+    "wheelchairAccessible": false,
     "photos": [
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP103/MP103_View1.JPG",
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP103/MP103_View2.JPG",
@@ -3767,7 +3767,7 @@
     "lat": 43.660710933566016,
     "lng": -79.39827144959452,
     "capacity": "196",
-    "wheelchairAccessible": true,
+    "wheelchairAccessible": false,
     "photos": [
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP202/MP202_View1.JPG",
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP202/MP202_View2.JPG",
@@ -3783,7 +3783,7 @@
     "lat": 43.660710933566016,
     "lng": -79.39827144959452,
     "capacity": "196",
-    "wheelchairAccessible": true,
+    "wheelchairAccessible": false,
     "photos": [
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP203/MP203_View1.JPG",
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/MP/MP203/MP203_View2.JPG",
