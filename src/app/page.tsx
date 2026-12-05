@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import type { Metadata } from "next";
 import Link from "next/link";
 import ClassFinder from "@/components/ClassFinder";
 import { dataDir } from "@/components/lib/data-dir";
@@ -28,6 +29,10 @@ function loadCampusData(campus: string): { rooms: Room[]; availability: { source
       : null,
   };
 }
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const CAMPUSES = ["UTM", "UTSG", "UTSC"] as const;
 const CAMPUS_NAMES: Record<string, string> = {
