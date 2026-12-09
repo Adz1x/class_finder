@@ -608,6 +608,8 @@ export default function ClassFinder() {
                         ? `${stats.totalRooms} classrooms on ${activeCampus}`
                         : hasWindow
                         ? `${stats.freeRooms} of ${stats.totalRooms} classrooms free for your window on ${activeCampus}`
+                        : staleSnapshot
+                        ? `${stats.totalRooms} classrooms · last published week`
                         : `${stats.freeRooms} of ${stats.totalRooms} classrooms available on ${activeCampus}`
                       : `${termClasses.length} class meetings scheduled on ${activeCampus}`}
                   {" · "}
@@ -661,7 +663,9 @@ export default function ClassFinder() {
                   campusHasRooms
                     ? hasWindow
                       ? "Only show the rooms that are free for the window you named"
-                      : "Only show rooms that are listed as available right now"
+                      : staleSnapshot
+                        ? "Filter the last published week, not live availability"
+                        : "Only show rooms that are listed as available right now"
                     : "Room-level availability is not published for this campus"
                 }
               >
@@ -676,7 +680,9 @@ export default function ClassFinder() {
                   <i className="fa-solid fa-door-open text-emerald-400 text-xs" />
                   {hasWindow
                     ? "Only show rooms free for your window"
-                    : "Only show empty classes right now"}
+                    : staleSnapshot
+                      ? "Only show rooms free that week"
+                      : "Only show empty classes right now"}
                 </span>
               </label>
             ) : null}
@@ -689,7 +695,10 @@ export default function ClassFinder() {
             calendar places the notice under its own heading. */}
         {staleSnapshot && !loadingCampus && route.mode !== "day" ? (
           <div className="mb-6">
-            <StaleSnapshotNotice weekStart={data.availability?.weekStart} />
+            <StaleSnapshotNotice
+              weekStart={data.availability?.weekStart}
+              weekEnd={data.availability?.weekEnd}
+            />
           </div>
         ) : null}
         {loadingCampus ? (
@@ -720,7 +729,8 @@ export default function ClassFinder() {
             }
           />
         ) : route.mode === "list" ? (
-          <ListView            data={data}
+          <ListView
+            data={data}
             ctx={ctx}
             activeTerm={activeTerm}
             buildings={rankedListBuildings}
@@ -731,6 +741,7 @@ export default function ClassFinder() {
             roomMatches={roomMatches}
             classroomMatches={classroomMatches}
             onlyFree={onlyFree && campusHasRooms}
+            staleSnapshot={staleSnapshot}
             window={timeWindow}
             onWindowChange={setTimeWindow}
             onFindSections={(code) =>
@@ -836,6 +847,8 @@ interface ListViewProps {
   window: TimeWindow;
   onWindowChange: (window: TimeWindow) => void;
   onlyFree: boolean;
+  /** The room snapshot ended before this week, so statuses are historical. */
+  staleSnapshot: boolean;
   onOpenCourse: (code: string) => void;
   onOpenRoom: (room: string) => void;
 }
@@ -855,6 +868,7 @@ function ListView({
   window,
   onWindowChange,
   onlyFree,
+  staleSnapshot,
   onOpenCourse,
   onOpenRoom,
 }: ListViewProps) {
@@ -1089,10 +1103,14 @@ function ListView({
                     }
                   >
                     {freeCount} of {rooms.length} free{" "}
-                    {hasWindow ? "for your window" : "now"}
+                    {hasWindow
+                      ? "for your window"
+                      : staleSnapshot
+                        ? "that week"
+                        : "now"}
                   </span>
                 ) : null}
-                {todays.length ? (
+                {todays.length && !staleSnapshot ? (
                   <span
                     className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${
                       inProgress.length === 0
@@ -1138,6 +1156,7 @@ function ListView({
                           classroomKey(room.building, room.room),
                         ) ?? null
                       }
+                      stale={staleSnapshot}
                       onOpen={() => onOpenRoom(room.room)}
                     />
                   );
@@ -1147,7 +1166,9 @@ function ListView({
 
             {rooms.length && onlyFree && !visibleRooms.length ? (
               <p className="text-xs text-slate-400">
-                No rooms in {b.code} are listed as available right now.
+                {staleSnapshot
+                  ? `No rooms in ${b.code} are listed as free that week.`
+                  : `No rooms in ${b.code} are listed as available right now.`}
               </p>
             ) : null}
 
@@ -1289,6 +1310,8 @@ interface RoomCardProps {
   inProgress: ClassMeeting[];
   /** The University's inventory entry for this room, when it publishes one. */
   classroom: Classroom | null;
+  /** The snapshot is from an ended week, so the status is historical. */
+  stale?: boolean;
   onOpen: () => void;
 }
 
@@ -1373,6 +1396,7 @@ function RoomCard({
   next,
   inProgress,
   classroom,
+  stale = false,
   onOpen,
 }: RoomCardProps) {
   let leftBorder = "border-l-4 border-l-emerald-500";
@@ -1408,6 +1432,21 @@ function RoomCard({
     .filter(Boolean)
     .join(" • ");
 
+  // In a historical snapshot the same words mean the snapshot week, not now.
+  const statusLabel = stale
+    ? status.statusTitle === "Occupied"
+      ? "Booked that week"
+      : status.statusTitle === "Available"
+        ? "Free that week"
+        : status.statusTitle
+    : status.statusTitle;
+  const statusDetail = stale
+    ? status.nextFreeText
+        .replace("Free next at", "Free that day at")
+        .replace("No free hour left today", "No free hour left that day")
+        .replace("Free in this hour", "Free in that hour")
+    : status.nextFreeText;
+
   return (
     <button
       type="button"
@@ -1425,7 +1464,7 @@ function RoomCard({
               className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full border font-semibold ${badgeStyle}`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
-              {status.statusTitle}
+              {statusLabel}
             </span>
             <span
               className="text-xs text-slate-400 font-medium hidden md:inline"
@@ -1438,15 +1477,17 @@ function RoomCard({
               {classroom?.type ? ` • ${classroom.type}` : ""}
             </span>
           </div>
-          <p className="text-xs text-slate-400 mt-1">
-            {inProgress.length
-              ? `In progress in this building: ${named.join(" • ")}${
-                  extra > 0 ? ` • +${extra} more` : ""
-                }`
-              : next
-                ? `Next class in this building at ${format12Hour(next.start)}: ${next.courseCode} ${next.sectionName}`
-                : null}
-          </p>
+          {!stale && (inProgress.length || next) ? (
+            <p className="text-xs text-slate-400 mt-1">
+              {inProgress.length
+                ? `In progress in this building: ${named.join(" • ")}${
+                    extra > 0 ? ` • +${extra} more` : ""
+                  }`
+                : next
+                  ? `Next class in this building at ${format12Hour(next.start)}: ${next.courseCode} ${next.sectionName}`
+                  : null}
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -1464,7 +1505,7 @@ function RoomCard({
                 status.state === "busy" ? "text-rose-300" : "text-emerald-300"
               }`}
             >
-              {status.nextFreeText}
+              {statusDetail}
             </div>
           ) : null}
           <div className="text-[11px] text-slate-400 font-medium">

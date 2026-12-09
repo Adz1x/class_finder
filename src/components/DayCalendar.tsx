@@ -104,6 +104,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
   }
 
   const weekStart = data.availability?.weekStart ?? "";
+  const weekEnd = data.availability?.weekEnd ?? "";
   const dayDate = weekStart ? isoDateOf(weekStart, activeDay) : "";
   // A snapshot from a week that has ended is named as that, not dated as if
   // the grid were about a day the student could still walk into.
@@ -121,7 +122,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
             Day calendar · {dayName(activeDay)}
             {stale ? (
               <span className="ml-2 text-xs font-medium text-amber-300">
-                Snapshot from the week of {weekStart}
+                Last published week of {weekStart}
               </span>
             ) : dayDate ? (
               <span className="ml-2 text-xs font-medium text-slate-400">
@@ -159,7 +160,9 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
         </div>
       </div>
 
-      {stale ? <StaleSnapshotNotice /> : null}
+      {stale ? (
+        <StaleSnapshotNotice weekStart={weekStart} weekEnd={weekEnd} />
+      ) : null}
 
       {freeRooms.length ? (
         <div id={freeListId} className="flex flex-wrap items-center gap-2">

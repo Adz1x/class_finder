@@ -46,10 +46,13 @@ describe("DayCalendar", () => {
     renderCalendar(1, new Date(2026, 10, 30, 9, 0, 0));
 
     expect(screen.getByRole("heading")).toHaveTextContent(
-      "Day calendar · MondaySnapshot from the week of 2026-10-19",
+      "Day calendar · MondayLast published week of 2026-10-19",
     );
     expect(screen.getByRole("note")).toHaveTextContent(
-      "The room data is from an older week, so hours may differ.",
+      "Historical snapshot — week of 2026-10-19 to 2026-10-23.",
+    );
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "The published week has ended",
     );
   });
 

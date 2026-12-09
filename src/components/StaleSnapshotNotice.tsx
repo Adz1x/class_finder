@@ -1,8 +1,19 @@
 /**
  * Says that the room data on screen is from a week that has ended, wherever
  * the app answers "is this room free" from it.
+ *
+ * The week has ended, so "free" and "occupied" describe that week rather than
+ * the moment the student is reading. During the exam period that distinction
+ * matters: a room can be listed free in the snapshot and booked for an exam
+ * today. Say so instead of letting the old hours read as live availability.
  */
-export default function StaleSnapshotNotice({ weekStart }: { weekStart?: string }) {
+export default function StaleSnapshotNotice({
+  weekStart,
+  weekEnd,
+}: {
+  weekStart?: string;
+  weekEnd?: string;
+}) {
   return (
     <div
       role="note"
@@ -10,10 +21,22 @@ export default function StaleSnapshotNotice({ weekStart }: { weekStart?: string 
     >
       <i className="fa-solid fa-triangle-exclamation mt-0.5" aria-hidden="true" />
       <p className="leading-relaxed">
-        {weekStart ? (
-          <strong className="font-bold">Snapshot from the week of {weekStart}. </strong>
-        ) : null}
-        The room data is from an older week, so hours may differ.
+        <strong className="font-bold">
+          Historical snapshot
+          {weekStart ? ` — week of ${weekStart}${weekEnd ? ` to ${weekEnd}` : ""}` : ""}.
+        </strong>{" "}
+        The published week has ended, so &ldquo;free&rdquo; and
+        &ldquo;occupied&rdquo; describe that week, not right now. For a final
+        exam, check ACORN or UofT&rsquo;s{" "}
+        <a
+          href="https://www.registrar.utoronto.ca/records-academics/registration-examinations/final-exams/"
+          target="_blank"
+          rel="noreferrer"
+          className="underline font-semibold"
+        >
+          exam schedule
+        </a>
+        .
       </p>
     </div>
   );

@@ -279,8 +279,22 @@ describe("ClassFinder", () => {
     const user = await renderApp();
 
     expect(screen.getByRole("note")).toHaveTextContent(
-      "Snapshot from the week of 2026-10-19. The room data is from an older week, so hours may differ.",
+      /Historical snapshot — week of 2026-10-19 to 2026-10-23\./,
     );
+    expect(screen.getByRole("note")).toHaveTextContent(
+      /describe that week, not right now/,
+    );
+
+    // The header must not call the ended week "available" now.
+    expect(
+      screen.getByText(/classrooms · last published week · Fall 2026/),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByText(/classrooms available on UTM · Fall 2026/),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByText("Only show rooms free that week"),
+    ).toBeInTheDocument();
 
     // Room search results claim a status too, so the notice stays with them.
     await user.type(screen.getByPlaceholderText(/Search building/i), "MN 2100");

@@ -453,13 +453,13 @@ test.describe("class & room finder", () => {
 
     await expect(
       page.getByRole("heading", { name: /Day calendar/ }),
-    ).toContainText(`Snapshot from the week of ${utmRooms.weekStart}`);
-    await expect(page.getByRole("note")).toContainText(/older week/);
+    ).toContainText(`Last published week of ${utmRooms.weekStart}`);
+    await expect(page.getByRole("note")).toContainText(/published week has ended/);
 
     // The list says the same where it answers "free now".
     await page.goto("/");
     await expect(page.getByRole("note")).toContainText(
-      `Snapshot from the week of ${utmRooms.weekStart}`,
+      `Historical snapshot — week of ${utmRooms.weekStart}`,
     );
   });
 
