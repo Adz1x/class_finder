@@ -1,0 +1,75 @@
+{
+  "summary": {
+    "total_findings": 9,
+    "critical": 0,
+    "high": 7,
+    "medium": 2,
+    "low": 0
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "category": "Credential Management",
+      "title": "Potential secrets in .env.local",
+      "description": "Found Potential secret key: 1 potential secret(s) detected",
+      "remediation": "Remove secrets from env files, use secret management, or .gitignore sensitive files"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Credential Management",
+      "title": "Potential secrets in .env.local",
+      "description": "Found JWT token pattern: 1 potential secret(s) detected",
+      "remediation": "Remove secrets from env files, use secret management, or .gitignore sensitive files"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Configuration",
+      "title": "Auto LLM selection",
+      "description": "Agent business_partner uses auto LLM selection",
+      "remediation": "Consider explicit model selection for better control and cost management"
+    },
+    {
+      "severity": "MEDIUM",
+      "category": "Configuration",
+      "title": "Agent planning enabled",
+      "description": "Agent business_partner has planning enabled (may increase token usage)",
+      "remediation": "Monitor token usage and cost implications"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Code Injection Risk",
+      "title": "Unsafe code pattern in security_audit.py",
+      "description": "eval() function usage",
+      "remediation": "Use safer alternatives or add proper sanitization"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Code Injection Risk",
+      "title": "Unsafe code pattern in security_audit.py",
+      "description": "exec() function usage",
+      "remediation": "Use safer alternatives or add proper sanitization"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Code Injection Risk",
+      "title": "Unsafe code pattern in security_audit.py",
+      "description": "__import__() usage",
+      "remediation": "Use safer alternatives or add proper sanitization"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Code Injection Risk",
+      "title": "Unsafe code pattern in security_audit.py",
+      "description": "os.system() usage",
+      "remediation": "Use safer alternatives or add proper sanitization"
+    },
+    {
+      "severity": "HIGH",
+      "category": "Code Injection Risk",
+      "title": "Unsafe code pattern in security_audit.py",
+      "description": "unsafe yaml.load()",
+      "remediation": "Use safer alternatives or add proper sanitization"
+    }
+  ],
+  "risk_score": 55
+}

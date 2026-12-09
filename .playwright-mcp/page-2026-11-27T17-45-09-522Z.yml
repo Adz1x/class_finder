@@ -1,0 +1,187 @@
+- generic [ref=f30e11]:
+  - generic [ref=f30e13]:
+    - link [ref=f30e16] [cursor=pointer]:
+      - /url: /
+      - img "Instagram" [ref=f30e19]
+    - generic [ref=f30e30]:
+      - link "Log In" [ref=f30e32] [cursor=pointer]:
+        - /url: /accounts/login/?next=%2Fuoftclassfinder%2Freel%2FDgJq8y3Nvjp%2F&source=desktop_nav
+      - link "Sign Up" [ref=f30e34] [cursor=pointer]:
+        - /url: /accounts/emailsignup/
+  - main [ref=f30e35]:
+    - dialog [ref=f30e40]:
+      - generic [ref=f30e41]:
+        - button [ref=f30e43] [cursor=pointer]:
+          - img "Close" [ref=f30e45]
+        - generic [ref=f30e49]:
+          - generic [ref=f30e50]:
+            - link [ref=f30e52] [cursor=pointer]:
+              - img "uoftclassfinder's profile picture" [ref=f30e53]
+            - generic [ref=f30e55]:
+              - generic [ref=f30e56]: Never miss a post from uoftclassfinder
+              - generic [ref=f30e57]: Sign up for Instagram to stay in the loop.
+          - generic [ref=f30e59]:
+            - link "Sign up" [ref=f30e62] [cursor=pointer]:
+              - /url: /accounts/emailsignup/
+            - link "Log in" [ref=f30e65] [cursor=pointer]:
+              - /url: /accounts/login/?source=desktop_dynamic_landing_dialog
+    - generic [ref=f30e68]:
+      - group "Video player" [ref=f30e86]:
+        - slider "Adjust volume" [ref=f30e87]:
+          - button [ref=f30e89] [cursor=pointer]:
+            - img "Audio is muted" [ref=f30e90]
+      - generic [ref=f30e93]:
+        - generic [ref=f30e95]:
+          - link [ref=f30e97] [cursor=pointer]:
+            - img "uoftclassfinder's profile picture" [ref=f30e98]
+          - generic [ref=f30e100]:
+            - generic [ref=f30e101]:
+              - link "uoftclassfinder" [ref=f30e104] [cursor=pointer]:
+                - /url: /uoftclassfinder/
+              - generic [ref=f30e108]:
+                - generic [ref=f30e109]: •
+                - button "Follow" [ref=f30e111] [cursor=pointer]
+            - link "Original audio" [ref=f30e116] [cursor=pointer]:
+              - /url: /reels/audio/29343813178579094/
+          - button [ref=f30e122] [cursor=pointer]:
+            - img "More options" [ref=f30e125]
+        - separator [ref=f30e129]
+        - generic [ref=f30e131]:
+          - generic [ref=f30e133]:
+            - link [ref=f30e135] [cursor=pointer]:
+              - /url: /uoftclassfinder/
+              - img "uoftclassfinder's profile picture" [ref=f30e136]
+            - generic [ref=f30e140]:
+              - generic [ref=f30e141]:
+                - link "uoftclassfinder" [ref=f30e142] [cursor=pointer]:
+                  - /url: /uoftclassfinder/
+                - time [ref=f30e147]: 2d
+              - generic [ref=f30e148]:
+                - text: "Our group project meeting was in Mississauga. We live in Scarborough. The project is still in the group chat.Free rooms across UTM, St. George and Scarborough, where UofT publishes them: uoftclassfinder.tech"
+                - link "#UofT" [ref=f30e149] [cursor=pointer]:
+                  - /url: /explore/tags/uoft/
+                - link "#UTM" [ref=f30e150] [cursor=pointer]:
+                  - /url: /explore/tags/utm/
+                - link "#UTSC" [ref=f30e151] [cursor=pointer]:
+                  - /url: /explore/tags/utsc/
+                - link "#GroupProject" [ref=f30e152] [cursor=pointer]:
+                  - /url: /explore/tags/groupproject/
+          - button [ref=f30e154] [cursor=pointer]:
+            - img "Load more comments" [ref=f30e156]
+          - generic [ref=f30e160]:
+            - heading "No comments yet." [level=2] [ref=f30e162]
+            - generic [ref=f30e163]: Start the conversation.
+        - generic [ref=f30e165]:
+          - generic [ref=f30e166]:
+            - generic [ref=f30e167]:
+              - button [ref=f30e170] [cursor=pointer]:
+                - img "Like" [ref=f30e173]
+              - button "7" [ref=f30e175] [cursor=pointer]
+              - button [ref=f30e177] [cursor=pointer]:
+                - img "Comment" [ref=f30e179]
+              - button [ref=f30e181] [cursor=pointer]:
+                - img "Share" [ref=f30e182]
+            - button [ref=f30e186] [cursor=pointer]:
+              - img "Save" [ref=f30e188]
+          - link [ref=f30e192] [cursor=pointer]:
+            - /url: /uoftclassfinder/reel/DgJq8y3Nvjp/
+            - time [ref=f30e194]: 2 days ago
+        - generic [ref=f30e199]:
+          - link "Log in" [ref=f30e200] [cursor=pointer]:
+            - /url: /accounts/login/?next=%2Fuoftclassfinder%2Freel%2FDgJq8y3Nvjp%2F&source=post_comment_input
+          - text: to like or comment.
+  - contentinfo [ref=f30e201]:
+    - generic [ref=f30e202]:
+      - generic [ref=f30e204]:
+        - link "Meta" [ref=f30e206] [cursor=pointer]:
+          - /url: https://about.meta.com/
+        - link "About" [ref=f30e209] [cursor=pointer]:
+          - /url: https://about.instagram.com/
+        - link "Blog" [ref=f30e212] [cursor=pointer]:
+          - /url: https://about.instagram.com/blog/
+        - link "Jobs" [ref=f30e215] [cursor=pointer]:
+          - /url: https://about.instagram.com/about-us/careers
+        - link "Help" [ref=f30e218] [cursor=pointer]:
+          - /url: https://help.instagram.com/
+        - link "API" [ref=f30e221] [cursor=pointer]:
+          - /url: https://developers.facebook.com/docs/instagram
+        - link "Privacy" [ref=f30e224] [cursor=pointer]:
+          - /url: /legal/privacy/
+        - link "Terms" [ref=f30e227] [cursor=pointer]:
+          - /url: /legal/terms/
+        - link "Locations" [ref=f30e230] [cursor=pointer]:
+          - /url: /explore/locations/
+        - link "Popular" [ref=f30e233] [cursor=pointer]:
+          - /url: /popular/
+        - link "Instagram Lite" [ref=f30e236] [cursor=pointer]:
+          - /url: /web/lite/
+        - link "Meta AI" [ref=f30e239] [cursor=pointer]:
+          - /url: https://www.meta.ai/?utm_source=foa_web_footer
+        - link "Muse" [ref=f30e242] [cursor=pointer]:
+          - /url: https://muse.ai/
+        - link "Threads" [ref=f30e245] [cursor=pointer]:
+          - /url: https://www.threads.com/
+        - link "Contact Uploading & Non-Users" [ref=f30e248] [cursor=pointer]:
+          - /url: https://www.facebook.com/help/instagram/261704639352628
+        - link "Meta Verified" [ref=f30e251] [cursor=pointer]:
+          - /url: /accounts/meta_verified/?entrypoint=web_footer
+      - generic [ref=f30e253]:
+        - generic [ref=f30e254] [cursor=pointer]:
+          - generic [ref=f30e255]:
+            - generic [ref=f30e256]: English
+            - img "Down chevron icon" [ref=f30e259]
+          - combobox "Switch Display Language" [ref=f30e261]:
+            - option "Afrikaans"
+            - option "العربية"
+            - option "Čeština"
+            - option "Dansk"
+            - option "Deutsch"
+            - option "Ελληνικά"
+            - option "English" [selected]
+            - option "English (UK)"
+            - option "Español (España)"
+            - option "Español"
+            - option "فارسی"
+            - option "Suomi"
+            - option "Français"
+            - option "עברית"
+            - option "Bahasa Indonesia"
+            - option "Italiano"
+            - option "日本語"
+            - option "한국어"
+            - option "Bahasa Melayu"
+            - option "Norsk"
+            - option "Nederlands"
+            - option "Polski"
+            - option "Português (Brasil)"
+            - option "Português (Portugal)"
+            - option "Русский"
+            - option "Svenska"
+            - option "ภาษาไทย"
+            - option "Filipino"
+            - option "Türkçe"
+            - option "中文(简体)"
+            - option "中文(台灣)"
+            - option "বাংলা"
+            - option "ગુજરાતી"
+            - option "हिन्दी"
+            - option "Hrvatski"
+            - option "Magyar"
+            - option "ಕನ್ನಡ"
+            - option "മലയാളം"
+            - option "मराठी"
+            - option "नेपाली"
+            - option "ਪੰਜਾਬੀ"
+            - option "සිංහල"
+            - option "Slovenčina"
+            - option "தமிழ்"
+            - option "తెలుగు"
+            - option "اردو"
+            - option "Tiếng Việt"
+            - option "中文(香港)"
+            - option "Български"
+            - option "Français (Canada)"
+            - option "Română"
+            - option "Српски"
+            - option "Українська"
+        - generic [ref=f30e262]: © 2026 Instagram from Meta

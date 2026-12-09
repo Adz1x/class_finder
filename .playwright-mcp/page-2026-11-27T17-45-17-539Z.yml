@@ -1,0 +1,252 @@
+- generic [active] [ref=f36e1]:
+  - link "Skip to main content" [ref=f36e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f36e6]:
+    - generic:
+      - generic: UoftClassFinder (u/UoftClassFinder) - Reddit
+      - banner [ref=f36e10]:
+        - navigation [ref=f36e11]:
+          - generic [ref=f36e12]:
+            - button "Open menu" [ref=f36e16] [cursor=pointer]
+            - link "Home" [ref=f36e24] [cursor=pointer]:
+              - /url: https://www.reddit.com/
+          - search [ref=f36e43]:
+            - generic [ref=f36e45]:
+              - generic "Remove u/UoftClassFinder filter and expand search to all of Reddit" [ref=f36e51] [cursor=pointer]:
+                - button [pressed] [ref=f36e52]:
+                  - generic [aria-hidden] [ref=f36e56]: u/UoftClassFinder
+              - textbox "Remove u/UoftClassFinder filter and expand search to all of Reddit" [ref=f36e62]:
+                - /placeholder: Search in ⁨u/UoftClassFinder⁩
+          - generic [ref=f36e63]:
+            - link "Log In" [ref=f36e67] [cursor=pointer]:
+              - /url: https://www.reddit.com/login/
+            - button "Expand user menu" [ref=f36e74] [cursor=pointer]
+      - generic [ref=f36e83]:
+        - main [ref=f36e84]:
+          - generic [ref=f36e85]:
+            - generic [ref=f36e87]:
+              - img "UoftClassFinder u/UoftClassFinder avatar" [ref=f36e89]
+              - generic [ref=f36e93]:
+                - heading "UoftClassFinder" [level=1] [ref=f36e96]
+                - paragraph [ref=f36e99]: u/UoftClassFinder
+            - generic [ref=f36e100]:
+              - generic [ref=f36e102]:
+                - tablist [ref=f36e103]:
+                  - tab [ref=f36e104]:
+                    - link "Overview" [ref=f36e105] [cursor=pointer]:
+                      - /url: /user/UoftClassFinder/
+                  - tab [selected] [ref=f36e109]:
+                    - link "Posts" [ref=f36e110] [cursor=pointer]:
+                      - /url: /user/UoftClassFinder/submitted/
+                  - tab [ref=f36e114]:
+                    - link "Comments" [ref=f36e115] [cursor=pointer]:
+                      - /url: /user/UoftClassFinder/comments/
+                - button "forward" [ref=f36e120] [cursor=pointer]
+                - button "back" [ref=f36e127] [cursor=pointer]
+              - generic:
+                - generic:
+                  - tabpanel
+            - generic [ref=f36e133]:
+              - generic "UoftClassFinder (u/UoftClassFinder) - Reddit"
+              - button "Feed options" [ref=f36e138] [cursor=pointer]
+              - separator [ref=f36e143]
+              - generic [ref=f36e144]:
+                - heading "Feed" [level=1] [ref=f36e146]
+                - generic:
+                  - article [ref=f36e147]:
+                    - generic [ref=f36e148] [cursor=pointer]:
+                      - link "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e149]:
+                        - /url: https://www.reddit.com/r/UTSC/comments/1y4ygco/i_built_a_uoft_empty_class_finder_that_shows/
+                      - generic:
+                        - generic [ref=f36e151]:
+                          - generic [ref=f36e155]:
+                            - link [aria-hidden] [ref=f36e159]:
+                              - /url: https://www.reddit.com/r/UTSC/
+                            - link "r slash UTSC" [ref=f36e165]:
+                              - /url: https://www.reddit.com/r/UTSC/
+                              - generic [ref=f36e166]:
+                                - generic "r slash" [ref=f36e167]: r/
+                                - generic [ref=f36e168]: UTSC
+                            - generic [aria-hidden] [ref=f36e169]: •
+                            - button "Join" [ref=f36e173]
+                            - generic [aria-hidden] [ref=f36e174]: •
+                            - time [ref=f36e178]: 3d
+                            - button "More options" [ref=f36e183]
+                          - generic [ref=f36e189]:
+                            - link "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e191]:
+                              - /url: https://www.reddit.com/r/UTSC/comments/1y4ygco/i_built_a_uoft_empty_class_finder_that_shows/
+                            - generic [ref=f36e192]:
+                              - link "https://i.redd.it/3cz99freuo3i1.png" [ref=f36e194]:
+                                - /url: https://i.redd.it/3cz99freuo3i1.png
+                              - generic [ref=f36e195]:
+                                - generic:
+                                  - link "[removed]":
+                                    - /url: /r/UTSC/comments/1y4ygco/i_built_a_uoft_empty_class_finder_that_shows/
+                        - generic [ref=f36e196]: Sorry, this post was removed by Reddit’s filters.
+                      - generic "Actions available for this post" [ref=f36e203]:
+                        - generic [ref=f36e206]:
+                          - button "Upvote" [ref=f36e207]
+                          - generic [ref=f36e212]: "1"
+                          - button "Downvote" [ref=f36e214]
+                        - link "0 Go to comments" [ref=f36e219]:
+                          - /url: /r/UTSC/comments/1y4ygco/i_built_a_uoft_empty_class_finder_that_shows/
+                          - generic [ref=f36e220]: "0"
+                          - generic [ref=f36e226]: Go to comments
+                        - button "Share" [ref=f36e230]
+                  - separator [ref=f36e237]
+                  - article [ref=f36e238]:
+                    - generic [ref=f36e239] [cursor=pointer]:
+                      - link "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e240]:
+                        - /url: https://www.reddit.com/r/UTMississauga/comments/1y4ye20/i_built_a_uoft_empty_class_finder_that_shows/
+                      - generic [ref=f36e244]:
+                        - link [aria-hidden] [ref=f36e248]:
+                          - /url: https://www.reddit.com/r/UTMississauga/
+                        - link "r slash UTMississauga" [ref=f36e254]:
+                          - /url: https://www.reddit.com/r/UTMississauga/
+                          - generic [ref=f36e255]:
+                            - generic "r slash" [ref=f36e256]: r/
+                            - generic [ref=f36e257]: UTMississauga
+                        - generic [aria-hidden] [ref=f36e258]: •
+                        - button "Join" [ref=f36e262]
+                        - generic [aria-hidden] [ref=f36e263]: •
+                        - time [ref=f36e267]: 3d
+                        - button "More options" [ref=f36e272]
+                      - heading [level=2] [ref=f36e280]:
+                        - link "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e281]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1y4ye20/i_built_a_uoft_empty_class_finder_that_shows/
+                      - img "r/UTMississauga - I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e288]
+                      - generic "Actions available for this post" [ref=f36e290]:
+                        - generic [ref=f36e293]:
+                          - button "Upvote" [ref=f36e294]
+                          - generic [ref=f36e299]: "32"
+                          - button "Downvote" [ref=f36e301]
+                        - link "7 Go to comments" [ref=f36e306]:
+                          - /url: /r/UTMississauga/comments/1y4ye20/i_built_a_uoft_empty_class_finder_that_shows/
+                          - generic [ref=f36e307]: "7"
+                          - generic [ref=f36e313]: Go to comments
+                        - button "Share" [ref=f36e317]
+                  - separator [ref=f36e324]
+                  - article [ref=f36e325]:
+                    - generic [ref=f36e326] [cursor=pointer]:
+                      - link "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e327]:
+                        - /url: https://www.reddit.com/r/UofT/comments/1y4pfhx/i_built_a_uoft_empty_class_finder_that_shows/
+                      - generic:
+                        - generic [ref=f36e329]:
+                          - generic [ref=f36e333]:
+                            - link [aria-hidden] [ref=f36e337]:
+                              - /url: https://www.reddit.com/r/UofT/
+                            - link "r slash UofT" [ref=f36e343]:
+                              - /url: https://www.reddit.com/r/UofT/
+                              - generic [ref=f36e344]:
+                                - generic "r slash" [ref=f36e345]: r/
+                                - generic [ref=f36e346]: UofT
+                            - generic [aria-hidden] [ref=f36e347]: •
+                            - button "Join" [ref=f36e351]
+                            - generic [aria-hidden] [ref=f36e352]: •
+                            - time [ref=f36e356]: 3d
+                            - button "More options" [ref=f36e361]
+                          - generic [ref=f36e367]:
+                            - link "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f36e369]:
+                              - /url: https://www.reddit.com/r/UofT/comments/1y4pfhx/i_built_a_uoft_empty_class_finder_that_shows/
+                            - generic [ref=f36e370]:
+                              - link "https://i.redd.it/6u642q86pm3i1.png" [ref=f36e372]:
+                                - /url: https://i.redd.it/6u642q86pm3i1.png
+                              - generic [ref=f36e373]:
+                                - generic:
+                                  - link "[removed]":
+                                    - /url: /r/UofT/comments/1y4pfhx/i_built_a_uoft_empty_class_finder_that_shows/
+                        - generic [ref=f36e374]: Sorry, this post was removed by Reddit’s filters.
+                      - generic "Actions available for this post" [ref=f36e381]:
+                        - generic [ref=f36e384]:
+                          - button "Upvote" [ref=f36e385]
+                          - generic [ref=f36e390]: "1"
+                          - button "Downvote" [ref=f36e392]
+                        - link "0 Go to comments" [ref=f36e397]:
+                          - /url: /r/UofT/comments/1y4pfhx/i_built_a_uoft_empty_class_finder_that_shows/
+                          - generic [ref=f36e398]: "0"
+                          - generic [ref=f36e404]: Go to comments
+                        - button "Share" [ref=f36e408]
+                  - separator [ref=f36e415]
+        - generic [ref=f36e416]:
+          - complementary "Profile information" [ref=f36e418]:
+            - generic [ref=f36e420]:
+              - generic [ref=f36e421]:
+                - heading "UoftClassFinder" [level=2] [ref=f36e422]
+                - button "Open overflow menu" [ref=f36e428] [cursor=pointer]
+              - button "Follow" [ref=f36e437] [cursor=pointer]
+              - generic [ref=f36e444]:
+                - paragraph [ref=f36e446]: By and for students
+                - separator [ref=f36e447]
+              - generic [ref=f36e448]:
+                - generic [ref=f36e449]:
+                  - paragraph [ref=f36e450]:
+                    - generic [ref=f36e451]: "35"
+                  - paragraph [ref=f36e452]: Karma
+                - generic [ref=f36e454] [cursor=pointer]:
+                  - paragraph [ref=f36e455]: "3"
+                  - paragraph [ref=f36e456]: Contributions
+                - generic [ref=f36e457]:
+                  - paragraph [ref=f36e458]:
+                    - time [ref=f36e461]: 3 d
+                  - paragraph [ref=f36e462]: Reddit Age
+                - generic [ref=f36e464] [cursor=pointer]:
+                  - paragraph [ref=f36e465]:
+                    - generic [ref=f36e466]: "3"
+                  - paragraph [ref=f36e475]: Active in >
+              - separator [ref=f36e476]
+              - heading "Social Links" [level=2] [ref=f36e477]
+              - generic [ref=f36e479]:
+                - link "Visit https://uoftclassfinder.tech" [ref=f36e481] [cursor=pointer]:
+                  - /url: https://uoftclassfinder.tech
+                  - generic [ref=f36e482]: try it out
+                - link "Visit uoftclassfinder on INSTAGRAM" [ref=f36e488] [cursor=pointer]:
+                  - /url: https://instagram.com/uoftclassfinder
+                  - generic [ref=f36e491]:
+                    - img "INSTAGRAM thumbnail" [ref=f36e492]
+                    - text: uoftclassfinder
+                - link "Visit uoftclassfinder on TIKTOK" [ref=f36e494] [cursor=pointer]:
+                  - /url: https://tiktok.com/@uoftclassfinder
+                  - generic [ref=f36e497]:
+                    - img "TIKTOK thumbnail" [ref=f36e498]
+                    - text: uoftclassfinder
+              - separator [ref=f36e499]
+              - heading "Trophy Case" [level=2] [ref=f36e500]
+              - menu [ref=f36e502]:
+                - menuitem "New User"
+          - list [ref=f36e504]:
+            - listitem [ref=f36e505]:
+              - link "Home" [ref=f36e507] [cursor=pointer]:
+                - /url: /?feed=home
+            - listitem [ref=f36e508]:
+              - link "Popular" [ref=f36e510] [cursor=pointer]:
+                - /url: /r/popular/
+            - listitem [ref=f36e511]:
+              - link "News" [ref=f36e513] [cursor=pointer]:
+                - /url: /news/
+            - listitem [ref=f36e514]:
+              - link "Explore" [ref=f36e516] [cursor=pointer]:
+                - /url: /explore/
+            - listitem [ref=f36e517]:
+              - link "Best of Reddit" [ref=f36e519] [cursor=pointer]:
+                - /url: https://www.reddit.com/posts/2026/global/
+            - listitem [ref=f36e520]:
+              - link "Best of Reddit in Portuguese" [ref=f36e522] [cursor=pointer]:
+                - /url: https://www.reddit.com/posts/2026/tl-pt-BR/
+            - listitem [ref=f36e523]:
+              - link "Best of Reddit in German" [ref=f36e525] [cursor=pointer]:
+                - /url: https://www.reddit.com/posts/2026/tl-de/
+            - listitem [ref=f36e526]:
+              - link "Reddit Rules" [ref=f36e528] [cursor=pointer]:
+                - /url: https://www.redditinc.com/policies/content-policy
+            - listitem [ref=f36e529]:
+              - link "Privacy Policy" [ref=f36e531] [cursor=pointer]:
+                - /url: https://www.reddit.com/policies/privacy-policy
+            - listitem [ref=f36e532]:
+              - link "User Agreement" [ref=f36e534] [cursor=pointer]:
+                - /url: https://www.redditinc.com/policies/user-agreement
+            - listitem [ref=f36e535]:
+              - link "Accessibility" [ref=f36e537] [cursor=pointer]:
+                - /url: https://support.reddithelp.com/hc/sections/38303584022676-Accessibility
+            - listitem [ref=f36e538]:
+              - link "Reddit, Inc. © 2026. All rights reserved." [ref=f36e539] [cursor=pointer]:
+                - /url: https://redditinc.com

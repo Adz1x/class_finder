@@ -1,0 +1,840 @@
+- generic [active] [ref=f42e1]:
+  - link "Skip to main content" [ref=f42e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=f42e6]:
+    - generic:
+      - generic: "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough : r/UTMississauga"
+      - banner [ref=f42e10]:
+        - navigation [ref=f42e11]:
+          - generic [ref=f42e12]:
+            - button "Open menu" [ref=f42e16] [cursor=pointer]
+            - link "Home" [ref=f42e24] [cursor=pointer]:
+              - /url: https://www.reddit.com/
+          - search [ref=f42e43]:
+            - generic [ref=f42e45]:
+              - generic "Remove r/UTMississauga filter and expand search to all of Reddit" [ref=f42e51] [cursor=pointer]:
+                - button [pressed] [ref=f42e52]:
+                  - generic [aria-hidden] [ref=f42e56]: r/UTMississauga
+              - textbox "Remove r/UTMississauga filter and expand search to all of Reddit" [ref=f42e62]:
+                - /placeholder: Search in ⁨r/UTMississauga⁩
+          - generic [ref=f42e63]:
+            - link "Log In" [ref=f42e67] [cursor=pointer]:
+              - /url: https://www.reddit.com/login/
+            - button "Expand user menu" [ref=f42e74] [cursor=pointer]
+      - generic [ref=f42e83]:
+        - main [ref=f42e84]:
+          - 'generic "I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough : r/UTMississauga"'
+          - generic [ref=f42e85]:
+            - generic [ref=f42e86]:
+              - generic [ref=f42e87]:
+                - button "Back" [ref=f42e89] [cursor=pointer]
+                - link "Go to UTMississauga" [ref=f42e97] [cursor=pointer]:
+                  - /url: https://www.reddit.com/r/UTMississauga/
+                - group [ref=f42e102]:
+                  - generic [ref=f42e103]:
+                    - link "r/UTMississauga" [ref=f42e107] [cursor=pointer]:
+                      - /url: https://www.reddit.com/r/UTMississauga/
+                    - generic [aria-hidden] [ref=f42e108]: •
+                    - time [ref=f42e110]: 3d ago
+                  - 'link "Author: UoftClassFinder" [ref=f42e116] [cursor=pointer]':
+                    - /url: https://www.reddit.com/user/UoftClassFinder/
+                    - generic [ref=f42e117]: u/UoftClassFinder
+              - button "Open user actions" [ref=f42e122] [cursor=pointer]
+            - 'heading "Post Title: I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [level=1] [ref=f42e129]': I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough
+            - img "r/UTMississauga - I built a UofT empty class finder that shows classroom availability for UTM, St George and Scarborough" [ref=f42e136] [cursor=pointer]
+            - generic [ref=f42e139]:
+              - generic [ref=f42e140]:
+                - paragraph [ref=f42e141]: Hey, I'm the person who built this. Originally I was planning on keeping it for myself but thought id share my work in case it's useful to any students like myself.
+                - paragraph [ref=f42e142]: "What it does:"
+                - paragraph [ref=f42e143]: "- Full timetables for Fall 2026 and Winter 2027: 7,383 courses and 21,408 class meetings"
+                - paragraph [ref=f42e144]: "- Classroom availability where the university publishes it: 65 rooms at UTM, 50 at St. George, 96 at Scarborough"
+                - paragraph [ref=f42e145]: "- Search by course code, building or classroom"
+                - paragraph [ref=f42e146]: "The main design choice: the UofT timetable publishes no room numbers for any of its meeting times. An earlier version of this project generated room numbers and got them wrong, so the site now shows \"room not published\" instead of guessing."
+                - paragraph [ref=f42e147]: "Things to know:"
+                - paragraph [ref=f42e148]: "- Availability is a dated snapshot, not a live feed. The app shows the date for each campus."
+                - paragraph [ref=f42e149]: "- It is open source (MIT) and not affiliated with or endorsed by the University of Toronto."
+                - paragraph [ref=f42e150]:
+                  - text: "- Live:"
+                  - link "https://uoftclassfinder.tech" [ref=f42e151] [cursor=pointer]:
+                    - /url: https://uoftclassfinder.tech/
+                - paragraph [ref=f42e152]:
+                  - text: "- Code:"
+                  - link "https://github.com/Adz1x/class_finder" [ref=f42e153] [cursor=pointer]:
+                    - /url: https://github.com/Adz1x/class_finder
+                - paragraph [ref=f42e154]: I'm happy to answer questions about the data pipeline, or to hear what's missing
+              - button "Read more" [ref=f42e155] [cursor=pointer]
+            - generic "Actions available for this post" [ref=f42e162]:
+              - generic [ref=f42e165]:
+                - button "Upvote" [ref=f42e166] [cursor=pointer]
+                - generic [ref=f42e171]: "32"
+                - button "Downvote" [ref=f42e173] [cursor=pointer]
+              - button "7 Go to comments" [ref=f42e178] [cursor=pointer]:
+                - generic [ref=f42e179]: "7"
+                - generic [ref=f42e185]: Go to comments
+              - button "Share" [ref=f42e189] [cursor=pointer]
+          - generic "Season 3 of Percy Jackson and the Olympians is here. Stream the first two episodes on Disney+." [ref=f42e196]:
+            - generic [ref=f42e197]:
+              - 'link "Advertisement: Season 3 of Percy Jackson and the Olympians is here. Stream the first two episodes on Disney+." [ref=f42e198] [cursor=pointer]':
+                - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+              - generic [ref=f42e199]:
+                - generic [ref=f42e200]:
+                  - link "disneyplus" [ref=f42e203] [cursor=pointer]:
+                    - /url: /user/disneyplus/
+                    - img "u/disneyplus avatar" [ref=f42e206]
+                  - generic [ref=f42e208]: •
+                  - link "Ad" [ref=f42e210] [cursor=pointer]:
+                    - /url: /user/disneyplus/
+                  - link [ref=f42e212] [cursor=pointer]:
+                    - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+                - button "Open user actions" [ref=f42e218] [cursor=pointer]
+              - generic [ref=f42e224]:
+                - generic [ref=f42e225]:
+                  - link "Season 3 of Percy Jackson and the Olympians is here. Stream the first two episodes on Disney+." [ref=f42e227] [cursor=pointer]:
+                    - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+                  - generic [ref=f42e228]:
+                    - link [ref=f42e229] [cursor=pointer]:
+                      - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+                    - generic [ref=f42e230]:
+                      - link "Watch Now" [ref=f42e231] [cursor=pointer]:
+                        - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+                      - link "disneyplus.com" [ref=f42e235] [cursor=pointer]:
+                        - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+                - link [ref=f42e238] [cursor=pointer]:
+                  - /url: https://l.reddit.com/?p=ARKHDQokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGrEMU0lTAQGvwGIF5mdliaDuUpA2SJ2JW6e3vuXQm3sum4fxeEBawOWjUFMOFYZkdTW716ZWDXkMPKuHMU-vSnCv_Xpu4kFQYVKHFFfsVMu06yUFvmmlnDBLG0qDQytX06pXUUoVkIzrKqcHLy4OdxMOQm6y04vehk8pyvjBCpTt0WyFNTzULL6Igz5Xoc3XfYHxp2JeI2HXZaENZqTaGWcyQUkrOuFGglDZJYIaI9AHUfc_2pW8kuTLvog82w6E1Pn3BaMqdxD9jHdICfNIR_emQD5fNCTddUnNyaFUTInd4qATJD8_yRjTa8z_n3ib6dbWR89mfKVPpu4ZsRRMMINzoL_qhC4ZcQO8e4AGpbK2mol6-SypceZYKXc74vSidiw8GZa6KoOTkW13bN4Ig9MRpNXK5blDpcLBz8SVzYqPnBXZUpMqE7FEk2cS5GaWW_YKn8BgF6VeIXyEUsSGUrlAT4u3xA7rUD5zoRmHt_erSaFAEloK3JR-3V6wkNdC8xybYQCU90T4J5NkvgmLw2GDejcSVbdqnKYoWRpL0HHP0XavnTFrRa4ZLyx7uyk0S5WrQYROeOkpgqWSnBUrYEWEx_-S_4RUNNadVv_n2BRsBGetfAE6urAyHlQ41-YPga3Rk0pdJdZxlBgPJVrA433vtuHimsHkpSsfbjH67iRvzmDZil9t3A5pRpFOSzvApxKS_72DP32H3bdNLnAkZuWJz91Qqob3VjySshHNn2elKDKSPTRfRLNkG5xH-p9i0_m8GP3lTugB5Zu9NOykiKI4XR5zjP71cIZSTwh0yJlWh9gcwxC3puTIzIcPCwgt7aCu0Cb-2fDelk0JWJ4tUSqAS4SNxzQAjGC195iwN6MpFMMT3TYqfZF5copxHZTWtvpnR-z9KxnvlPwpFi380OG7OSVU3XuCOcj9olrGlFqg4NKX-lN514SSjY03_xZ9gscW4JlkDEg0qWhAW_e7TRzquOTmDLmaX6WRvcn0ELAJ1eOKJCxjuRNmTp9uq4GYF-lmxBIHV2175xVytEHlv8qPPm2yQ0im3zqNos55HdOme9jI7ziWB-2UKXH4eYpRpCZp4pKwO-VQCguSeimrG_KsSJvR4ms6xhneImv5LpNjOeoGaln6qtBKbKMqGZpOu1pFy27ZbnFEMW_PY63Dsm5jcKieyYXr2vfdKOtM9ObZdgligMJbnIDsDH9-rjZUqGfT_oxvfWCWtk2cFwscbwT-j-jkEp3O6EZD-51kfRyqF3rqG0i20k9o1sx6VFmF7DvwnddwVhPH330g_Xg0s5p9EqYQl_CFGl8z6JIaPD2wNhAS0oqRbVzXyZAAReb9VG3zrIfWdLDuixj5HjMbV9NZON1oltyoccTBFrcPJJJVUj_rbYjPIzuNKJeTgm3Fz1QkwQQ1cDEGO8PGJJ3psL91ykxXYQOUHBnI8LD7ELAtgTYCuN4WuHh1yyl3mqBqHrx4Ko5qeU1ti6u1HWL8HMJ20GuZpgNYCifiNJmDYe9baodP2zDdzdm-9m1dap9zZSDMAwJzj0MiuO0ru1_F-ubodEX3dkpMbbofj1r-EqPLsT80uCEWvFiNJBD_oqr9UwdJyBRjR6Fa97c7L0e0xQkpHej6Zcs3ziJZquNDfAWOepu3TP39y2zGdiORmnp1lxhm2x5gFMBt9W6qFvn0KXOHLf0O7Z22Ww7tFOUtYkCKrdruCtXZMe9BlPLht8kvTEkW2mpOf01aC4SSMbEDB28G32xlT6t4Yjs3tk_eEPLtGDoUbggzPVV5TFYaIBzGwYAPtx5xcE7rboq-0bU6PGR6tBwNYH2PvGziFlahGx-4Jv3sq2gJ-lBtSKsMeqps6Bz28gfjXw0Tubo-_v41mHnnWcN4advoDq7FlQ7zBrNY_hZXLPOlfPIYByoeHGrpvhYPVltVb_f1s4_9u55QPoPXiuuFzZU2mtZQ1geeRfNxEb2Hz4yn16-kEqJqcip53U84L35TxMouwz1wAg_uH425Rf2idZB4T163GPS6ZA44ynWSEmIRkT02bc73MpwMM5U1ywjzQG_BIN_fzxdDOrIrXADphAoWNGjeb_xVurb1XqQFc5C1km9rh9bqvw0V3dNYRCIrbGZNRWZiODFCT0t3RkFuS2p6eWlUOEtfUHl3c1d4NHItU2g0TC00QXRzaw&url=https%3A%2F%2Fad.doubleclick.net%2Fddm%2Ftrackclk%2FN6344.131843.REDDIT.COM%2FB36956768.458143691%3Bdc_trk_aid%3D655544950%3Bdc_trk_cid%3D268669134%3Bdc_lat%3D%3Bdc_rdid%3D%3Btag_for_child_directed_treatment%3D%3Btfua%3D%3Bltd%3D%3Bdc_tdv%3D1%3Frdt_cid%3D5588051263674753543
+                  - 'img "Thumbnail image: Season 3 of Percy Jackson and the Olympians is here. Stream the first two episodes on Disney+." [ref=f42e239]'
+          - generic [ref=f42e241]:
+            - generic:
+              - generic [ref=f42e242]:
+                - button "Button to add a comment" [disabled]:
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - textbox [disabled]:
+                              - /placeholder: Join the conversation
+              - generic [ref=f42e247]:
+                - generic [ref=f42e249]:
+                  - generic [aria-hidden] [ref=f42e250]: "Sort by:"
+                  - button "Sort by Best" [ref=f42e255] [cursor=pointer]:
+                    - generic [ref=f42e256]: Best
+                - button "Search Comments Expand comment search" [ref=f42e264] [cursor=pointer]:
+                  - generic [ref=f42e265]: Search Comments
+                  - generic [ref=f42e272]: Expand comment search
+          - region "Comments" [ref=f42e275]:
+            - heading "Comments Section" [level=1] [ref=f42e276]
+            - article "Comment from Flaky_Comedian_9038 2 days ago" [ref=f42e278]:
+              - generic [ref=f42e279] [cursor=pointer]:
+                - link "Flaky_Comedian_9038's profile --- avatar" [ref=f42e285]:
+                  - /url: https://www.reddit.com/user/Flaky_Comedian_9038/
+                - generic [ref=f42e295]:
+                  - link "Flaky_Comedian_9038's profile" [ref=f42e299]:
+                    - /url: https://www.reddit.com/user/Flaky_Comedian_9038/
+                    - generic [ref=f42e300]: Flaky_Comedian_9038
+                  - generic [aria-hidden] [ref=f42e302]: •
+                  - link [ref=f42e304]:
+                    - /url: https://www.reddit.com/r/UTMississauga/comments/1y4ye20/comment/19t69iycpobs2/
+                    - time [ref=f42e306]: 2d ago
+              - generic [ref=f42e308]:
+                - paragraph [ref=f42e312]: AYOO ill be throwing free concerts and playing games on the projectors TYSM FOR THIS
+                - 'article "Comment thread level 1: Reply from UoftClassFinder 2 days ago" [ref=f42e317]':
+                  - generic [ref=f42e318] [cursor=pointer]:
+                    - link "UoftClassFinder's profile --- avatar" [ref=f42e324]:
+                      - /url: https://www.reddit.com/user/UoftClassFinder/
+                      - img "u/UoftClassFinder avatar" [ref=f42e327]
+                    - generic [ref=f42e331]:
+                      - link "UoftClassFinder's profile" [ref=f42e335]:
+                        - /url: https://www.reddit.com/user/UoftClassFinder/
+                        - generic [ref=f42e336]: UoftClassFinder
+                      - generic "Comment distinguished as the original poster" [ref=f42e340]: OP
+                      - generic [aria-hidden] [ref=f42e341]: •
+                      - link [ref=f42e343]:
+                        - /url: https://www.reddit.com/r/UTMississauga/comments/1y4ye20/comment/19t6dglwaczvk/
+                        - time [ref=f42e345]: 2d ago
+                  - generic [ref=f42e347]:
+                    - paragraph [ref=f42e351]: lol ofc igu, janitor kicked me out of a kn class before for playing lucki too loud
+                    - 'article "Comment thread level 2: Reply from Flaky_Comedian_9038 2 days ago" [ref=f42e356]':
+                      - generic [ref=f42e357] [cursor=pointer]:
+                        - link "Flaky_Comedian_9038's profile --- avatar" [ref=f42e363]:
+                          - /url: https://www.reddit.com/user/Flaky_Comedian_9038/
+                        - generic [ref=f42e373]:
+                          - link "Flaky_Comedian_9038's profile" [ref=f42e377]:
+                            - /url: https://www.reddit.com/user/Flaky_Comedian_9038/
+                            - generic [ref=f42e378]: Flaky_Comedian_9038
+                          - generic [aria-hidden] [ref=f42e380]: •
+                          - link [ref=f42e382]:
+                            - /url: https://www.reddit.com/r/UTMississauga/comments/1y4ye20/comment/19t6gsraj6203/
+                            - time [ref=f42e384]: 2d ago
+                      - paragraph [ref=f42e390]: oh damn😭i was joking anyway!! LOL
+            - article "Comment from NammyMommy 2 days ago" [ref=f42e394]:
+              - generic [ref=f42e395] [cursor=pointer]:
+                - link "NammyMommy's profile --- avatar" [ref=f42e401]:
+                  - /url: https://www.reddit.com/user/NammyMommy/
+                  - img "u/NammyMommy avatar" [ref=f42e404]
+                - generic [ref=f42e408]:
+                  - link "NammyMommy's profile" [ref=f42e412]:
+                    - /url: https://www.reddit.com/user/NammyMommy/
+                    - generic [ref=f42e413]: NammyMommy
+                  - generic [aria-hidden] [ref=f42e415]: •
+                  - link [ref=f42e417]:
+                    - /url: https://www.reddit.com/r/UTMississauga/comments/1y4ye20/comment/19t6pcgk0on1e/
+                    - time [ref=f42e419]: 2d ago
+              - generic [ref=f42e424]:
+                - paragraph [ref=f42e425]: This already exists but this is cool nontheless
+                - paragraph [ref=f42e426]:
+                  - link "https://lsm.utoronto.ca/syncstudy.html" [ref=f42e427] [cursor=pointer]:
+                    - /url: https://lsm.utoronto.ca/syncstudy.html
+                - paragraph [ref=f42e428]:
+                  - link "https://www.utm.utoronto.ca/study-spaces/" [ref=f42e429] [cursor=pointer]:
+                    - /url: https://www.utm.utoronto.ca/study-spaces/
+            - article "Comment from [deleted] 3 days ago" [ref=f42e433]:
+              - generic "[deleted] 3d ago" [ref=f42e434] [cursor=pointer]:
+                - generic [ref=f42e441]:
+                  - generic [ref=f42e442]: "[deleted]"
+                  - generic [aria-hidden] [ref=f42e445]: •
+                  - time [ref=f42e447]: 3d ago
+            - article "Comment from [deleted] 2 days ago" [ref=f42e450]:
+              - generic "[deleted] 2d ago" [ref=f42e451] [cursor=pointer]:
+                - generic [ref=f42e458]:
+                  - generic [ref=f42e459]: "[deleted]"
+                  - generic [aria-hidden] [ref=f42e462]: •
+                  - time [ref=f42e464]: 2d ago
+        - generic [ref=f42e466]:
+          - generic [ref=f42e467]:
+            - complementary "People also ask about section" [ref=f42e468]:
+              - heading "People also ask about section" [level=1] [ref=f42e469]
+              - generic [ref=f42e470]: People also ask about
+              - generic [ref=f42e475]:
+                - link "How to build a class finder tool" [ref=f42e477] [cursor=pointer]:
+                  - /url: https://www.reddit.com/answers/575546ba-dd8f-4cf1-aff2-5d003f715c6c/?q=How+to+build+a+class+finder+tool&source=PDP&ep=pdp_unit&relatedPostId=t3_1y4ye20
+                - link "Best practices for classroom scheduling" [ref=f42e486] [cursor=pointer]:
+                  - /url: https://www.reddit.com/answers/4751e951-ba55-4bb7-b733-2386cffdc24c/?q=Best+practices+for+classroom+scheduling&source=PDP&ep=pdp_unit&relatedPostId=t3_1y4ye20
+                - link "Tips for UTM campus navigation" [ref=f42e495] [cursor=pointer]:
+                  - /url: https://www.reddit.com/answers/eb31c433-46c3-4a91-83c3-e04ce9b5dd02/?q=Tips+for+UTM+campus+navigation&source=PDP&ep=pdp_unit&relatedPostId=t3_1y4ye20
+                - link "Student feedback on class availability" [ref=f42e504] [cursor=pointer]:
+                  - /url: https://www.reddit.com/answers/29517ac7-db64-4807-91fb-3ac3dee771f2/?q=Student+feedback+on+class+availability&source=PDP&ep=pdp_unit&relatedPostId=t3_1y4ye20
+                - link "UTM campus layout improvements" [ref=f42e513] [cursor=pointer]:
+                  - /url: https://www.reddit.com/answers/6e976f96-350b-4720-911b-462cbdc00b4e/?q=UTM+campus+layout+improvements&source=PDP&ep=pdp_unit&relatedPostId=t3_1y4ye20
+            - generic [ref=f42e521]:
+              - complementary "Related Posts Section" [ref=f42e522]:
+                - heading "Related Posts Section" [level=1] [ref=f42e523]: More posts you may like
+                - generic [ref=f42e524]: Related posts
+                - list [ref=f42e530]:
+                  - listitem [ref=f42e531]:
+                    - generic [ref=f42e532]:
+                      - generic [ref=f42e533]:
+                        - link "UofT plagiarism check opt-out" [ref=f42e534] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/premedcanada/comments/1xujh5s/uoft_plagiarism_check_optout/
+                        - generic [ref=f42e537]:
+                          - generic [ref=f42e540]:
+                            - link "r/premedcanada" [ref=f42e541] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/premedcanada/
+                            - generic [aria-hidden] [ref=f42e548]: •
+                            - time [ref=f42e550]: 15d ago
+                          - link [ref=f42e552] [cursor=pointer]:
+                            - /url: /r/premedcanada/comments/1xujh5s/uoft_plagiarism_check_optout/
+                            - heading "List item post - UofT plagiarism check opt-out" [level=3] [ref=f42e555]: UofT plagiarism check opt-out
+                        - generic [ref=f42e557]:
+                          - generic [ref=f42e558]: "5"
+                          - text: upvotes ·
+                          - generic [ref=f42e559]: "7"
+                          - text: comments
+                      - separator [ref=f42e560]
+                  - listitem [ref=f42e561]:
+                    - generic [ref=f42e563]:
+                      - generic:
+                        - 'link "Advertisement: Explore AI ideas for marketers" [ref=f42e564] [cursor=pointer]':
+                          - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                        - generic [ref=f42e565]:
+                          - generic [ref=f42e566]:
+                            - generic [ref=f42e567]:
+                              - generic [ref=f42e568]:
+                                - generic [ref=f42e569]:
+                                  - link "u/shopify avatar shopify" [ref=f42e572] [cursor=pointer]:
+                                    - /url: /user/shopify/
+                                    - img "u/shopify avatar" [ref=f42e575]
+                                    - generic [ref=f42e576]: shopify
+                                  - generic [ref=f42e577]: •
+                                  - link "Ad" [ref=f42e579] [cursor=pointer]:
+                                    - /url: /user/shopify/
+                                  - link [ref=f42e581] [cursor=pointer]:
+                                    - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                                - button "Open user actions" [ref=f42e587] [cursor=pointer]
+                              - link "Explore AI ideas for marketers" [ref=f42e594] [cursor=pointer]:
+                                - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                                - generic "Explore AI ideas for marketers" [ref=f42e595]
+                            - link [ref=f42e598] [cursor=pointer]:
+                              - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                              - 'img "Thumbnail image: Explore AI ideas for marketers" [ref=f42e600]'
+                          - generic [ref=f42e601]:
+                            - link [ref=f42e602] [cursor=pointer]:
+                              - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                            - generic [ref=f42e603]:
+                              - link "shopify.com" [ref=f42e605] [cursor=pointer]:
+                                - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                              - link "Learn More" [ref=f42e606] [cursor=pointer]:
+                                - /url: https://l.reddit.com/?p=ARK1DAokMjc4YTdmNWMtMDI1Ni00ODAxLTk4NWMtMzFjYzJjOGUxNGEzGt8LU0lTAQElpVr8clZ3zVMq2KNNV5UNbywRZjRZH8w8vF0eP0OTzoej5WtI0vAIVK2A1cY_rZghUue2joVoideQcCtPdBGrG49b3x5zrFM-bVo83ycq2HVf5eZ2MZeCZV6V0hJ-KYJxomTPfbKOzVuf_FMsznkZhhNs_roqN7N_m61eIkMjxPHDiBIfIE5fG1W973PgL9g34B-Jtw3iWrSDvlCbB5u2BYcjxaSzRWxoz5RKK0vErQeZiIuL081PwUbt4dxc9TjOG7Pd0VKwpa1L2N4NnHsaEu6GQmbOyrkX04WMncSjdvwv97nHBjwz0QB8LhrMcRUqI0iR7-uVYbCnNVbTi4m2jNUvH8VyeHGP0BdW5m_Un2mtaokTB_X2YEJs1W9P_rQqeSw-I3VBPNq_kRkGseqKMHFAIPviW925gTVHuj7a2-VVwAGMdLbbGkez8I1FiyUhOD7xLuXVvsUISQqls-ISLY15jrgc9Kb9JLdS04EwACXkY-XfimJiD3W0k7vIUkgqB-DUKK8mfOpYzp0TKtCfECa-VpHuPMk-gnZgn0OZSed25Sh038rnFGzWekAYESMSuSrgeUT8wpxpANTN3XbfjGskdXDiETNrZOzQw1XBHbwNDf1rWChPqbOPsW61Bs6x0vIluZPadOeIHdvFm4gcO6TXGZ-hvVQvoA2VV0fVLkM1_jcauhPYFBkSCnoy_RfTzZ2-JHY0BDhRoVezygjVB_-xz8Mxv36mLHlvNgbGzVmGaZZG4ArhV5q2ftAxW_kiyKhL-KZJmm0j0pFd2XzHfQyISyDBkDvhOpWXCi6ouplzJDBvPlsWA5G7DnajvcX-ZrvFfKdp7ChgAgfzwbe3Gp1XPFXeYWifjRdV-2e44SofqModu3ljlnBXMXj8E7rs2GL4bbwJ2Lj0fZ99lAvCW3GxmYqY9sqwcWo_zOKLhzm8shY3v0Tn_6T0I8sYAcGzBAm5MqFiklvP-uPz24w6FcJiNNa-5dChi9a2JJePLoQrYlOhcWtvmK-voYyKdw8uWrqFGWDgxKfDbdgQQwLyNbTXH3IeWCztaHabvAwoQo7f_hsYy0U_mr25Irr5ooxu5GFPzl8ES5xzep2XD60lg9FB6tZnfizOlsJkWCSFRHofU4qR6f1BSC9KY2WWKt6Gjd8M0z7i74iJhjK-25Mq78SS3o-pg2Ia3nKSgsiQsENzh1wHZ43iHlqEpd0XqwG8sTkxbvCdkt6g8wMqRhOOktBLGXMS-BfomLXRLVPyV4m1-np87tWwr22oSfTaw8vwZrRSTmpWn_ZPxwPI1R8ljv1UcpsGlfZAer5OM4JvYEi0CP6dpIutPEoVeg5leZQpAwKC_-DBnLqLuhD-jcp0FY5pg9gsA8Zu9gyWm8Q01cT5svPVze2l7703dIlYmJ-wdAjU63xoBVqWIdi2qVkF9WFKWBrDW7KwRosu1pj0KS4VcZYikkt1GuL6WPgDAUOo1dfdLb8MLhlinju4m05hFstt5Rt1LTiBCQU8EKELCagxSsqTcORXV46q5IVwaccUgrrZK0MAl6QFGchjn9oa1H3_SyndZxag9HoscAq9_RBoFe0Ni1IBwJ1y-bKc4VrZzMxUwNGlSWNHrjY-UjZtufPtW5WPENaRd_I5QV1uiCEj0s4oJnsvQB_hjfq6vL8aBXLpY4hVDuMk2TK0a2LWeKV-jPZMKe3wz92wCgkHGCzIcCvvNaBW75-XWNdOuI9CvC1k3OiMrsBmkF4Orfda77s3L2-6la48NpbAVac0uVcR7FNSZRe7ZLwqyQRsAWjxCrfK1Z6_ynnKTeg7f7F1Z2wJEYu0lDLp-NRVoj2koL_vUX7NPLLkIbdkaxlkLTZwhXp25AleHNP1lCMEEI-DDM9a_-HnX89FL6BMZaD1mD6Br1ZhYOcHlhWsxrENdAfRBF7rMmMeXBXivS0hNztl8b85PM-rnrurtNUaCHot14g49hZsg7jCcPBjQKDS-JKBH4zfC7QFP1u2IitsZk1FZmI4MUJPS3dGQW5Lanp5aVQ4S19QeXdzV3g0ci1TaDRMLTRBdHNr&url=https%3A%2F%2Fwww.shopify.com%2Fblog%2Fai-business-ideas%3Frdt_cid%3D5803759656811733950%26utm_campaign%3D2612863396795625393%26utm_content%3D2614270675582976795%26utm_medium%3Dcpc%26utm_source%3Dreddit%26utm_term%3Dpaid_dv
+                    - separator [ref=f42e609]
+                  - listitem [ref=f42e610]:
+                    - generic [ref=f42e611]:
+                      - generic [ref=f42e612]:
+                        - link "Is UTSC as academically hard as UofT St George?" [ref=f42e613] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTSC/comments/1v8ndad/is_utsc_as_academically_hard_as_uoft_st_george/
+                        - generic [ref=f42e616]:
+                          - generic [ref=f42e619]:
+                            - link "r/UTSC" [ref=f42e620] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTSC/
+                            - generic [aria-hidden] [ref=f42e625]: •
+                            - time [ref=f42e627]: 4mo ago
+                          - link [ref=f42e629] [cursor=pointer]:
+                            - /url: /r/UTSC/comments/1v8ndad/is_utsc_as_academically_hard_as_uoft_st_george/
+                            - heading "List item post - Is UTSC as academically hard as UofT St George?" [level=3] [ref=f42e632]: Is UTSC as academically hard as UofT St George?
+                        - generic [ref=f42e634]:
+                          - generic [ref=f42e635]: "10"
+                          - text: upvotes ·
+                          - generic [ref=f42e636]: "10"
+                          - text: comments
+                      - separator [ref=f42e637]
+                  - listitem [ref=f42e638]:
+                    - generic [ref=f42e639]:
+                      - generic [ref=f42e640]:
+                        - link "Second Academic Integrity Concern at UTM- Worried About Possible Consequences" [ref=f42e641] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1ty62uq/second_academic_integrity_concern_at_utm_worried/
+                        - generic [ref=f42e644]:
+                          - generic [ref=f42e647]:
+                            - link "r/UTMississauga" [ref=f42e648] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e653]: •
+                            - time [ref=f42e655]: 6mo ago
+                          - link [ref=f42e657] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1ty62uq/second_academic_integrity_concern_at_utm_worried/
+                            - heading "List item post - Second Academic Integrity Concern at UTM- Worried About Pos..." [level=3] [ref=f42e660]: Second Academic Integrity Concern at UTM- Worried About Possible Consequences
+                        - generic [ref=f42e662]:
+                          - generic [ref=f42e663]: "13"
+                          - text: upvotes ·
+                          - generic [ref=f42e664]: "9"
+                          - text: comments
+                      - separator [ref=f42e665]
+                  - listitem
+                  - listitem [ref=f42e666]:
+                    - generic [ref=f42e667]:
+                      - generic [ref=f42e668]:
+                        - link "(UTSG)Found a student ID in front of university college building" [ref=f42e669] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UofT/comments/1x6kdt6/utsgfound_a_student_id_in_front_of_university/
+                        - generic [ref=f42e671]:
+                          - generic [ref=f42e672]:
+                            - generic [ref=f42e675]:
+                              - link "r/UofT" [ref=f42e676] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/UofT/
+                              - generic [aria-hidden] [ref=f42e681]: •
+                              - time [ref=f42e683]: 1mo ago
+                            - link [ref=f42e685] [cursor=pointer]:
+                              - /url: /r/UofT/comments/1x6kdt6/utsgfound_a_student_id_in_front_of_university/
+                              - heading "List item post - (UTSG)Found a student ID in front of university college bui..." [level=3] [ref=f42e688]: (UTSG)Found a student ID in front of university college building
+                          - link "r/UofT - (UTSG)Found a student ID in front of university college building" [ref=f42e691] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/UofT/comments/1x6kdt6/utsgfound_a_student_id_in_front_of_university/
+                            - img "r/UofT - (UTSG)Found a student ID in front of university college building" [ref=f42e692]
+                        - generic [ref=f42e694]:
+                          - generic [ref=f42e695]: "43"
+                          - text: upvotes ·
+                          - generic [ref=f42e696]: "13"
+                          - text: comments
+                      - separator [ref=f42e697]
+                  - listitem [ref=f42e698]:
+                    - generic [ref=f42e699]:
+                      - generic [ref=f42e700]:
+                        - 'link "Forma: freeform whiteboard for tasks, notes and project tracking. Now free!" [ref=f42e701] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/macapps/comments/1xzb070/forma_freeform_whiteboard_for_tasks_notes_and/
+                        - generic [ref=f42e703]:
+                          - generic [ref=f42e704]:
+                            - generic [ref=f42e707]:
+                              - link "r/macapps" [ref=f42e708] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/macapps/
+                              - generic [aria-hidden] [ref=f42e713]: •
+                              - time [ref=f42e715]: 9d ago
+                            - link [ref=f42e717] [cursor=pointer]:
+                              - /url: /r/macapps/comments/1xzb070/forma_freeform_whiteboard_for_tasks_notes_and/
+                              - 'heading "List item post - Forma: freeform whiteboard for tasks, notes and project tra..." [level=3] [ref=f42e720]': "Forma: freeform whiteboard for tasks, notes and project tracking. Now free!"
+                          - 'link "r/macapps - Forma: freeform whiteboard for tasks, notes and project tracking. Now free!" [ref=f42e723] [cursor=pointer]':
+                            - /url: https://www.reddit.com/r/macapps/comments/1xzb070/forma_freeform_whiteboard_for_tasks_notes_and/
+                            - 'img "r/macapps - Forma: freeform whiteboard for tasks, notes and project tracking. Now free!" [ref=f42e724]'
+                        - generic [ref=f42e726]:
+                          - generic [ref=f42e727]: "14"
+                          - text: upvotes ·
+                          - generic [ref=f42e728]: "12"
+                          - text: comments
+                      - separator [ref=f42e729]
+                  - listitem [ref=f42e730]:
+                    - generic [ref=f42e731]:
+                      - generic [ref=f42e732]:
+                        - link "I made a free ISC 2027 timetable page with a countdown to every paper (no sign-in)" [ref=f42e733] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/ISCNERDS/comments/1y05olj/i_made_a_free_isc_2027_timetable_page_with_a/
+                        - generic [ref=f42e736]:
+                          - generic [ref=f42e739]:
+                            - link "r/ISCNERDS" [ref=f42e740] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/ISCNERDS/
+                            - generic [aria-hidden] [ref=f42e745]: •
+                            - time [ref=f42e747]: 8d ago
+                          - link [ref=f42e749] [cursor=pointer]:
+                            - /url: /r/ISCNERDS/comments/1y05olj/i_made_a_free_isc_2027_timetable_page_with_a/
+                            - heading "List item post - I made a free ISC 2027 timetable page with a countdown to e..." [level=3] [ref=f42e752]: I made a free ISC 2027 timetable page with a countdown to every paper (no sign-in)
+                        - generic [ref=f42e754]:
+                          - generic [ref=f42e755]: "9"
+                          - text: upvotes ·
+                          - generic [ref=f42e756]: "17"
+                          - text: comments
+                      - separator [ref=f42e757]
+                  - listitem [ref=f42e758]:
+                    - generic [ref=f42e759]:
+                      - generic [ref=f42e760]:
+                        - link "Declaration of Absence on test Day, is it academic misconduct?" [ref=f42e761] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1xy5iw9/declaration_of_absence_on_test_day_is_it_academic/
+                        - generic [ref=f42e764]:
+                          - generic [ref=f42e767]:
+                            - link "r/UTMississauga" [ref=f42e768] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e773]: •
+                            - time [ref=f42e775]: 11d ago
+                          - link [ref=f42e777] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1xy5iw9/declaration_of_absence_on_test_day_is_it_academic/
+                            - heading "List item post - Declaration of Absence on test Day, is it academic miscondu..." [level=3] [ref=f42e780]: Declaration of Absence on test Day, is it academic misconduct?
+                        - generic [ref=f42e782]:
+                          - generic [ref=f42e783]: "6"
+                          - text: upvotes ·
+                          - generic [ref=f42e784]: "10"
+                          - text: comments
+                      - separator [ref=f42e785]
+                  - listitem [ref=f42e786]:
+                    - generic [ref=f42e787]:
+                      - generic [ref=f42e788]:
+                        - link "What's with the UTM library not being silent whereas other schools you can hear a pin drop" [ref=f42e789] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1suqxlo/whats_with_the_utm_library_not_being_silent/
+                        - generic [ref=f42e792]:
+                          - generic [ref=f42e795]:
+                            - link "r/UTMississauga" [ref=f42e796] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e801]: •
+                            - time [ref=f42e803]: 7mo ago
+                          - link [ref=f42e805] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1suqxlo/whats_with_the_utm_library_not_being_silent/
+                            - heading "List item post - What's with the UTM library not being silent whereas other ..." [level=3] [ref=f42e808]: What's with the UTM library not being silent whereas other schools you can hear a pin drop
+                        - generic [ref=f42e810]:
+                          - generic [ref=f42e811]: "27"
+                          - text: upvotes ·
+                          - generic [ref=f42e812]: "14"
+                          - text: comments
+                      - separator [ref=f42e813]
+                  - listitem
+                  - listitem [ref=f42e814]:
+                    - generic [ref=f42e815]:
+                      - generic [ref=f42e816]:
+                        - link "do you consider/call yourself a uoft student, or a utm student?" [ref=f42e817] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1xlz43d/do_you_considercall_yourself_a_uoft_student_or_a/
+                        - generic [ref=f42e820]:
+                          - generic [ref=f42e823]:
+                            - link "r/UTMississauga" [ref=f42e824] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e829]: •
+                            - time [ref=f42e831]: 25d ago
+                          - link [ref=f42e833] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1xlz43d/do_you_considercall_yourself_a_uoft_student_or_a/
+                            - heading "List item post - do you consider/call yourself a uoft student, or a utm stud..." [level=3] [ref=f42e836]: do you consider/call yourself a uoft student, or a utm student?
+                        - generic [ref=f42e838]:
+                          - generic [ref=f42e839]: "26"
+                          - text: upvotes ·
+                          - generic [ref=f42e840]: "21"
+                          - text: comments
+                      - separator [ref=f42e841]
+                  - listitem [ref=f42e842]:
+                    - generic [ref=f42e843]:
+                      - generic [ref=f42e844]:
+                        - link "UTM students, what was your gr12 grade to get into UTM?" [ref=f42e845] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1xykie8/utm_students_what_was_your_gr12_grade_to_get_into/
+                        - generic [ref=f42e848]:
+                          - generic [ref=f42e851]:
+                            - link "r/UTMississauga" [ref=f42e852] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e857]: •
+                            - time [ref=f42e859]: 10d ago
+                          - link [ref=f42e861] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1xykie8/utm_students_what_was_your_gr12_grade_to_get_into/
+                            - heading "List item post - UTM students, what was your gr12 grade to get into UTM?" [level=3] [ref=f42e864]: UTM students, what was your gr12 grade to get into UTM?
+                        - generic [ref=f42e866]:
+                          - generic [ref=f42e867]: "6"
+                          - text: upvotes ·
+                          - generic [ref=f42e868]: "40"
+                          - text: comments
+                      - separator [ref=f42e869]
+                  - listitem [ref=f42e870]:
+                    - generic [ref=f42e871]:
+                      - generic [ref=f42e872]:
+                        - link "Some photos I’ve taken on campus" [ref=f42e873] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1rs23db/some_photos_ive_taken_on_campus/
+                        - generic [ref=f42e875]:
+                          - generic [ref=f42e876]:
+                            - generic [ref=f42e879]:
+                              - link "r/UTMississauga" [ref=f42e880] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/UTMississauga/
+                              - generic [aria-hidden] [ref=f42e885]: •
+                              - time [ref=f42e887]: 9mo ago
+                            - link [ref=f42e889] [cursor=pointer]:
+                              - /url: /r/UTMississauga/comments/1rs23db/some_photos_ive_taken_on_campus/
+                              - heading "List item post - Some photos I’ve taken on campus" [level=3] [ref=f42e892]: Some photos I’ve taken on campus
+                          - link "r/UTMississauga - Some photos I’ve taken on campus" [ref=f42e895] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/UTMississauga/comments/1rs23db/some_photos_ive_taken_on_campus/
+                            - img "r/UTMississauga - Some photos I’ve taken on campus" [ref=f42e896]
+                        - generic [ref=f42e898]:
+                          - generic [ref=f42e899]: "285"
+                          - text: upvotes ·
+                          - generic [ref=f42e900]: "20"
+                          - text: comments
+                      - separator [ref=f42e901]
+                  - listitem [ref=f42e902]:
+                    - generic [ref=f42e903]:
+                      - generic [ref=f42e904]:
+                        - link "I built a calendar timeline for my time-blind ADHD brain, with desktop widgets to keep upcoming events in sight" [ref=f42e905] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/SideProject/comments/1y1lax7/i_built_a_calendar_timeline_for_my_timeblind_adhd/
+                        - generic [ref=f42e907]:
+                          - generic [ref=f42e908]:
+                            - generic [ref=f42e911]:
+                              - link "r/SideProject" [ref=f42e912] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/SideProject/
+                              - generic [aria-hidden] [ref=f42e917]: •
+                              - time [ref=f42e919]: 7d ago
+                            - link [ref=f42e921] [cursor=pointer]:
+                              - /url: /r/SideProject/comments/1y1lax7/i_built_a_calendar_timeline_for_my_timeblind_adhd/
+                              - heading "List item post - I built a calendar timeline for my time-blind ADHD brain, w..." [level=3] [ref=f42e924]: I built a calendar timeline for my time-blind ADHD brain, with desktop widgets to keep upcoming events in sight
+                          - link "r/SideProject - I built a calendar timeline for my time-blind ADHD brain, with desktop widgets to keep upcoming events in sight" [ref=f42e927] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/SideProject/comments/1y1lax7/i_built_a_calendar_timeline_for_my_timeblind_adhd/
+                            - img "r/SideProject - I built a calendar timeline for my time-blind ADHD brain, with desktop widgets to keep upcoming events in sight" [ref=f42e928]
+                        - generic [ref=f42e930]:
+                          - generic [ref=f42e931]: "1"
+                          - text: upvote ·
+                          - generic [ref=f42e932]: "1"
+                          - text: comment
+                      - separator [ref=f42e933]
+                  - listitem [ref=f42e934]:
+                    - generic [ref=f42e935]:
+                      - generic [ref=f42e936]:
+                        - link "I got tired of not knowing what a model costs before switching to it, so I built a tiny pi extension that shows real pricing in the model picker (300 lines)" [ref=f42e937] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/PiCodingAgent/comments/1w65uyb/i_got_tired_of_not_knowing_what_a_model_costs/
+                        - generic [ref=f42e939]:
+                          - generic [ref=f42e940]:
+                            - generic [ref=f42e943]:
+                              - link "r/PiCodingAgent" [ref=f42e944] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/PiCodingAgent/
+                              - generic [aria-hidden] [ref=f42e949]: •
+                              - time [ref=f42e951]: 3mo ago
+                            - link [ref=f42e953] [cursor=pointer]:
+                              - /url: /r/PiCodingAgent/comments/1w65uyb/i_got_tired_of_not_knowing_what_a_model_costs/
+                              - heading "List item post - I got tired of not knowing what a model costs before switch..." [level=3] [ref=f42e956]: I got tired of not knowing what a model costs before switching to it, so I built a tiny pi extension that shows real pricing in the model picker (300 lines)
+                          - link "r/PiCodingAgent - I got tired of not knowing what a model costs before switching to it, so I built a tiny pi extension that shows real pricing in the model picker (300 lines)" [ref=f42e959] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/PiCodingAgent/comments/1w65uyb/i_got_tired_of_not_knowing_what_a_model_costs/
+                            - img "r/PiCodingAgent - I got tired of not knowing what a model costs before switching to it, so I built a tiny pi extension that shows real pricing in the model picker (300 lines)" [ref=f42e960]
+                        - generic [ref=f42e962]:
+                          - generic [ref=f42e963]: "8"
+                          - text: upvotes ·
+                          - generic [ref=f42e964]: "5"
+                          - text: comments
+                      - separator [ref=f42e965]
+                  - listitem [ref=f42e966]:
+                    - generic [ref=f42e967]:
+                      - generic [ref=f42e968]:
+                        - 'link "UTAlert: Shelter in place at Mississauga Campus (McLuhan Court)" [ref=f42e969] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/UofT/comments/1xmhilm/utalert_shelter_in_place_at_mississauga_campus/
+                        - generic [ref=f42e971]:
+                          - generic [ref=f42e972]:
+                            - generic [ref=f42e975]:
+                              - link "r/UofT" [ref=f42e976] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/UofT/
+                              - generic [aria-hidden] [ref=f42e981]: •
+                              - time [ref=f42e983]: 25d ago
+                            - link [ref=f42e985] [cursor=pointer]:
+                              - /url: /r/UofT/comments/1xmhilm/utalert_shelter_in_place_at_mississauga_campus/
+                              - 'heading "List item post - UTAlert: Shelter in place at Mississauga Campus (McLuhan Co..." [level=3] [ref=f42e988]': "UTAlert: Shelter in place at Mississauga Campus (McLuhan Court)"
+                          - 'link "r/UofT - UTAlert: Shelter in place at Mississauga Campus (McLuhan Court)" [ref=f42e991] [cursor=pointer]':
+                            - /url: https://www.reddit.com/r/UofT/comments/1xmhilm/utalert_shelter_in_place_at_mississauga_campus/
+                            - 'img "r/UofT - UTAlert: Shelter in place at Mississauga Campus (McLuhan Court)" [ref=f42e992]'
+                        - generic [ref=f42e994]:
+                          - generic [ref=f42e995]: "381"
+                          - text: upvotes ·
+                          - generic [ref=f42e996]: "64"
+                          - text: comments
+                      - separator [ref=f42e997]
+                  - listitem [ref=f42e998]:
+                    - generic [ref=f42e999]:
+                      - generic [ref=f42e1000]:
+                        - link "To all professors and TAs give your insight!" [ref=f42e1001] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1xpcpbg/to_all_professors_and_tas_give_your_insight/
+                        - generic [ref=f42e1004]:
+                          - generic [ref=f42e1007]:
+                            - link "r/UTMississauga" [ref=f42e1008] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e1013]: •
+                            - time [ref=f42e1015]: 21d ago
+                          - link [ref=f42e1017] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1xpcpbg/to_all_professors_and_tas_give_your_insight/
+                            - heading "List item post - To all professors and TAs give your insight!" [level=3] [ref=f42e1020]: To all professors and TAs give your insight!
+                        - generic [ref=f42e1022]:
+                          - generic [ref=f42e1023]: "46"
+                          - text: upvotes ·
+                          - generic [ref=f42e1024]: "41"
+                          - text: comments
+                      - separator [ref=f42e1025]
+                  - listitem [ref=f42e1026]:
+                    - generic [ref=f42e1027]:
+                      - generic [ref=f42e1028]:
+                        - link "I made a UTM app for figuring out what to do between classes" [ref=f42e1029] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1w12n87/i_made_a_utm_app_for_figuring_out_what_to_do/
+                        - generic [ref=f42e1032]:
+                          - generic [ref=f42e1035]:
+                            - link "r/UTMississauga" [ref=f42e1036] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e1041]: •
+                            - time [ref=f42e1043]: 3mo ago
+                          - link [ref=f42e1045] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1w12n87/i_made_a_utm_app_for_figuring_out_what_to_do/
+                            - heading "List item post - I made a UTM app for figuring out what to do between classes" [level=3] [ref=f42e1048]: I made a UTM app for figuring out what to do between classes
+                        - generic [ref=f42e1050]:
+                          - generic [ref=f42e1051]: "36"
+                          - text: upvotes ·
+                          - generic [ref=f42e1052]: "18"
+                          - text: comments
+                      - separator [ref=f42e1053]
+                  - listitem [ref=f42e1054]:
+                    - generic [ref=f42e1055]:
+                      - generic [ref=f42e1056]:
+                        - 'link "Case 1741: Student recommended for expulsion after their public web page and resume, found by a U of T staff, claimed to be an alumni with a high GPA, though they didn''t graduate and had a very low GPA" [ref=f42e1057] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/UofT/comments/1xxa3a4/case_1741_student_recommended_for_expulsion_after/
+                        - generic [ref=f42e1060]:
+                          - generic [ref=f42e1063]:
+                            - link "r/UofT" [ref=f42e1064] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UofT/
+                            - generic [aria-hidden] [ref=f42e1069]: •
+                            - time [ref=f42e1071]: 12d ago
+                          - link [ref=f42e1073] [cursor=pointer]:
+                            - /url: /r/UofT/comments/1xxa3a4/case_1741_student_recommended_for_expulsion_after/
+                            - 'heading "List item post - Case 1741: Student recommended for expulsion after their pu..." [level=3] [ref=f42e1076]': "Case 1741: Student recommended for expulsion after their public web page and resume, found by a U of T staff, claimed to be an alumni with a high GPA, though they didn't graduate and had a very low GPA"
+                        - generic [ref=f42e1078]:
+                          - generic [ref=f42e1079]: "317"
+                          - text: upvotes ·
+                          - generic [ref=f42e1080]: "44"
+                          - text: comments
+                      - separator [ref=f42e1081]
+                  - listitem [ref=f42e1082]:
+                    - generic [ref=f42e1083]:
+                      - generic [ref=f42e1084]:
+                        - link "Made a small local app to search my scanned PDFs (OCR, everything stays on your machine)" [ref=f42e1085] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/SideProject/comments/1wclqgw/made_a_small_local_app_to_search_my_scanned_pdfs/
+                        - generic [ref=f42e1088]:
+                          - generic [ref=f42e1091]:
+                            - link "r/SideProject" [ref=f42e1092] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/SideProject/
+                            - generic [aria-hidden] [ref=f42e1097]: •
+                            - time [ref=f42e1099]: 3mo ago
+                          - link [ref=f42e1101] [cursor=pointer]:
+                            - /url: /r/SideProject/comments/1wclqgw/made_a_small_local_app_to_search_my_scanned_pdfs/
+                            - heading "List item post - Made a small local app to search my scanned PDFs (OCR, ever..." [level=3] [ref=f42e1104]: Made a small local app to search my scanned PDFs (OCR, everything stays on your machine)
+                        - generic [ref=f42e1106]:
+                          - generic [ref=f42e1107]: "6"
+                          - text: upvotes ·
+                          - generic [ref=f42e1108]: "1"
+                          - text: comment
+                      - separator [ref=f42e1109]
+                  - listitem [ref=f42e1110]:
+                    - generic [ref=f42e1111]:
+                      - generic [ref=f42e1112]:
+                        - link "Test tomorrow that's worth 20% of the grade and I've done 0 studying" [ref=f42e1113] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1x4demm/test_tomorrow_thats_worth_20_of_the_grade_and_ive/
+                        - generic [ref=f42e1115]:
+                          - generic [ref=f42e1116]:
+                            - generic [ref=f42e1119]:
+                              - link "r/UTMississauga" [ref=f42e1120] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/UTMississauga/
+                              - generic [aria-hidden] [ref=f42e1125]: •
+                              - time [ref=f42e1127]: 2mo ago
+                            - link [ref=f42e1129] [cursor=pointer]:
+                              - /url: /r/UTMississauga/comments/1x4demm/test_tomorrow_thats_worth_20_of_the_grade_and_ive/
+                              - heading "List item post - Test tomorrow that's worth 20% of the grade and I've done 0..." [level=3] [ref=f42e1132]: Test tomorrow that's worth 20% of the grade and I've done 0 studying
+                          - link "r/UTMississauga - Test tomorrow that's worth 20% of the grade and I've done 0 studying" [ref=f42e1135] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/UTMississauga/comments/1x4demm/test_tomorrow_thats_worth_20_of_the_grade_and_ive/
+                            - img "r/UTMississauga - Test tomorrow that's worth 20% of the grade and I've done 0 studying" [ref=f42e1136]
+                        - generic [ref=f42e1138]:
+                          - generic [ref=f42e1139]: "104"
+                          - text: upvotes ·
+                          - generic [ref=f42e1140]: "21"
+                          - text: comments
+                      - separator [ref=f42e1141]
+                  - listitem [ref=f42e1142]:
+                    - generic [ref=f42e1143]:
+                      - generic [ref=f42e1144]:
+                        - 'link "I open-sourced my Tauri v2 desktop app: a non-destructive duplicate photo finder" [ref=f42e1145] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/tauri/comments/1wy52xf/i_opensourced_my_tauri_v2_desktop_app_a/
+                        - generic [ref=f42e1148]:
+                          - generic [ref=f42e1151]:
+                            - link "r/tauri" [ref=f42e1152] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/tauri/
+                            - generic [aria-hidden] [ref=f42e1159]: •
+                            - time [ref=f42e1161]: 2mo ago
+                          - link [ref=f42e1163] [cursor=pointer]:
+                            - /url: /r/tauri/comments/1wy52xf/i_opensourced_my_tauri_v2_desktop_app_a/
+                            - 'heading "List item post - I open-sourced my Tauri v2 desktop app: a non-destructive d..." [level=3] [ref=f42e1166]': "I open-sourced my Tauri v2 desktop app: a non-destructive duplicate photo finder"
+                        - generic [ref=f42e1168]:
+                          - generic [ref=f42e1169]: "5"
+                          - text: upvotes
+                      - separator [ref=f42e1170]
+                  - listitem [ref=f42e1171]:
+                    - generic [ref=f42e1172]:
+                      - generic [ref=f42e1173]:
+                        - 'link "I got a custom firmware running on a CMF Watch Pro (Gen 1 / D395) — it now boots a version number that doesn''t exist officially. Next stop: adding features" [ref=f42e1174] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/Gadgetbridge/comments/1wqoke9/i_got_a_custom_firmware_running_on_a_cmf_watch/
+                        - generic [ref=f42e1176]:
+                          - generic [ref=f42e1177]:
+                            - generic [ref=f42e1180]:
+                              - link "r/Gadgetbridge" [ref=f42e1181] [cursor=pointer]:
+                                - /url: https://www.reddit.com/r/Gadgetbridge/
+                              - generic [aria-hidden] [ref=f42e1186]: •
+                              - time [ref=f42e1188]: 2mo ago
+                            - link [ref=f42e1190] [cursor=pointer]:
+                              - /url: /r/Gadgetbridge/comments/1wqoke9/i_got_a_custom_firmware_running_on_a_cmf_watch/
+                              - heading "List item post - I got a custom firmware running on a CMF Watch Pro (Gen 1 /..." [level=3] [ref=f42e1193]: "I got a custom firmware running on a CMF Watch Pro (Gen 1 / D395) — it now boots a version number that doesn't exist officially. Next stop: adding features"
+                          - 'link "r/Gadgetbridge - I got a custom firmware running on a CMF Watch Pro (Gen 1 / D395) — it now boots a version number that doesn''t exist officially. Next stop: adding features" [ref=f42e1196] [cursor=pointer]':
+                            - /url: https://www.reddit.com/r/Gadgetbridge/comments/1wqoke9/i_got_a_custom_firmware_running_on_a_cmf_watch/
+                            - 'img "r/Gadgetbridge - I got a custom firmware running on a CMF Watch Pro (Gen 1 / D395) — it now boots a version number that doesn''t exist officially. Next stop: adding features" [ref=f42e1197]'
+                        - generic [ref=f42e1199]:
+                          - generic [ref=f42e1200]: "16"
+                          - text: upvotes ·
+                          - generic [ref=f42e1201]: "5"
+                          - text: comments
+                      - separator [ref=f42e1202]
+                  - listitem [ref=f42e1203]:
+                    - generic [ref=f42e1204]:
+                      - generic [ref=f42e1205]:
+                        - link "UTM grads, do you say U of T or UTM in job interviews?" [ref=f42e1206] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/UTMississauga/comments/1x4zj6c/utm_grads_do_you_say_u_of_t_or_utm_in_job/
+                        - generic [ref=f42e1209]:
+                          - generic [ref=f42e1212]:
+                            - link "r/UTMississauga" [ref=f42e1213] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/UTMississauga/
+                            - generic [aria-hidden] [ref=f42e1218]: •
+                            - time [ref=f42e1220]: 2mo ago
+                          - link [ref=f42e1222] [cursor=pointer]:
+                            - /url: /r/UTMississauga/comments/1x4zj6c/utm_grads_do_you_say_u_of_t_or_utm_in_job/
+                            - heading "List item post - UTM grads, do you say U of T or UTM in job interviews?" [level=3] [ref=f42e1225]: UTM grads, do you say U of T or UTM in job interviews?
+                        - generic [ref=f42e1227]:
+                          - generic [ref=f42e1228]: "23"
+                          - text: upvotes ·
+                          - generic [ref=f42e1229]: "25"
+                          - text: comments
+                      - separator [ref=f42e1230]
+                  - listitem [ref=f42e1231]:
+                    - generic [ref=f42e1232]:
+                      - generic [ref=f42e1233]:
+                        - 'link "Desktop pet that mirrors opencode: one week later: 89 states, a website, and a mac build :D" [ref=f42e1234] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/opencodeCLI/comments/1xxjrdb/desktop_pet_that_mirrors_opencode_one_week_later/
+                        - generic [ref=f42e1237]:
+                          - generic [ref=f42e1240]:
+                            - link "r/opencodeCLI" [ref=f42e1241] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/opencodeCLI/
+                            - generic [aria-hidden] [ref=f42e1246]: •
+                            - time [ref=f42e1248]: 11d ago
+                          - link [ref=f42e1250] [cursor=pointer]:
+                            - /url: /r/opencodeCLI/comments/1xxjrdb/desktop_pet_that_mirrors_opencode_one_week_later/
+                            - 'heading "List item post - Desktop pet that mirrors opencode: one week later: 89 state..." [level=3] [ref=f42e1253]': "Desktop pet that mirrors opencode: one week later: 89 states, a website, and a mac build :D"
+                        - generic [ref=f42e1255]:
+                          - generic [ref=f42e1256]: "4"
+                          - text: upvotes
+                      - separator [ref=f42e1257]
+                  - listitem [ref=f42e1258]:
+                    - generic [ref=f42e1259]:
+                      - generic [ref=f42e1260]:
+                        - link "as a utm student that used to stalk this subreddit religiously" [ref=f42e1261] [cursor=pointer]:
+                          - /url: https://www.reddit.com/r/OntarioGrade12s/comments/1xouxa4/as_a_utm_student_that_used_to_stalk_this/
+                        - generic [ref=f42e1264]:
+                          - generic [ref=f42e1267]:
+                            - link "r/OntarioGrade12s" [ref=f42e1268] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/OntarioGrade12s/
+                            - generic [aria-hidden] [ref=f42e1273]: •
+                            - time [ref=f42e1275]: 22d ago
+                          - link [ref=f42e1277] [cursor=pointer]:
+                            - /url: /r/OntarioGrade12s/comments/1xouxa4/as_a_utm_student_that_used_to_stalk_this/
+                            - heading "List item post - as a utm student that used to stalk this subreddit religiou..." [level=3] [ref=f42e1280]: as a utm student that used to stalk this subreddit religiously
+                        - generic [ref=f42e1282]:
+                          - generic [ref=f42e1283]: "31"
+                          - text: upvotes ·
+                          - generic [ref=f42e1284]: "15"
+                          - text: comments
+                      - separator [ref=f42e1285]
+                  - listitem [ref=f42e1286]:
+                    - generic [ref=f42e1288]:
+                      - 'link "Just wanna share: we just opened a new study hub around UST!" [ref=f42e1289] [cursor=pointer]':
+                        - /url: https://www.reddit.com/r/USTFreedomWall/comments/1wpo4eb/just_wanna_share_we_just_opened_a_new_study_hub/
+                      - generic [ref=f42e1291]:
+                        - generic [ref=f42e1292]:
+                          - generic [ref=f42e1295]:
+                            - link "r/USTFreedomWall" [ref=f42e1296] [cursor=pointer]:
+                              - /url: https://www.reddit.com/r/USTFreedomWall/
+                            - generic [aria-hidden] [ref=f42e1301]: •
+                            - time [ref=f42e1303]: 2mo ago
+                          - link [ref=f42e1305] [cursor=pointer]:
+                            - /url: /r/USTFreedomWall/comments/1wpo4eb/just_wanna_share_we_just_opened_a_new_study_hub/
+                            - 'heading "List item post - Just wanna share: we just opened a new study hub around UST!" [level=3] [ref=f42e1308]': "Just wanna share: we just opened a new study hub around UST!"
+                        - 'link "r/USTFreedomWall - Just wanna share: we just opened a new study hub around UST!" [ref=f42e1311] [cursor=pointer]':
+                          - /url: https://www.reddit.com/r/USTFreedomWall/comments/1wpo4eb/just_wanna_share_we_just_opened_a_new_study_hub/
+                          - 'img "r/USTFreedomWall - Just wanna share: we just opened a new study hub around UST!" [ref=f42e1312]'
+                      - generic [ref=f42e1314]:
+                        - generic [ref=f42e1315]: "103"
+                        - text: upvotes ·
+                        - generic [ref=f42e1316]: "10"
+                        - text: comments
+              - complementary "Community information" [ref=f42e1317]:
+                - generic [ref=f42e1319]:
+                  - heading "Community Info Section" [level=1] [ref=f42e1320]
+                  - generic [ref=f42e1321]:
+                    - generic [ref=f42e1322]:
+                      - link "r/UTMississauga" [ref=f42e1323] [cursor=pointer]:
+                        - /url: /r/UTMississauga/
+                      - 'button "Community status: New UTM subreddit - welcome!" [ref=f42e1327] [cursor=pointer]'
+                    - button "Join" [ref=f42e1331] [cursor=pointer]
+                  - generic [ref=f42e1332]:
+                    - generic [ref=f42e1333]: University of Toronto Mississauga
+                    - generic [ref=f42e1335]: Students of the University of Toronto Mississauga! We talk about anything and everything related to the University of Toronto's Mississauga campus (UTM)
+                    - button "Show more" [ref=f42e1336] [cursor=pointer]
+                    - generic: Public
+          - list [ref=f42e1345]:
+            - listitem [ref=f42e1346]:
+              - link "Home" [ref=f42e1348] [cursor=pointer]:
+                - /url: /?feed=home
+            - listitem [ref=f42e1349]:
+              - link "Popular" [ref=f42e1351] [cursor=pointer]:
+                - /url: /r/popular/
+            - listitem [ref=f42e1352]:
+              - link "News" [ref=f42e1354] [cursor=pointer]:
+                - /url: /news/
+            - listitem [ref=f42e1355]:
+              - link "Explore" [ref=f42e1357] [cursor=pointer]:
+                - /url: /explore/
+            - listitem [ref=f42e1358]:
+              - link "Best of Reddit" [ref=f42e1360] [cursor=pointer]:
+                - /url: https://www.reddit.com/posts/2026/global/
+            - listitem [ref=f42e1361]:
+              - link "Best of Reddit in Portuguese" [ref=f42e1363] [cursor=pointer]:
+                - /url: https://www.reddit.com/posts/2026/tl-pt-BR/
+            - listitem [ref=f42e1364]:
+              - link "Best of Reddit in German" [ref=f42e1366] [cursor=pointer]:
+                - /url: https://www.reddit.com/posts/2026/tl-de/
+            - listitem [ref=f42e1367]:
+              - link "Reddit Rules" [ref=f42e1369] [cursor=pointer]:
+                - /url: https://www.redditinc.com/policies/content-policy
+            - listitem [ref=f42e1370]:
+              - link "Privacy Policy" [ref=f42e1372] [cursor=pointer]:
+                - /url: https://www.reddit.com/policies/privacy-policy
+            - listitem [ref=f42e1373]:
+              - link "User Agreement" [ref=f42e1375] [cursor=pointer]:
+                - /url: https://www.redditinc.com/policies/user-agreement
+            - listitem [ref=f42e1376]:
+              - link "Accessibility" [ref=f42e1378] [cursor=pointer]:
+                - /url: https://support.reddithelp.com/hc/sections/38303584022676-Accessibility
+            - listitem [ref=f42e1379]:
+              - link "Reddit, Inc. © 2026. All rights reserved." [ref=f42e1380] [cursor=pointer]:
+                - /url: https://redditinc.com

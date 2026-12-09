@@ -1,0 +1,186 @@
+- generic [ref=f28e11]:
+  - generic [ref=f28e13]:
+    - link [ref=f28e16] [cursor=pointer]:
+      - /url: /
+      - img "Instagram" [ref=f28e19]
+    - generic [ref=f28e30]:
+      - link "Log In" [ref=f28e32] [cursor=pointer]:
+        - /url: /accounts/login/?next=%2Fuoftclassfinder%2Freel%2FDgK5hptN1oC%2F&source=desktop_nav
+      - link "Sign Up" [ref=f28e34] [cursor=pointer]:
+        - /url: /accounts/emailsignup/
+  - main [ref=f28e35]:
+    - dialog [ref=f28e40]:
+      - generic [ref=f28e41]:
+        - button [ref=f28e43] [cursor=pointer]:
+          - img "Close" [ref=f28e45]
+        - generic [ref=f28e49]:
+          - generic [ref=f28e50]:
+            - link [ref=f28e52] [cursor=pointer]:
+              - img "uoftclassfinder's profile picture" [ref=f28e53]
+            - generic [ref=f28e55]:
+              - generic [ref=f28e56]: Never miss a post from uoftclassfinder
+              - generic [ref=f28e57]: Sign up for Instagram to stay in the loop.
+          - generic [ref=f28e59]:
+            - link "Sign up" [ref=f28e62] [cursor=pointer]:
+              - /url: /accounts/emailsignup/
+            - link "Log in" [ref=f28e65] [cursor=pointer]:
+              - /url: /accounts/login/?source=desktop_dynamic_landing_dialog
+    - generic [ref=f28e68]:
+      - img "Video by Adam on November 25, 2026. May be a cartoon of text." [ref=f28e76]
+      - generic [ref=f28e79]:
+        - generic [ref=f28e81]:
+          - link [ref=f28e83] [cursor=pointer]:
+            - img "uoftclassfinder's profile picture" [ref=f28e84]
+          - generic [ref=f28e86]:
+            - generic [ref=f28e87]:
+              - link "uoftclassfinder" [ref=f28e90] [cursor=pointer]:
+                - /url: /uoftclassfinder/
+              - generic [ref=f28e94]:
+                - generic [ref=f28e95]: •
+                - button "Follow" [ref=f28e97] [cursor=pointer]
+            - link "Original audio" [ref=f28e102] [cursor=pointer]:
+              - /url: /reels/audio/29297792936526706/
+          - button [ref=f28e108] [cursor=pointer]:
+            - img "More options" [ref=f28e111]
+        - separator [ref=f28e115]
+        - generic [ref=f28e117]:
+          - generic [ref=f28e119]:
+            - link [ref=f28e121] [cursor=pointer]:
+              - /url: /uoftclassfinder/
+              - img "uoftclassfinder's profile picture" [ref=f28e122]
+            - generic [ref=f28e126]:
+              - generic [ref=f28e127]:
+                - link "uoftclassfinder" [ref=f28e128] [cursor=pointer]:
+                  - /url: /uoftclassfinder/
+                - time [ref=f28e133]: 2d
+              - generic [ref=f28e134]:
+                - text: she had every seat for 4 seconds 😭 send this to whoever would fall for it
+                - link "#librarylife" [ref=f28e135] [cursor=pointer]:
+                  - /url: /explore/tags/librarylife/
+                - link "#exams" [ref=f28e136] [cursor=pointer]:
+                  - /url: /explore/tags/exams/
+                - link "#studentslife" [ref=f28e137] [cursor=pointer]:
+                  - /url: /explore/tags/studentslife/
+                - link "#uoft" [ref=f28e138] [cursor=pointer]:
+                  - /url: /explore/tags/uoft/
+                - link "#animations" [ref=f28e139] [cursor=pointer]:
+                  - /url: /explore/tags/animations/
+          - button [ref=f28e141] [cursor=pointer]:
+            - img "Load more comments" [ref=f28e143]
+          - generic [ref=f28e147]:
+            - heading "No comments yet." [level=2] [ref=f28e149]
+            - generic [ref=f28e150]: Start the conversation.
+        - generic [ref=f28e152]:
+          - generic [ref=f28e153]:
+            - generic [ref=f28e154]:
+              - button [ref=f28e157] [cursor=pointer]:
+                - img "Like" [ref=f28e160]
+              - button "50" [ref=f28e162] [cursor=pointer]
+              - button [ref=f28e164] [cursor=pointer]:
+                - img "Comment" [ref=f28e166]
+              - button [ref=f28e168] [cursor=pointer]:
+                - img "Share" [ref=f28e169]
+            - button [ref=f28e173] [cursor=pointer]:
+              - img "Save" [ref=f28e175]
+          - link [ref=f28e179] [cursor=pointer]:
+            - /url: /uoftclassfinder/reel/DgK5hptN1oC/
+            - time [ref=f28e181]: 2 days ago
+        - generic [ref=f28e186]:
+          - link "Log in" [ref=f28e187] [cursor=pointer]:
+            - /url: /accounts/login/?next=%2Fuoftclassfinder%2Freel%2FDgK5hptN1oC%2F&source=post_comment_input
+          - text: to like or comment.
+  - contentinfo [ref=f28e188]:
+    - generic [ref=f28e189]:
+      - generic [ref=f28e191]:
+        - link "Meta" [ref=f28e193] [cursor=pointer]:
+          - /url: https://about.meta.com/
+        - link "About" [ref=f28e196] [cursor=pointer]:
+          - /url: https://about.instagram.com/
+        - link "Blog" [ref=f28e199] [cursor=pointer]:
+          - /url: https://about.instagram.com/blog/
+        - link "Jobs" [ref=f28e202] [cursor=pointer]:
+          - /url: https://about.instagram.com/about-us/careers
+        - link "Help" [ref=f28e205] [cursor=pointer]:
+          - /url: https://help.instagram.com/
+        - link "API" [ref=f28e208] [cursor=pointer]:
+          - /url: https://developers.facebook.com/docs/instagram
+        - link "Privacy" [ref=f28e211] [cursor=pointer]:
+          - /url: /legal/privacy/
+        - link "Terms" [ref=f28e214] [cursor=pointer]:
+          - /url: /legal/terms/
+        - link "Locations" [ref=f28e217] [cursor=pointer]:
+          - /url: /explore/locations/
+        - link "Popular" [ref=f28e220] [cursor=pointer]:
+          - /url: /popular/
+        - link "Instagram Lite" [ref=f28e223] [cursor=pointer]:
+          - /url: /web/lite/
+        - link "Meta AI" [ref=f28e226] [cursor=pointer]:
+          - /url: https://www.meta.ai/?utm_source=foa_web_footer
+        - link "Muse" [ref=f28e229] [cursor=pointer]:
+          - /url: https://muse.ai/
+        - link "Threads" [ref=f28e232] [cursor=pointer]:
+          - /url: https://www.threads.com/
+        - link "Contact Uploading & Non-Users" [ref=f28e235] [cursor=pointer]:
+          - /url: https://www.facebook.com/help/instagram/261704639352628
+        - link "Meta Verified" [ref=f28e238] [cursor=pointer]:
+          - /url: /accounts/meta_verified/?entrypoint=web_footer
+      - generic [ref=f28e240]:
+        - generic [ref=f28e241] [cursor=pointer]:
+          - generic [ref=f28e242]:
+            - generic [ref=f28e243]: English
+            - img "Down chevron icon" [ref=f28e246]
+          - combobox "Switch Display Language" [ref=f28e248]:
+            - option "Afrikaans"
+            - option "العربية"
+            - option "Čeština"
+            - option "Dansk"
+            - option "Deutsch"
+            - option "Ελληνικά"
+            - option "English" [selected]
+            - option "English (UK)"
+            - option "Español (España)"
+            - option "Español"
+            - option "فارسی"
+            - option "Suomi"
+            - option "Français"
+            - option "עברית"
+            - option "Bahasa Indonesia"
+            - option "Italiano"
+            - option "日本語"
+            - option "한국어"
+            - option "Bahasa Melayu"
+            - option "Norsk"
+            - option "Nederlands"
+            - option "Polski"
+            - option "Português (Brasil)"
+            - option "Português (Portugal)"
+            - option "Русский"
+            - option "Svenska"
+            - option "ภาษาไทย"
+            - option "Filipino"
+            - option "Türkçe"
+            - option "中文(简体)"
+            - option "中文(台灣)"
+            - option "বাংলা"
+            - option "ગુજરાતી"
+            - option "हिन्दी"
+            - option "Hrvatski"
+            - option "Magyar"
+            - option "ಕನ್ನಡ"
+            - option "മലയാളം"
+            - option "मराठी"
+            - option "नेपाली"
+            - option "ਪੰਜਾਬੀ"
+            - option "සිංහල"
+            - option "Slovenčina"
+            - option "தமிழ்"
+            - option "తెలుగు"
+            - option "اردو"
+            - option "Tiếng Việt"
+            - option "中文(香港)"
+            - option "Български"
+            - option "Français (Canada)"
+            - option "Română"
+            - option "Српски"
+            - option "Українська"
+        - generic [ref=f28e249]: © 2026 Instagram from Meta

@@ -1,0 +1,90 @@
+- generic [ref=f1e3]:
+  - generic [ref=f1e5]:
+    - generic [ref=f1e7]:
+      - generic [ref=f1e8]:
+        - link "Go to TikTok For You feed" [ref=f1e9] [cursor=pointer]:
+          - /url: /
+          - strong: TikTok
+        - button "Collapse sidebar" [ref=f1e14] [cursor=pointer]
+      - searchbox "Search" [ref=f1e19] [cursor=pointer]
+    - generic [ref=f1e26]:
+      - generic [ref=f1e27]:
+        - link [ref=f1e29] [cursor=pointer]:
+          - /url: /
+          - listitem "For You" [ref=f1e30]
+        - link [ref=f1e38] [cursor=pointer]:
+          - /url: /explore
+          - listitem "Explore" [ref=f1e39]
+        - link [ref=f1e48] [cursor=pointer]:
+          - /url: /following
+          - listitem "Following" [ref=f1e49]
+        - link [ref=f1e59] [cursor=pointer]:
+          - /url: /live
+          - listitem "LIVE" [ref=f1e60]
+        - link [ref=f1e70] [cursor=pointer]:
+          - /url: /tiktokstudio/upload?from=webapp&tab=video
+          - listitem "Upload" [ref=f1e71]
+        - link [ref=f1e80] [cursor=pointer]:
+          - /url: /@
+          - listitem "Profile" [ref=f1e81]
+        - listitem "More" [ref=f1e89] [cursor=pointer]
+      - button "Log in" [ref=f1e100] [cursor=pointer]
+    - generic [ref=f1e104]:
+      - button "Get Coins" [ref=f1e107] [cursor=pointer]
+      - button "Get App" [ref=f1e125] [cursor=pointer]
+  - generic [ref=f1e136]:
+    - generic [ref=f1e137]:
+      - generic [ref=f1e138]:
+        - generic [ref=f1e142]:
+          - generic [ref=f1e143]:
+            - generic [ref=f1e145]:
+              - heading "Class Finder" [level=1] [ref=f1e147]
+              - heading "uoftclassfinder" [level=2] [ref=f1e149]
+            - heading "0 Following 5 Followers 13 Likes" [level=3] [ref=f1e150]:
+              - generic [ref=f1e151] [cursor=pointer]:
+                - strong [ref=f1e152]: "0"
+                - generic [ref=f1e153]: Following
+              - generic [ref=f1e154] [cursor=pointer]:
+                - strong [ref=f1e155]: "5"
+                - generic [ref=f1e156]: Followers
+              - generic [ref=f1e157]:
+                - strong [ref=f1e158]: "13"
+                - generic [ref=f1e159]: Likes
+          - generic [ref=f1e160]:
+            - button "Follow Class Finder" [ref=f1e162] [cursor=pointer]:
+              - generic [ref=f1e163]: Follow
+            - link [ref=f1e167] [cursor=pointer]:
+              - /url: /@uoftclassfinder
+              - button "Message" [ref=f1e169]
+            - button "Suggested accounts" [ref=f1e175] [cursor=pointer]
+            - button "Share" [ref=f1e182] [cursor=pointer]
+            - button "Actions" [ref=f1e189] [cursor=pointer]
+          - heading "👉👉Uoftclassfinder.tech" [level=2] [ref=f1e196]
+        - generic:
+          - button "Actions"
+      - generic [ref=f1e198]:
+        - paragraph [ref=f1e200] [cursor=pointer]: Suggested accounts
+        - button "View All" [ref=f1e203] [cursor=pointer]:
+          - paragraph [ref=f1e204]: View all
+    - generic [ref=f1e207]:
+      - generic [ref=f1e208]:
+        - generic [ref=f1e209]:
+          - tab "Videos" [selected] [ref=f1e210] [cursor=pointer]
+          - tab "Liked" [ref=f1e214] [cursor=pointer]
+        - generic [ref=f1e220]:
+          - button "Latest" [ref=f1e221] [cursor=pointer]
+          - button "Popular" [ref=f1e224] [cursor=pointer]
+          - button "Oldest" [ref=f1e227] [cursor=pointer]
+      - generic [ref=f1e231]:
+        - button "Watch in full screen" [ref=f1e234] [cursor=pointer]:
+          - link [ref=f1e237]:
+            - /url: https://www.tiktok.com/@uoftclassfinder/video/7712138030630391060
+            - generic [ref=f1e238]:
+              - 'img "she had every seat for 4 seconds 😭 send this to whoever would fall for it #library #exam#student #uoft#animation created by Class Finder with Class Finder’s original sound - Class Finder" [ref=f1e242]'
+              - strong [ref=f1e252]: "13"
+        - button "Watch in full screen" [ref=f1e255] [cursor=pointer]:
+          - link [ref=f1e258]:
+            - /url: https://www.tiktok.com/@uoftclassfinder/video/7711959856080522517
+            - generic [ref=f1e259]:
+              - 'img "Our group project meeting was in Mississauga. We live in Scarborough. The project is still in the group chat. 😭 uoftclassfinder.tech #uoft #utm #utsc #groupproject #studytok created by Class Finder with Class Finder’s original sound - Class Finder" [ref=f1e263]'
+              - strong [ref=f1e267]: "17"
