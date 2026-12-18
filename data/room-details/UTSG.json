@@ -3207,7 +3207,7 @@
     "lat": 43.6665508262648,
     "lng": -79.39457603612425,
     "capacity": "650",
-    "wheelchairAccessible": false,
+    "wheelchairAccessible": true,
     "photos": [
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/EJ/EJ137A/EJ137A_View1.JPG",
       "https://lsm.utoronto.ca/images/Photos/Website/RoomViews/EJ/EJ137A/EJ137A_View2.JPG",
