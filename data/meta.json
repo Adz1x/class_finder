@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:17:36.084249+00:00",
+  "generatedAt": "2026-12-23T13:59:18.043406+00:00",
   "sessions": [
     "20269",
     "20271"
@@ -15,7 +15,7 @@
   ],
   "courseRowsFetched": 7384,
   "courseRowsExpected": 7384,
-  "classMeetings": 21209,
+  "classMeetings": 21206,
   "rooms": 65,
   "meetingsWithPublishedRoom": 0,
   "divisions": [
@@ -34,19 +34,19 @@
     "referenceData": "https://api.easi.utoronto.ca/ttb/reference-data",
     "metisSpaceDatabase": "https://metis.utm.utoronto.ca/"
   },
-  "rawMeetingTimesSeen": 22486,
+  "rawMeetingTimesSeen": 22483,
   "filterFunnel": {
-    "rawMeetingTimesSeen": 22486,
+    "rawMeetingTimesSeen": 22483,
     "droppedCancelledSections": 23,
     "droppedNonPhysicalBuilding": 1026,
     "droppedInvalidTime": 0,
     "droppedDuplicate": 228,
-    "classMeetings": 21209
+    "classMeetings": 21206
   },
   "campusBreakdown": {
     "SHERIDAN": 94,
-    "UTM": 5098,
-    "UTSC": 3909,
+    "UTM": 5097,
+    "UTSC": 3907,
     "UTSG": 12108
   }
 }
