@@ -22,8 +22,19 @@ import {
   sortRoomsByNextFree,
   termOfSession,
   timeToMinutes,
+  torontoNow,
 } from "@/components/lib/schedule";
 import { makeRoom, sampleClasses, sampleRooms } from "../fixtures/sample-dataset";
+
+describe("torontoNow", () => {
+  it("reads Toronto's clock whatever zone the device is in", () => {
+    // 03:30 UTC on Tuesday is still Monday evening in Toronto.
+    const winter = torontoNow(new Date("2026-12-01T03:30:00Z"));
+    expect([winter.getDay(), winter.getHours(), winter.getMinutes()]).toEqual([1, 22, 30]);
+    // Daylight time: four hours behind UTC, not five.
+    expect(torontoNow(new Date("2026-10-19T13:00:00Z")).getHours()).toBe(9);
+  });
+});
 
 describe("time helpers", () => {
   it("converts a clock time to minutes", () => {

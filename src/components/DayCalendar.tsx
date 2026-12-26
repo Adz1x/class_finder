@@ -3,7 +3,7 @@
 import { useId, useLayoutEffect, useMemo, useState } from "react";
 import StaleSnapshotNotice from "./StaleSnapshotNotice";
 import { isStaleSnapshot } from "@/components/lib/snapshot";
-import { format12Hour, minutesToTime } from "@/components/lib/schedule";
+import { format12Hour, minutesToTime, torontoNow } from "@/components/lib/schedule";
 import {
   cellState,
   coveredDays,
@@ -66,7 +66,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
   const [now, setNow] = useState<Date | null>(null);
   useLayoutEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the clock is only safe to read after mount
-    setNow(new Date());
+    setNow(torontoNow());
   }, []);
   const today = now ? weekdayOfNow(now) : null;
 

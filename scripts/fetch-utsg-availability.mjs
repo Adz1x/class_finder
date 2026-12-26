@@ -183,6 +183,7 @@ async function freeRooms(date, hour) {
         },
         body,
       });
+      if (!response.ok) throw new Error(`the portal answered ${response.status}`);
       return response.text();
     },
     {
@@ -193,7 +194,11 @@ async function freeRooms(date, hour) {
 
   try {
     const parsed = JSON.parse(raw);
-    return (parsed.values ?? [])
+    // An error reply is valid JSON without a list of values.
+    if (!Array.isArray(parsed.values)) {
+      throw new Error(`no list of rooms in the reply: ${raw.slice(0, 200)}`);
+    }
+    return parsed.values
       .map((value) => {
         if (typeof value.r !== "string") return null;
         // The display text carries the capacity: "KP  113 (36 cap.)".
@@ -252,6 +257,12 @@ for (const [index, date] of days.entries()) {
   process.stdout.write(
     `  ${isoDate(date)} done (${rooms.size} rooms so far)\n`,
   );
+}
+
+if (rooms.size === 0) {
+  console.error("the portal listed no free room all week; keeping the last snapshot");
+  await browser.close();
+  process.exit(1);
 }
 
 // A room that is free in one slot and booked in another needs the booked

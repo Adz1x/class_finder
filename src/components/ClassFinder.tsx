@@ -32,6 +32,7 @@ import {
   searchCourseCodes,
   sortRoomsByNextFree,
   timeToMinutes,
+  torontoNow,
 } from "./lib/schedule";
 import { isStaleSnapshot } from "./lib/snapshot";
 import type {
@@ -182,7 +183,7 @@ export default function ClassFinder() {
   }, [activeCampus]);
 
   useEffect(() => {
-    const tick = () => setNow(new Date());
+    const tick = () => setNow(torontoNow());
     tick();
     const id = setInterval(tick, 60_000);
     return () => clearInterval(id);

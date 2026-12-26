@@ -53,6 +53,22 @@ describe("a room's table", () => {
   });
 });
 
+describe("markup the parser does not know", () => {
+  it("is refused rather than read as free", () => {
+    const renamed = TABLE.replaceAll("class='booked'", "class='reserved'");
+    expect(() => parseTable(renamed)).toThrow(/unrecognised cell/);
+    const bare = TABLE.replaceAll(" class='booked'", "").replaceAll(" rowspan='2'", "");
+    expect(() => parseTable(bare)).toThrow(/unrecognised cell/);
+  });
+
+  it("is refused when the table has no days or no rows", () => {
+    expect(() => parseTable("<table></table>")).toThrow(/no days/);
+    expect(() => parseTable(TABLE.replace(/<tbody>.*<\/tbody>/, "<tbody></tbody>"))).toThrow(
+      /no half-hour rows/,
+    );
+  });
+});
+
 describe("the hours the app stores", () => {
   it("reads the hour a half hour starts in", () => {
     expect(hourOf("09:00")).toBe(9);

@@ -39,6 +39,7 @@ export function parseWeek(text) {
 export function parseTable(table) {
   const headers = [...table.matchAll(/<th>([^<]*)<\/th>/g)].map((m) => m[1]);
   const days = headers.slice(1);
+  if (!days.length) throw new Error("the Registrar's table names no days");
 
   const body = table.slice(table.indexOf("<tbody>"));
   const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => m[1]);
@@ -55,7 +56,7 @@ export function parseTable(table) {
     const label = cells[0][2].trim();
 
     let column = 0;
-    for (const [, attributes] of cells.slice(1)) {
+    for (const [, attributes, content] of cells.slice(1)) {
       while (column < days.length && carry[column]) {
         const span = carry[column];
         grid[column].push({ booked: span.booked, label });
@@ -66,6 +67,14 @@ export function parseTable(table) {
       if (column >= days.length) break;
 
       const booked = /class=['"]booked['"]/.test(attributes);
+      // A free cell is a bare, empty <td>. Anything else that is not marked
+      // booked means the markup changed, and reading it as free would publish
+      // booked rooms as empty.
+      if (!booked && (attributes.trim() || content.replace(/&nbsp;/g, "").trim())) {
+        throw new Error(
+          `unrecognised cell at ${label} (${days[column]}): <td${attributes}>${content.slice(0, 60)}`,
+        );
+      }
       const rowspan = Number(
         (attributes.match(/rowspan=['"](\d+)['"]/) || [])[1] || 1,
       );
@@ -86,6 +95,10 @@ export function parseTable(table) {
       }
       column += 1;
     }
+  }
+
+  if (!grid.some((slots) => slots.length)) {
+    throw new Error("the Registrar's table has no half-hour rows");
   }
 
   return { days, grid };
