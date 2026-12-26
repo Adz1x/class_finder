@@ -44,6 +44,7 @@ async function fetchWeek(monday) {
   const url = `${SERVICE}?day=${monday}&callback=cb`;
   const response = await fetch(url, {
     headers: { accept: "text/javascript, application/javascript" },
+    signal: AbortSignal.timeout(60_000),
   });
   if (!response.ok) {
     throw new Error(`${url} answered ${response.status}`);
@@ -61,6 +62,21 @@ async function main() {
   const week = await fetchWeek(monday);
   const rooms = Object.keys(week).sort();
   console.log(`RegistrarService answered with ${rooms.length} rooms for ${monday}`);
+
+  // A partial answer must not replace a full snapshot.
+  let previousRooms = 0;
+  try {
+    previousRooms = JSON.parse(
+      readFileSync(join(ROOT, "data", "rooms", "UTSC.json"), "utf-8"),
+    ).rooms.length;
+  } catch {
+    console.warn("No earlier UTSC snapshot to compare the room count with.");
+  }
+  if (rooms.length === 0 || rooms.length < previousRooms / 2) {
+    throw new Error(
+      `only ${rooms.length} rooms answered (the last snapshot has ${previousRooms}); keeping the last snapshot`,
+    );
+  }
 
   // The classroom inventory UTSC publishes, for capacities.
   let inventory = { classrooms: {} };

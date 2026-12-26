@@ -90,6 +90,15 @@ export function classroomKey(building: string, room: string): string {
     : `${buildingKey}${roomKey}`;
 }
 
+/**
+ * The University's wall clock, as a Date whose local fields (`getHours`,
+ * `getDay`) read Toronto time. Rooms and classes are in Toronto time, so a
+ * device set to another zone must not decide what is free "now".
+ */
+export function torontoNow(now: Date = new Date()): Date {
+  return new Date(now.toLocaleString("en-US", { timeZone: "America/Toronto" }));
+}
+
 /** The current day/time, in the vocabulary the dataset uses. */
 export function getLiveTimeContext(now: Date = new Date()): TimeContext {
   const jsDay = now.getDay();
