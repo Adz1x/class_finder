@@ -28,10 +28,43 @@ export const DAY_NAMES = [
 export const GRID_START_HOUR = 8;
 export const GRID_END_HOUR = 22;
 
-/** Session code -> term. 20269 is Fall, 20271 is Winter. */
-export const SESSION_TERMS: Record<string, Term> = {
-  "20269": "F",
-  "20271": "S",
+interface TeachingDates {
+  /** First and last day classes meet on their usual weekday, inclusive. */
+  start: string;
+  end: string;
+  /** Days inside the session with no classes, inclusive. */
+  breaks: [from: string, to: string][];
+}
+
+/**
+ * When classes meet, by session code. The three campuses share these dates.
+ *
+ * Sources: utm.utoronto.ca/registrar/future-dates,
+ * utsc.utoronto.ca/registrar/fall-2026-winter-2027-academic-dates and
+ * ischool.calendar.utoronto.ca/sessional-dates (St. George).
+ *
+ * The last official days, Dec 8 and Apr 12, make up for a holiday and follow
+ * another weekday's timetable, so a session here ends one teaching day sooner.
+ * A session with no entry makes no "running now" claim; a unit test fails
+ * when the published data carries one.
+ */
+export const TEACHING_DATES: Record<string, TeachingDates> = {
+  "20269": {
+    start: "2026-09-08",
+    end: "2026-12-07",
+    breaks: [
+      ["2026-10-12", "2026-10-12"],
+      ["2026-10-26", "2026-10-30"],
+    ],
+  },
+  "20271": {
+    start: "2027-01-11",
+    end: "2027-04-09",
+    breaks: [
+      ["2027-02-13", "2027-02-19"],
+      ["2027-03-26", "2027-03-26"],
+    ],
+  },
 };
 
 export const CAMPUS_ORDER = ["UTM", "UTSG", "UTSC"] as const;
@@ -99,6 +132,18 @@ export function torontoNow(now: Date = new Date()): Date {
   return new Date(now.toLocaleString("en-US", { timeZone: "America/Toronto" }));
 }
 
+/** The session whose classes meet on this date, or null when none do. */
+export function teachingSessionOn(now: Date): string | null {
+  const pad = (value: number) => String(value).padStart(2, "0");
+  const date = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+  // ISO dates of the same width sort as text.
+  for (const [session, { start, end, breaks }] of Object.entries(TEACHING_DATES)) {
+    if (date < start || date > end) continue;
+    return breaks.some(([from, to]) => date >= from && date <= to) ? null : session;
+  }
+  return null;
+}
+
 /** The current day/time, in the vocabulary the dataset uses. */
 export function getLiveTimeContext(now: Date = new Date()): TimeContext {
   const jsDay = now.getDay();
@@ -118,13 +163,24 @@ export function getLiveTimeContext(now: Date = new Date()): TimeContext {
     dayName: DAY_NAMES[jsDay],
     term,
     termLabel: term === "F" ? "Fall Term" : "Winter Term",
+    teachingSession: teachingSessionOn(now),
   };
 }
 
 // ------------------------------------------------------------------- terms
 
+/** A session code is the year and first month: 20269 is Fall, 20271 Winter. */
 export function termOfSession(sessionCode: string): Term | null {
-  return SESSION_TERMS[sessionCode] ?? null;
+  if (/^20\d{2}9$/.test(sessionCode)) return "F";
+  if (/^20\d{2}1$/.test(sessionCode)) return "S";
+  return null;
+}
+
+/** "Fall 2026", with the year of the session the dataset carries. */
+export function termLabel(term: Term, sessions: string[]): string {
+  const name = term === "F" ? "Fall" : "Winter";
+  const session = sessions.find((code) => termOfSession(code) === term);
+  return session ? `${name} ${session.slice(0, 4)}` : name;
 }
 
 /** A meeting belongs to a term when its session says so. */

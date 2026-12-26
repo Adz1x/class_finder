@@ -81,7 +81,10 @@ while (Date.now() < deadline && saved.size < SYSTEMS.length) {
     if (!(await system.signedIn(pages[i]))) continue;
     const cookies = await context.cookies(system.cookieUrl);
     if (!cookies.length) continue;
-    writeFileSync(system.jar, toJar(cookies, "scripts/auth-session.mjs"), "utf-8");
+    writeFileSync(system.jar, toJar(cookies, "scripts/auth-session.mjs"), {
+      encoding: "utf-8",
+      mode: 0o600,
+    });
     saved.add(system.name);
     console.log(`  signed in: ${system.name}. Session saved to ${system.jar}`);
     // The sign-on session now exists in this window: give the other tab a

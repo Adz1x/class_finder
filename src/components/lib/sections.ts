@@ -8,7 +8,7 @@
  */
 
 import type { ClassMeeting, Term } from "./types";
-import { DAY_NAMES, SESSION_TERMS, format12Hour, minutesToTime, timeToMinutes } from "./schedule";
+import { DAY_NAMES, format12Hour, minutesToTime, termOfSession, timeToMinutes } from "./schedule";
 import { meetingFitsWindow, type TimeWindow } from "./window";
 
 export type SectionFit = "fits" | "partial" | "none";
@@ -63,7 +63,7 @@ export function groupCourseSections(meetings: ClassMeeting[]): CourseSection[] {
       sectionType: first.sectionType,
       sectionNumber: first.sectionNumber,
       sessionCode: first.sessionCode,
-      term: SESSION_TERMS[first.sessionCode] ?? (first.session === "S" ? "S" : "F"),
+      term: termOfSession(first.sessionCode) ?? (first.session === "S" ? "S" : "F"),
       meetings: group,
       days: [...new Set(group.map((m) => m.day))].sort((a, b) => a - b),
       buildings: [...new Set(group.map((m) => m.buildingCode))].sort(),

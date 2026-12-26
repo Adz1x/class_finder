@@ -13,6 +13,8 @@ export default defineConfig({
   use: {
     baseURL,
     trace: "on-first-retry",
+    // CI runs in UTC; the app must read Toronto time wherever it runs.
+    timezoneId: "UTC",
   },
   projects: [
     {

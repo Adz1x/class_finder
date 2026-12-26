@@ -100,7 +100,7 @@ test.describe("class & room finder", () => {
   });
 
   test("a building answers for the window you need", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00-04:00"));
     await page.goto("/");
 
     // The building still reads "today" until a window is named.
@@ -125,7 +125,7 @@ test.describe("class & room finder", () => {
   test("finds another section of a course that fits the window", async ({
     page,
   }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00-04:00"));
     await page.goto("/");
     await page.getByPlaceholder(/Search building/i).fill("ISP100H5");
     await page.getByRole("button", { name: /ISP100H5/ }).first().click();
@@ -152,7 +152,7 @@ test.describe("class & room finder", () => {
 
   test("the timetable lines up with its own hour labels", async ({ page }) => {
     // 4:54 PM on the Monday the snapshot covers.
-    await page.clock.setFixedTime(new Date("2026-10-19T16:54:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T16:54:00-04:00"));
     await page.goto("/#/room/UTM/IB%20335");
     await page.waitForSelector(".hour-row");
 
@@ -189,7 +189,7 @@ test.describe("class & room finder", () => {
   test("the rooms that free soonest come first, and say when they free", async ({
     page,
   }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00-04:00"));
     await page.goto("/");
 
     // The two Instructional Centre rooms that are free at 10:00 come
@@ -207,7 +207,7 @@ test.describe("class & room finder", () => {
     page,
   }) => {
     // A fixed afternoon, so the order of the buildings is the same every run.
-    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00-04:00"));
     await page.goto("/");
     await page.getByRole("button", { name: "UTSG" }).click();
 
@@ -258,7 +258,7 @@ test.describe("class & room finder", () => {
   test("shows the classroom facts the University publishes", async ({
     page,
   }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00-04:00"));
     await page.goto("/");
     await page.getByRole("button", { name: "UTSC" }).click();
 
@@ -267,7 +267,7 @@ test.describe("class & room finder", () => {
   });
 
   test("Scarborough has classroom availability of its own", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00"));
+    await page.clock.setFixedTime(new Date("2026-12-01T14:00:00-05:00"));
     await page.goto("/");
     await page.getByRole("button", { name: "UTSC" }).click();
 
@@ -284,7 +284,7 @@ test.describe("class & room finder", () => {
   });
 
   test("St. George has classroom availability of its own", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00-04:00"));
     await page.goto("/");
     await page.getByRole("button", { name: "UTSG" }).click();
 
@@ -303,7 +303,7 @@ test.describe("class & room finder", () => {
 
   test("every building says how many classes are running in it", async ({
     page,
-  }) => {    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00"));
+  }) => {    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00-04:00"));
     await page.goto("/");
 
     // The closest published thing to availability on a campus without it.
@@ -311,7 +311,7 @@ test.describe("class & room finder", () => {
   });
 
   test("switches between campuses", async ({ page }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T14:00:00-04:00"));
     await page.goto("/");
 
     await page.getByRole("button", { name: "UTSG" }).click();
@@ -320,7 +320,8 @@ test.describe("class & room finder", () => {
     await page.getByRole("button", { name: "UTSC" }).click();
     await expect(page.getByRole("button", { name: "IA", exact: true })).toBeVisible();
     await expect(
-      page.getByText(/classrooms available on UTSC/i),
+      // The Scarborough fixture is the week of 2026-11-30.
+      page.getByText(/classrooms · coming week/i),
     ).toBeVisible();
   });
 
@@ -403,7 +404,7 @@ test.describe("class & room finder", () => {
   test("opens the day calendar for a campus with occupancy data", async ({
     page,
   }) => {
-    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00"));
+    await page.clock.setFixedTime(new Date("2026-10-19T10:00:00-04:00"));
     await page.goto("/#/day/UTM");
 
     await expect(
@@ -425,7 +426,7 @@ test.describe("class & room finder", () => {
       page,
     }) => {
       // Both campuses publish Sunday, which the data numbers 7.
-      await page.clock.setFixedTime(new Date("2026-11-29T10:00:00"));
+      await page.clock.setFixedTime(new Date("2026-11-29T10:00:00-05:00"));
       await page.goto(`/#/day/${campus}`);
 
       await expect(
@@ -446,7 +447,7 @@ test.describe("class & room finder", () => {
     page,
   }) => {
     // Two weeks after the fixture snapshot ends.
-    const later = new Date(`${utmRooms.weekEnd}T10:00:00`);
+    const later = new Date(`${utmRooms.weekEnd}T10:00:00-04:00`);
     later.setDate(later.getDate() + 14);
     await page.clock.setFixedTime(later);
     await page.goto("/#/day/UTM");
@@ -466,7 +467,7 @@ test.describe("class & room finder", () => {
   test("the day calendar dates a current snapshot and folds its free rooms", async ({
     page,
   }) => {
-    await page.clock.setFixedTime(new Date(`${utmRooms.weekStart}T10:00:00`));
+    await page.clock.setFixedTime(new Date(`${utmRooms.weekStart}T10:00:00-04:00`));
     await page.goto("/#/day/UTM");
 
     const heading = page.getByRole("heading", { name: /Day calendar/ });

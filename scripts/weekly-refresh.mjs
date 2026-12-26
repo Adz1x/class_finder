@@ -21,7 +21,8 @@
  *    Saturday or Sunday, this week on a weekday (so a Sunday run that Windows
  *    catches up on Monday still fills the week in progress). Scarborough,
  *    St. George and Mississauga, then the dataset checks. A campus whose session
- *    could not be saved is skipped and keeps its previous week.
+ *    could not be saved is skipped and keeps its previous week; the campuses
+ *    that did refresh are still committed, and the run ends INCOMPLETE (exit 3).
  * 4. Commits data/ if something other than meta.json's timestamp changed.
  * 5. Pushes only with --push.
  *
@@ -56,6 +57,17 @@ function fail(message) {
   log(message);
   log("=== weekly refresh FAILED ===");
   process.exit(1);
+}
+
+/** Ends a run that did not fail. A skipped campus is not a finished week. */
+let incomplete = false;
+function finish() {
+  log(
+    incomplete
+      ? "=== weekly refresh INCOMPLETE: a campus was skipped and keeps its previous week ==="
+      : "=== weekly refresh done ===",
+  );
+  process.exit(incomplete ? 3 : 0);
 }
 
 function git(...args) {
@@ -122,8 +134,7 @@ function weekStartOf(campus) {
 }
 if (!process.argv.includes("--force") && SIGN_ON_CAMPUSES.every((c) => weekStartOf(c) === WEEK)) {
   log(`UTM and St. George already hold the week of ${WEEK}; nothing to do (--force refreshes anyway)`);
-  log("=== weekly refresh done ===");
-  process.exit(0);
+  finish();
 }
 
 // 2. Sign in. 0: both sessions saved. 3: one saved, so its campus still runs.
@@ -132,7 +143,10 @@ if (signIn !== 0 && signIn !== 3) fail("no UofT session was saved (sign-in not f
 if (signIn === 3) log("only one of the two sessions was saved; the other campus keeps its previous week");
 
 // 3. Refresh next week and verify.
-if (node("scripts/refresh-data.mjs", WEEK_ARGS) !== 0) {
+//    3: the campuses that ran are good, but one was skipped.
+const refresh = node("scripts/refresh-data.mjs", WEEK_ARGS);
+if (refresh === 3) incomplete = true;
+else if (refresh !== 0) {
   git("restore", "--staged", "--", "data");
   git("restore", "--", "data");
   fail("the refresh or its checks failed; the data changes were discarded");
@@ -146,8 +160,7 @@ if (!realChange) {
   git("restore", "--staged", "--", "data");
   git("restore", "--", "data");
   log("no room data changed; nothing to commit");
-  log("=== weekly refresh done ===");
-  process.exit(0);
+  finish();
 }
 const message = `data: weekly refresh for week of ${WEEK}`;
 const commit = git("commit", "-m", message);
@@ -167,4 +180,4 @@ if (PUSH) {
 } else {
   log("not pushed (run with --push to push)");
 }
-log("=== weekly refresh done ===");
+finish();

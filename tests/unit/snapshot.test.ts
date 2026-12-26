@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isStaleSnapshot } from "@/components/lib/snapshot";
+import { isStaleSnapshot, snapshotWeek } from "@/components/lib/snapshot";
 
 const at = (y: number, m: number, d: number, h = 12, min = 0) => new Date(y, m - 1, d, h, min);
 
@@ -36,4 +36,17 @@ describe("isStaleSnapshot", () => {
       expect(isStaleSnapshot(weekEnd, at(2026, 11, 30))).toBe(false);
     },
   );
+});
+
+describe("snapshotWeek", () => {
+  const at = (now: Date) => snapshotWeek("2026-10-19", "2026-10-23", now);
+  it("is upcoming until the Monday, current through the Sunday, then ended", () => {
+    expect(at(new Date(2026, 9, 18, 23, 59))).toBe("upcoming");
+    expect(at(new Date(2026, 9, 19, 0, 0))).toBe("current");
+    expect(at(new Date(2026, 9, 25, 23, 59))).toBe("current");
+    expect(at(new Date(2026, 9, 26, 0, 0))).toBe("ended");
+  });
+  it("makes no claim without dates", () => {
+    expect(snapshotWeek(undefined, undefined, new Date(2026, 9, 19))).toBe("current");
+  });
 });

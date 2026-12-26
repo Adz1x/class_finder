@@ -111,6 +111,8 @@ export interface TimeContext {
   dayName: string;
   term: Term;
   termLabel: string;
+  /** The session whose classes meet today; null on a break or between terms. */
+  teachingSession: string | null;
 }
 
 export type RoomState = "free" | "busy" | "unknown";

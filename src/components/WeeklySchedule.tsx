@@ -87,7 +87,7 @@ export default function WeeklySchedule({
               }`}
             >
               {term === "F" ? "Fall" : "Winter"}
-              {ctx.term === term ? " (now)" : ""}
+              {ctx.teachingSession && ctx.term === term ? " (now)" : ""}
             </button>
           ))}
         </div>

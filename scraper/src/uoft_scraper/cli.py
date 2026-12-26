@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
-from .api import DEFAULT_BASE_URL, DEFAULT_SESSIONS, TtbClient
+from .api import DEFAULT_BASE_URL, TtbClient, default_sessions
 from .build import BuildResult, build_dataset, write_dataset
 from .metis import load_known_rooms, load_metis, parse_metis
 from .models import ClassMeeting, Snapshot
@@ -455,8 +455,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     build.add_argument(
         "--sessions",
         nargs="+",
-        default=list(DEFAULT_SESSIONS),
-        help="session codes to include (default: 20269 20271)",
+        default=list(default_sessions()),
+        help="session codes to include (default: this academic year's Fall and Winter)",
     )
     build.add_argument("--max-workers", type=int, default=8)
     build.set_defaults(func=_build)
@@ -491,8 +491,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     funnel.add_argument(
         "--sessions",
         nargs="+",
-        default=list(DEFAULT_SESSIONS),
-        help="session codes to include (default: 20269 20271)",
+        default=list(default_sessions()),
+        help="session codes to include (default: this academic year's Fall and Winter)",
     )
     funnel.set_defaults(func=_funnel)
 

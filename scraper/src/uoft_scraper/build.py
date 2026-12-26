@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
-from .api import DEFAULT_BASE_URL, TtbClient
+from .api import DEFAULT_BASE_URL, TtbClient, TtbError
 from .metis import MetisSnapshot, load_snapshot
 from .models import ClassMeeting, Room, Snapshot
 from .parse import measure_funnel, parse_courses
@@ -50,6 +50,11 @@ def build_dataset(
 ) -> BuildResult:
     """Fetch, parse and summarise the whole dataset."""
     rows = client.fetch_all_courses()
+    if not rows:
+        raise TtbError(
+            f"the API has no courses for sessions {', '.join(client.sessions)}; "
+            "refusing to write an empty catalogue"
+        )
     funnel = measure_funnel(rows)
     meetings = parse_courses(rows)
 
@@ -83,7 +88,7 @@ def build_dataset(
         snapshot_week_end=metis.week_end,
         snapshot_week_days=tuple(sorted(metis.days)),
         course_rows_fetched=len(rows),
-        course_rows_expected=len(rows),
+        course_rows_expected=client.reported_total or 0,
         class_meetings=len(meetings),
         rooms=len(metis.rooms),
         meetings_with_published_room=sum(1 for m in meetings if m.room),

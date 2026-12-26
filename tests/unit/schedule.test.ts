@@ -1,5 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  TEACHING_DATES,
+  teachingSessionOn,
+  termLabel,
   buildingLabel,
   buildingSummaries,
   classesInProgress,
@@ -404,5 +408,34 @@ describe("the hours the space database publishes", () => {
     ] as never;
 
     expect(publishedHours(rooms)).toEqual([7, 9, 12]);
+  });
+});
+
+describe("teaching dates", () => {
+  const on = (month: number, day: number, year = 2026) =>
+    teachingSessionOn(new Date(year, month - 1, day, 12));
+
+  it("covers classes and leaves out breaks, exams and the holidays", () => {
+    expect(on(9, 7)).toBeNull();
+    expect(on(9, 8)).toBe("20269");
+    expect(on(10, 12)).toBeNull();
+    expect(on(10, 28)).toBeNull();
+    expect(on(12, 7)).toBe("20269");
+    expect(on(12, 26)).toBeNull();
+    expect(on(1, 8, 2027)).toBeNull();
+    expect(on(1, 11, 2027)).toBe("20271");
+    expect(on(2, 16, 2027)).toBeNull();
+    expect(on(4, 12, 2027)).toBeNull();
+  });
+
+  it("has dates for every session the committed data carries", () => {
+    const meta = JSON.parse(readFileSync("data/meta.json", "utf-8"));
+    for (const session of meta.sessions) expect(TEACHING_DATES).toHaveProperty(session);
+  });
+
+  it("labels a term with its session's year", () => {
+    expect(termLabel("F", ["20269", "20271"])).toBe("Fall 2026");
+    expect(termLabel("S", ["20269", "20271"])).toBe("Winter 2027");
+    expect(termLabel("S", [])).toBe("Winter");
   });
 });

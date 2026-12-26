@@ -31,10 +31,12 @@ import {
   roomStatusAt,
   searchCourseCodes,
   sortRoomsByNextFree,
+  termLabel,
+  termOfSession,
   timeToMinutes,
   torontoNow,
 } from "./lib/schedule";
-import { isStaleSnapshot } from "./lib/snapshot";
+import { snapshotWeek } from "./lib/snapshot";
 import type {
   CampusPayload,
   ClassMeeting,
@@ -232,8 +234,12 @@ export default function ClassFinder() {
   const campusHasRooms = campusRooms.length > 0;
   // Room statuses are read by weekday and hour, so a snapshot of an ended week
   // still answers "free now". It has to say so.
-  const staleSnapshot =
-    campusHasRooms && now !== null && isStaleSnapshot(data?.availability?.weekEnd, now);
+  const roomWeek =
+    campusHasRooms && now !== null
+      ? snapshotWeek(data?.availability?.weekStart, data?.availability?.weekEnd, now)
+      : "current";
+  // The rooms describe another week, so nothing may call them free "now".
+  const staleSnapshot = roomWeek !== "current";
 
   const buildings = useMemo(() => buildingSummaries(termClasses), [termClasses]);
 
@@ -610,11 +616,11 @@ export default function ClassFinder() {
                         : hasWindow
                         ? `${stats.freeRooms} of ${stats.totalRooms} classrooms free for your window on ${activeCampus}`
                         : staleSnapshot
-                        ? `${stats.totalRooms} classrooms · last published week`
+                        ? `${stats.totalRooms} classrooms · ${roomWeek === "upcoming" ? "coming" : "last published"} week`
                         : `${stats.freeRooms} of ${stats.totalRooms} classrooms available on ${activeCampus}`
                       : `${termClasses.length} class meetings scheduled on ${activeCampus}`}
                   {" · "}
-                  {activeTerm === "F" ? "Fall 2026" : "Winter 2027"}
+                  {termLabel(activeTerm, meta.sessions)}
                 </span>
               </span>
             </div>
@@ -665,7 +671,7 @@ export default function ClassFinder() {
                     ? hasWindow
                       ? "Only show the rooms that are free for the window you named"
                       : staleSnapshot
-                        ? "Filter the last published week, not live availability"
+                        ? "Filter the published week, not live availability"
                         : "Only show rooms that are listed as available right now"
                     : "Room-level availability is not published for this campus"
                 }
@@ -699,6 +705,7 @@ export default function ClassFinder() {
             <StaleSnapshotNotice
               weekStart={data.availability?.weekStart}
               weekEnd={data.availability?.weekEnd}
+              upcoming={roomWeek === "upcoming"}
             />
           </div>
         ) : null}
@@ -789,7 +796,7 @@ export default function ClassFinder() {
             timetable API • {meta.classMeetings.toLocaleString()} class meetings
           </p>
           <p>
-            Fall {activeTerm === "F" ? "&" : ""} Winter 2026-27 •{" "}
+            {termLabel("F", meta.sessions)} and {termLabel("S", meta.sessions)} •{" "}
             {data.availability ? (
               <>
                 Classroom availability from {data.availability.source}, week of{" "}
@@ -854,6 +861,14 @@ interface ListViewProps {
   onOpenRoom: (room: string) => void;
 }
 
+/** For another week the same words mean that week, not now. */
+function weekAwareTitle(title: string, stale: boolean): string {
+  if (!stale) return title;
+  if (title === "Occupied") return "Booked that week";
+  if (title === "Available") return "Free that week";
+  return title;
+}
+
 function ListView({
   data,
   ctx,
@@ -908,7 +923,7 @@ function ListView({
               key={room.room}
               type="button"
               onClick={() => onOpenRoom(room.room)}
-              aria-label={`${room.room}, ${status.statusTitle}. Open the weekly timetable.`}
+              aria-label={`${room.room}, ${weekAwareTitle(status.statusTitle, staleSnapshot)}. Open the weekly timetable.`}
               className="inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-900/80 px-3 py-1 text-xs font-semibold text-slate-200 transition hover:border-blue-500 hover:text-white"
             >
               <span className="text-white">{room.room}</span>
@@ -921,7 +936,7 @@ function ListView({
                       : "text-slate-400"
                 }
               >
-                {status.statusTitle}
+                {weekAwareTitle(status.statusTitle, staleSnapshot)}
               </span>
               <i
                 className="fa-solid fa-arrow-right text-[10px] text-blue-400"
@@ -1073,8 +1088,16 @@ function ListView({
             ? classesInWindow(buildingClasses, window)
             : buildingClasses.filter((meeting) => meeting.day === ctx.uoftDay)
         ).sort((a, b) => timeToMinutes(a.start) - timeToMinutes(b.start));
-        const next = nextClassInBuilding(buildingClasses, ctx.uoftDay, ctx.nowMins);
-        const inProgress = classesInProgress(buildingClasses, ctx.uoftDay, ctx.nowMins);
+        // Only the session meeting today can have a class running or next: not
+        // the other term's timetable, and nothing on a break or in exams.
+        const meetingToday = buildingClasses.filter(
+          (meeting) => meeting.sessionCode === ctx.teachingSession,
+        );
+        const next = nextClassInBuilding(meetingToday, ctx.uoftDay, ctx.nowMins);
+        const inProgress = classesInProgress(meetingToday, ctx.uoftDay, ctx.nowMins);
+        // False on a break, in exams, and while viewing the other term.
+        const meetsToday =
+          ctx.teachingSession !== null && termOfSession(ctx.teachingSession) === activeTerm;
         const shown = showAllClasses ? todays : todays.slice(0, 6);
 
         return (
@@ -1111,7 +1134,7 @@ function ListView({
                         : "now"}
                   </span>
                 ) : null}
-                {todays.length && !staleSnapshot ? (
+                {!hasWindow && meetsToday && todays.length ? (
                   <span
                     className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${
                       inProgress.length === 0
@@ -1243,7 +1266,11 @@ function ListView({
               <div className="border-t border-slate-800/80 pt-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <h3 className="text-xs font-bold text-slate-300 uppercase tracking-wide">
-                    {hasWindow ? `Your window in ${b.code}` : `Today in ${b.code}`}
+                    {hasWindow
+                      ? `Your window in ${b.code}`
+                      : meetsToday
+                        ? `Today in ${b.code}`
+                        : `${ctx.dayName}s in ${b.code} during ${activeTerm === "F" ? "Fall" : "Winter"} classes`}
                   </h3>
                 </div>
                 <div className="space-y-1.5">
@@ -1266,7 +1293,11 @@ function ListView({
                         {rooms.length ? (
                           <span>
                             {freeCount} free in {b.code}{" "}
-                            {hasWindow ? "for your window" : "now"}
+                            {hasWindow
+                              ? "for your window"
+                              : staleSnapshot
+                                ? "that week"
+                                : "now"}
                           </span>
                         ) : null}
                       </span>
@@ -1433,14 +1464,7 @@ function RoomCard({
     .filter(Boolean)
     .join(" • ");
 
-  // In a historical snapshot the same words mean the snapshot week, not now.
-  const statusLabel = stale
-    ? status.statusTitle === "Occupied"
-      ? "Booked that week"
-      : status.statusTitle === "Available"
-        ? "Free that week"
-        : status.statusTitle
-    : status.statusTitle;
+  const statusLabel = weekAwareTitle(status.statusTitle, stale);
   const statusDetail = stale
     ? status.nextFreeText
         .replace("Free next at", "Free that day at")
@@ -1452,7 +1476,7 @@ function RoomCard({
     <button
       type="button"
       onClick={onOpen}
-      aria-label={`${room.room}, ${buildingName}: ${status.statusTitle}. Open the weekly timetable.`}
+      aria-label={`${room.room}, ${buildingName}: ${statusLabel}. Open the weekly timetable.`}
       className={`group bg-slate-900 hover:bg-slate-800/90 border border-slate-800 hover:border-blue-500/50 ${leftBorder} rounded-xl px-4 py-3.5 cursor-pointer transition-all shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-left w-full`}
     >
       <div className="flex items-start sm:items-center gap-3.5">
@@ -1478,7 +1502,7 @@ function RoomCard({
               {classroom?.type ? ` • ${classroom.type}` : ""}
             </span>
           </div>
-          {!stale && (inProgress.length || next) ? (
+          {inProgress.length || next ? (
             <p className="text-xs text-slate-400 mt-1">
               {inProgress.length
                 ? `In progress in this building: ${named.join(" • ")}${

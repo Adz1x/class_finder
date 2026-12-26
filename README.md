@@ -358,7 +358,7 @@ whether the wording makes sense.
 | `npm run data:size` | Check the gzipped payload against the budget |
 | `npm run screenshots` | Re-capture the images in `docs/images/` |
 | `npm run data:weekly` | **Weekly**: one UofT sign-in, then the coming school week's rooms for all three campuses, checked and committed (`-- --push` to push) |
-| `npm run data:refresh` | Refresh every campus that can run now (`-- --next-week` for next week); a campus without a fresh session is skipped |
+| `npm run data:refresh` | Refresh every campus that can run now (`-- --next-week` for next week); a campus without a fresh session is skipped, and the command then exits 3 |
 | `node scripts/auth-session.mjs` | Sign in once (UTORid + Duo) and save the St. George and Metis sessions for the captures |
 | `node scripts/fetch-utsg-classrooms.mjs` | Refresh the St. George classroom inventory |
 | `node scripts/fetch-utsc-classrooms.mjs` | Refresh the Scarborough classroom inventory |
@@ -381,6 +381,8 @@ already there), opens one browser window with both systems
 captures the coming school week for all three campuses (next week on a
 weekend, the current week on a weekday), runs the dataset checks, and
 commits `data: weekly refresh for week of <Monday>` when room data changed.
+If one campus had to be skipped, the others are still committed and the run ends
+`INCOMPLETE` with exit code 3.
 It pushes only with `npm run data:weekly -- --push`, and pushing `main` deploys
 the site. Each run is logged to `~/uoft-classfinder-weekly.log`.
 

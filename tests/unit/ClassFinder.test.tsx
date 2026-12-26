@@ -316,3 +316,20 @@ describe("ClassFinder", () => {
     );
   });
 });
+
+describe("outside the published week and term", () => {
+  it("claims nothing is running over the holidays", async () => {
+    vi.setSystemTime(new Date("2026-12-28T09:00:00-05:00"));
+    await renderApp();
+    expect(screen.queryByText(/running now/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Today in /)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Historical snapshot/).length).toBeGreaterThan(0);
+  });
+
+  it("dates a snapshot whose week has not started", async () => {
+    vi.setSystemTime(new Date("2026-10-18T19:00:00-04:00"));
+    await renderApp();
+    expect(screen.getAllByText(/Coming week/).length).toBeGreaterThan(0);
+    expect(screen.queryByText("Available")).not.toBeInTheDocument();
+  });
+});

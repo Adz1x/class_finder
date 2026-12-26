@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # to start CI on the pushed commit
 
 concurrency:
   group: refresh-data
@@ -60,6 +61,8 @@ jobs:
         run: uv run uoft-scraper verify --data ../data
 
       - name: Commit only real changes
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git add -A data
           # build.py stamps meta.json with the current time on every run, so
@@ -75,3 +78,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: automated refresh $(date -u +%F)"
           git push origin HEAD:main
+          # A push with this token starts no other workflow, so start CI here.
+          gh workflow run ci.yml --ref main

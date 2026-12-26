@@ -33,6 +33,7 @@ export default function RootLayout({
       <head>
         {/* Font Awesome is vendored locally (public/font-awesome) so the page
          * makes no third-party request at runtime. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags -- its font URLs are relative to public/ */}
         <link rel="stylesheet" href="/font-awesome/css/all.min.css" />
       </head>
       <body className="min-h-full flex flex-col">

@@ -119,13 +119,21 @@ def parse_metis(
             hours_by_day.setdefault(weekday, set()).add(hour)
             free: set[str] = set()
             for row in rows:
-                if len(row) < 6:
+                text = row if isinstance(row, str) else " ".join(map(str, row))
+                if "no rooms available" in text.lower():
                     continue
+                if len(row) < 6:
+                    raise ValueError(
+                        f"Metis row for {iso_date} {hour_key}:00 has {len(row)} columns, not 6 or more: {row!r}"
+                    )
                 building_label = str(row[3]).strip()
                 room = str(row[4]).strip().upper()
                 capacity = str(row[5]).strip()
-                if not room or " " not in room:
-                    continue
+                if " " not in room:
+                    # Skipping it would record a free room as booked.
+                    raise ValueError(
+                        f"Metis row for {iso_date} {hour_key}:00 has no readable room: {row!r}"
+                    )
                 free.add(room)
                 capacities[room] = capacity
                 building_of[room] = room.split(" ")[0]

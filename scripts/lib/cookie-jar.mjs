@@ -93,7 +93,11 @@ export function cookieHeader(cookies, url, now = new Date()) {
       const domain = cookie.domain.replace(/^\./, "").toLowerCase();
       const host = hostname.toLowerCase();
       const domainMatches = host === domain || host.endsWith(`.${domain}`);
-      const pathMatches = pathname.startsWith(cookie.path || "/");
+      // RFC 6265 5.1.4: "/app" covers "/app" and "/app/x", not "/apple".
+      const path = cookie.path || "/";
+      const pathMatches =
+        pathname === path ||
+        pathname.startsWith(path.endsWith("/") ? path : `${path}/`);
       const secureOk = !cookie.secure || protocol === "https:";
       const fresh = !cookie.expires || cookie.expires > nowSeconds;
       return domainMatches && pathMatches && secureOk && fresh;

@@ -165,3 +165,18 @@ def test_another_campuss_rooms_file_is_never_taken_as_known(tmp_path):
 
     with pytest.raises(ValueError):
         load_known_rooms(path)
+
+
+@pytest.mark.parametrize("row", [["", "", "", "Maanjiwe", "MN 2100"], ["", "", "", "Maanjiwe", "MN2100", "30", ""]])
+def test_an_unreadable_row_is_an_error_not_a_booked_room(row):
+    with pytest.raises(ValueError, match="Metis row for 2026-10-19 09:00"):
+        parse_metis({"byDateAndHour": {"2026-10-19": {"09": [row]}}})
+
+
+def test_a_no_rooms_available_row_is_an_hour_with_nothing_free():
+    raw = {"byDateAndHour": {"2026-10-19": {
+        "08": ["No rooms available. Please see 'More resources'"],
+        "09": [["No rooms available"]],
+        "10": [["", "", "", "Maanjiwe", "MN 2100", "30", ""]],
+    }}}
+    assert [room.room for room in parse_metis(raw).rooms] == ["MN 2100"]

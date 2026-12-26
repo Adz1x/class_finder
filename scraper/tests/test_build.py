@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 
-from uoft_scraper.api import TtbClient
+import pytest
+
+from uoft_scraper.api import TtbClient, TtbError
 from uoft_scraper.build import BuildResult, build_dataset, write_dataset
 from uoft_scraper.metis import parse_metis
 from uoft_scraper.parse import parse_courses
@@ -212,3 +214,20 @@ def test_every_classroom_belongs_to_a_campus(page_001, isp100h5, metis_sample):
     for room in result.rooms:
         assert room.campus_key == "UTM"
         assert room.to_json()["campusKey"] == "UTM"
+
+
+def test_an_empty_catalogue_is_never_built(metis_sample):
+    client = TtbClient(
+        transport=lambda *args: {"payload": {"pageableCourse": {"courses": [], "total": 0}}}
+    )
+    with pytest.raises(TtbError, match="empty catalogue"):
+        build_dataset(client, parse_metis(metis_sample))
+
+
+def test_expected_rows_are_the_count_the_api_reported(page_001, isp100h5, metis_sample, monkeypatch):
+    client = make_client(page_001, isp100h5)
+    rows = client.fetch_all_courses()
+    monkeypatch.setattr(client, "fetch_all_courses", lambda: rows[:-1])
+
+    snapshot = build_dataset(client, parse_metis(metis_sample)).snapshot
+    assert (snapshot.course_rows_fetched, snapshot.course_rows_expected) == (21, 22)

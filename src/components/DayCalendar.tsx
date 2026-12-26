@@ -2,7 +2,7 @@
 
 import { useId, useLayoutEffect, useMemo, useState } from "react";
 import StaleSnapshotNotice from "./StaleSnapshotNotice";
-import { isStaleSnapshot } from "@/components/lib/snapshot";
+import { snapshotWeek } from "@/components/lib/snapshot";
 import { format12Hour, minutesToTime, torontoNow } from "@/components/lib/schedule";
 import {
   cellState,
@@ -108,7 +108,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
   const dayDate = weekStart ? isoDateOf(weekStart, activeDay) : "";
   // A snapshot from a week that has ended is named as that, not dated as if
   // the grid were about a day the student could still walk into.
-  const stale = now ? isStaleSnapshot(data.availability?.weekEnd, now) : false;
+  const week = now ? snapshotWeek(weekStart, weekEnd, now) : "current";
   const shownFreeRooms = showAllFree ? freeRooms : freeRooms.slice(0, MAX_FREE_CHIPS);
 
   const cellsFor = (room: Room) =>
@@ -120,7 +120,7 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
         <div>
           <h2 className="text-lg font-bold text-white">
             Day calendar · {dayName(activeDay)}
-            {stale ? (
+            {week === "ended" ? (
               <span className="ml-2 text-xs font-medium text-amber-300">
                 Last published week of {weekStart}
               </span>
@@ -160,8 +160,12 @@ export default function DayCalendar({ data, campusName, onOpenRoom }: DayCalenda
         </div>
       </div>
 
-      {stale ? (
-        <StaleSnapshotNotice weekStart={weekStart} weekEnd={weekEnd} />
+      {week !== "current" ? (
+        <StaleSnapshotNotice
+          weekStart={weekStart}
+          weekEnd={weekEnd}
+          upcoming={week === "upcoming"}
+        />
       ) : null}
 
       {freeRooms.length ? (

@@ -8,11 +8,12 @@ the previous client computed the page count from the page size it had
 
 from __future__ import annotations
 
+import datetime as dt
 import math
 
 import pytest
 
-from uoft_scraper.api import SERVER_PAGE_SIZE, TtbClient, TtbError
+from uoft_scraper.api import SERVER_PAGE_SIZE, TtbClient, TtbError, default_sessions
 
 
 def synthetic_transport(total: int, rows_per_page: int = SERVER_PAGE_SIZE):
@@ -149,3 +150,9 @@ def test_fetch_divisions_returns_reference_list():
     client = TtbClient(transport=lambda *args: {"payload": payload})
 
     assert client.fetch_divisions() == payload
+
+
+def test_default_sessions_follow_the_academic_year():
+    assert default_sessions(dt.date(2026, 12, 26)) == ("20269", "20271")
+    assert default_sessions(dt.date(2027, 6, 30)) == ("20269", "20271")
+    assert default_sessions(dt.date(2027, 7, 1)) == ("20279", "20281")

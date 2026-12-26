@@ -92,6 +92,6 @@ if (!cookies.length) {
   process.exit(1);
 }
 
-writeFileSync(JAR, toJar(cookies), "utf-8");
+writeFileSync(JAR, toJar(cookies), { encoding: "utf-8", mode: 0o600 });
 console.log(`signed in: Space Management. Session saved to ${JAR}`);
 await context.close();

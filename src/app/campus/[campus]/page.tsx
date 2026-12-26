@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import CampusAnswers from "@/components/CampusAnswers";
+import CampusWeekNotice from "@/components/CampusWeekNotice";
 import { dataDir } from "@/components/lib/data-dir";
 import { readOptionalJson } from "@/components/lib/read-optional-json";
 import { weekLabel } from "@/components/lib/campus-summary";
@@ -224,12 +225,18 @@ export default async function CampusPage({ params }: { params: Promise<{ campus:
         </div>
 
         {availability && rooms.length ? (
-          <CampusAnswers
-            campus={campus}
-            shortName={SHORT_NAMES[campus]}
-            rooms={rooms}
-            availability={availability}
-          />
+          <>
+            <CampusWeekNotice
+              weekStart={availability.weekStart}
+              weekEnd={availability.weekEnd}
+            />
+            <CampusAnswers
+              campus={campus}
+              shortName={SHORT_NAMES[campus]}
+              rooms={rooms}
+              availability={availability}
+            />
+          </>
         ) : null}
 
         {grouped.length ? (

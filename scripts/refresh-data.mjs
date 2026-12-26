@@ -18,6 +18,9 @@
  * prints the exact command to run. A failed step makes the whole run exit 1,
  * and the dataset is only verified when every step that ran succeeded, so a
  * half-refreshed dataset is never reported as current.
+ *
+ * Exit codes: 0 every campus refreshed and verified; 1 a step or the checks
+ * failed; 3 what ran is good, but at least one campus was skipped.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, statSync } from "node:fs";
@@ -149,4 +152,5 @@ if (skipped.length) {
   );
 }
 
-process.exit(anyFailed || verified === false ? 1 : 0);
+if (anyFailed || verified === false) process.exit(1);
+process.exit(skipped.length ? 3 : 0);

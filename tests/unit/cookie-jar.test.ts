@@ -45,3 +45,13 @@ describe("cookie jars", () => {
     expect(header).toBe("PHPSESSID=def; shared=s1; fresh=1");
   });
 });
+
+describe("cookie paths", () => {
+  it("matches whole path segments only", () => {
+    const jar = [{ domain: "x.test", path: "/app", secure: false, expires: 0, name: "a", value: "1" }];
+    const sent = (path: string) => cookieHeader(jar as never, `https://x.test${path}`);
+    expect(sent("/app")).toBe("a=1");
+    expect(sent("/app/page")).toBe("a=1");
+    expect(sent("/apple")).toBe("");
+  });
+});

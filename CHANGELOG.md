@@ -7,6 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Fixes
+- **No class is "running now" on a break, in exams or over the holidays.** The app knows each session's teaching dates (`TEACHING_DATES` in `schedule.ts`); a unit test fails when the data carries a session without them.
+- **A room week that has not started is labelled as the coming week**, and campus pages carry the same notice.
+- **A weekly refresh that skipped a campus no longer reports done.** `refresh-data.mjs` and `weekly-refresh.mjs` exit 3; the campuses that ran are still committed.
+- **The scraper picks the academic year by date**, refuses to write an empty catalogue, records the row count the API reported, and stops on a Metis row it cannot read instead of marking the room booked.
+- **Security headers** on every page (CSP, nosniff, no framing), stricter cookie path matching and owner-only session files in the capture scripts.
+- **CI runs on the daily data push**, and the browser tests no longer depend on the machine's timezone.
 - **UTM showed almost every room booked all week: the capture misread Metis.** Three bugs in the first live run of the JavaScript capture (week of 2026-11-30), none of them on the University's side:
   - Metis's results page leaves out `</tr>`, and `tableRows` read each row up to the next `</tr>`, so every row but the last looked like a layout row. Each answer kept one free room, the last one: every building's highest-numbered room. A row now ends at its `</tr>` or where the next row or its table begins.
   - The hour was sent as `7`; Metis only answers `07`, and answered `7`, `8` and `9` with "No rooms available", so every morning read as fully booked. The hour is now sent as two digits (`metisHour`).

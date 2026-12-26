@@ -18,6 +18,7 @@ is an empty string for every meeting in every session. See ``parse.py``.
 
 from __future__ import annotations
 
+import datetime as dt
 import json
 import math
 import time
@@ -28,11 +29,23 @@ from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Sequence
 
 DEFAULT_BASE_URL = "https://api.easi.utoronto.ca/ttb"
-DEFAULT_SESSIONS: tuple[str, ...] = ("20269", "20271")
 USER_AGENT = "class-finder/2.0 (+https://github.com/Adz1x/class_finder)"
 
 #: The server caps responses at this many rows. Requesting more is ignored.
 SERVER_PAGE_SIZE = 20
+
+
+def default_sessions(today: dt.date | None = None) -> tuple[str, str]:
+    """The Fall and Winter sessions of the academic year ``today`` is in.
+
+    A session code is the year and first month, so 2026-27 is ``20269`` and
+    ``20271``. The year turns over on 1 July. Until the University publishes
+    the new timetable the API answers with no courses, and the build refuses
+    to write that (see ``build.py``), so the previous year's data stays.
+    """
+    today = today or dt.date.today()
+    year = today.year if today.month >= 7 else today.year - 1
+    return f"{year}9", f"{year + 1}1"
 
 
 class TtbError(RuntimeError):
@@ -56,13 +69,15 @@ class TtbClient:
     """
 
     base_url: str = DEFAULT_BASE_URL
-    sessions: tuple[str, ...] = DEFAULT_SESSIONS
+    sessions: tuple[str, ...] = field(default_factory=default_sessions)
     timeout: float = 45.0
     max_retries: int = 4
     max_workers: int = 8
     user_agent: str = USER_AGENT
     sleep: Callable[[float], None] = time.sleep
     transport: Callable[[str, dict[str, Any], float, str], dict[str, Any]] | None = None
+    #: The row count the API reported for the last ``fetch_all_courses``.
+    reported_total: int | None = field(default=None, init=False)
 
     # ------------------------------------------------------------------ HTTP
 
@@ -170,6 +185,7 @@ class TtbClient:
         """
         first = self.fetch_page(1, divisions)
         total = first.total
+        self.reported_total = total
         if total <= 0:
             return []
         if not first.courses:
